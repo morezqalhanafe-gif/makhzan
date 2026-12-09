@@ -1,4 +1,4 @@
-<html lang="ar" dir="rtl" style="--bg-main: #092e26; --bg-header: #062820; --bg-card-stat: #0d3b31; --border-stat: #165b4c;"><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><head><style>
+<html lang="ar" dir="rtl" style="--bg-main: #1c1917; --bg-header: #0c0a09; --bg-card-stat: #292524; --border-stat: #57534e;"><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -1650,13 +1650,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 <body>
 
   <!-- Toast Container -->
-  <div id="toastBox"><div class="toast">تم تحميل ملف إندكس المحدث (index.html)</div></div>
+  <div id="toastBox"></div>
 
   <!-- Custom Modal -->
-  <div id="customModal" class="modal-overlay" style="display: none;">
+  <div id="customModal" class="modal-overlay">
     <div class="modal-card" data-has-home-cancel="1"><button type="button" class="btn btn-xs c-red" style="float: left; margin-bottom: 6px; margin-right: 6px;">إلغاء / الرئيسية ✖</button>
-      <h3 id="modalTitle" style="margin-bottom:8px;color:#0f172a;font-size:16px;font-weight:800;">استيراد ملفات سهل</h3>
-      <p id="modalMsg" style="margin-bottom:14px;color:#334155;font-size:13px;line-height:1.6;">✔ المبيعات: 5816 مستند ← سجل الفواتير (مبيعات)<br><br>• الأصناف والحسابات الموجودة هتتحدث بقيم سهل، والجديد هيتضاف.<br>• الفواتير بتتسجل كأرشيف ومش بتغيّر المخزون ولا الأرصدة تاني (لأنها محسوبة في ملفي البضاعة والحسابات).<br>• لو الفاتورة اتستوردت قبل كده هتتحدث بدل ما تتكرر.<br><br>موافق؟</p>
+      <h3 id="modalTitle" style="margin-bottom:8px;color:#0f172a;font-size:16px;font-weight:800;">تأكيد</h3>
+      <p id="modalMsg" style="margin-bottom:14px;color:#334155;font-size:13px;line-height:1.6;"></p>
       <input type="text" id="modalInput" style="display:none;margin-bottom:14px;" placeholder="أدخل القيمة...">
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button type="button" id="modalCancel" class="btn btn-sm c-slate" data-home-bound="1">إلغاء</button>
@@ -1834,203 +1834,203 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 <div id="r13-sizeBarStatic" style="background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;direction:rtl;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;gap:8px;align-items:center">
 <b>📐 حجم المربع</b>
 <input type="range" id="r13-sizeStatic" min="80" max="160" value="100" style="flex:1;accent-color:#f59e0b">
-<b id="r13-sizeValStatic">80%</b>
+<b id="r13-sizeValStatic">100%</b>
 <div id="r15-testBtns" style="display: flex; gap: 6px; margin-top: 8px;"><button type="button" style="flex: 1 1 0%; padding: 10px; border: 0px; border-radius: 10px; background: rgb(15, 23, 42); color: rgb(255, 255, 255); font-weight: 800; cursor: pointer;">🔍 افتح البحث من هنا</button><button type="button" style="flex: 1 1 0%; padding: 10px; border: 0px; border-radius: 10px; background: rgb(2, 132, 199); color: rgb(255, 255, 255); font-weight: 800; cursor: pointer;">🛰️ افتح GPS من هنا</button></div></div>
-<div id="r13-sizeBar"><div style="display: flex; gap: 8px; align-items: center;"><b>📐 حجم المربع</b><input type="range" min="80" max="160"><b id="r13-sizeVal">100%</b></div></div><div class="grid-menu" id="operationsGrid">
-          <div class="tile " data-key="sale" style="">
-            <div class="tile-icon-box ic-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
-            <div class="tile-label">فاتورة مبيعات</div>
-            <div class="tile-sub">بيع نقدي، شبكة، أو آجل</div>
+<div id="r13-sizeBar"><div style="display: flex; gap: 8px; align-items: center;"><b>📐 حجم المربع</b><input type="range" min="80" max="160"><b id="r13-sizeVal">80%</b></div></div><div class="grid-menu" id="operationsGrid">
+          <div class="tile " data-key="sale" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-green" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">فاتورة مبيعات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">بيع نقدي، شبكة، أو آجل</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'sale', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'sale', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="sale_return" style="">
-            <div class="tile-icon-box ic-amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></div>
-            <div class="tile-label">مرتجع مبيعات</div>
-            <div class="tile-sub">استرداد للمخزن والعميل</div>
+          <div class="tile " data-key="sale_return" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-amber" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">مرتجع مبيعات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">استرداد للمخزن والعميل</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'sale_return', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'sale_return', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="purchase" style="">
-            <div class="tile-icon-box ic-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
-            <div class="tile-label">فاتورة مشتريات</div>
-            <div class="tile-sub">توريد أصناف للمخازن</div>
+          <div class="tile " data-key="purchase" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-blue" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">فاتورة مشتريات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">توريد أصناف للمخازن</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'purchase', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'purchase', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="purchase_return" style="">
-            <div class="tile-icon-box ic-amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div>
-            <div class="tile-label">مرتجع مشتريات</div>
-            <div class="tile-sub">رد أصناف للمورد</div>
+          <div class="tile " data-key="purchase_return" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-amber" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">مرتجع مشتريات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">رد أصناف للمورد</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'purchase_return', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'purchase_return', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="quote" style="">
-            <div class="tile-icon-box ic-teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="9 15 11 17 15 13"></polyline></svg></div>
-            <div class="tile-label">عرض سعر</div>
-            <div class="tile-sub">تسعير مبدئي قابل للتحويل</div>
+          <div class="tile " data-key="quote" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-teal" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="9 15 11 17 15 13"></polyline></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">عرض سعر</div>
+            <div class="tile-sub" style="font-size: 11.2px;">تسعير مبدئي قابل للتحويل</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'quote', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'quote', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="shift" style="">
-            <div class="tile-icon-box ic-amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-            <div class="tile-label">تقفيل اليومية والورديات</div>
-            <div class="tile-sub">عدّاد النقدية، الترحيل، وتقرير EOD</div>
+          <div class="tile " data-key="shift" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-amber" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">تقفيل اليومية والورديات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">عدّاد النقدية، الترحيل، وتقرير EOD</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'shift', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'shift', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="add" style="">
-            <div class="tile-icon-box ic-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></div>
-            <div class="tile-label">تعريف الأصناف</div>
-            <div class="tile-sub">إضافة صنف، جملة، وباركود</div>
+          <div class="tile " data-key="add" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-green" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">تعريف الأصناف</div>
+            <div class="tile-sub" style="font-size: 11.2px;">إضافة صنف، جملة، وباركود</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'add', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'add', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="inv" style="">
-            <div class="tile-icon-box ic-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></div>
-            <div class="tile-label">الجرد والمخازن</div>
-            <div class="tile-sub">كارت الصنف، تسوية جرد، وتحويل</div>
+          <div class="tile " data-key="inv" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-blue" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">الجرد والمخازن</div>
+            <div class="tile-sub" style="font-size: 11.2px;">كارت الصنف، تسوية جرد، وتحويل</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'inv', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'inv', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="log" style="">
-            <div class="tile-icon-box ic-purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line></svg></div>
-            <div class="tile-label">سجل الفواتير</div>
-            <div class="tile-sub">تعديل، طباعة QR، وواتساب</div>
+          <div class="tile " data-key="log" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-purple" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">سجل الفواتير</div>
+            <div class="tile-sub" style="font-size: 11.2px;">تعديل، طباعة QR، وواتساب</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'log', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'log', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="acc" style="">
-            <div class="tile-icon-box ic-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
-            <div class="tile-label">العملاء والموردين</div>
-            <div class="tile-sub">كشوف الحساب وسندات السداد</div>
+          <div class="tile " data-key="acc" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-green" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">العملاء والموردين</div>
+            <div class="tile-sub" style="font-size: 11.2px;">كشوف الحساب وسندات السداد</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'acc', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'acc', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="safe" style="">
-            <div class="tile-icon-box ic-amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg></div>
-            <div class="tile-label">الخزينة والوارد والمنصرف</div>
-            <div class="tile-sub">سندات قبض وصرف، عُهد، وكشف الخزينة</div>
+          <div class="tile " data-key="safe" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-amber" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">الخزينة والوارد والمنصرف</div>
+            <div class="tile-sub" style="font-size: 11.2px;">سندات قبض وصرف، عُهد، وكشف الخزينة</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'safe', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'safe', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="journal" style="">
-            <div class="tile-icon-box ic-purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
-            <div class="tile-label">القيود وميزان المراجعة</div>
-            <div class="tile-sub">دفتر اليومية المزدوج والميزان</div>
+          <div class="tile " data-key="journal" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-purple" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">القيود وميزان المراجعة</div>
+            <div class="tile-sub" style="font-size: 11.2px;">دفتر اليومية المزدوج والميزان</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'journal', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'journal', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="hr" style="">
-            <div class="tile-icon-box ic-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
-            <div class="tile-label">الموظفين والرواتب</div>
-            <div class="tile-sub">الرواتب والعمولات والسلف</div>
+          <div class="tile " data-key="hr" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-blue" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">الموظفين والرواتب</div>
+            <div class="tile-sub" style="font-size: 11.2px;">الرواتب والعمولات والسلف</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'hr', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'hr', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="checks" style="">
-            <div class="tile-icon-box ic-amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
-            <div class="tile-label">الشيكات والأقساط والتنبيهات</div>
-            <div class="tile-sub">شيكات معلقة وتنبيهات الاستحقاق</div>
+          <div class="tile " data-key="checks" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-amber" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">الشيكات والأقساط والتنبيهات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">شيكات معلقة وتنبيهات الاستحقاق</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'checks', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'checks', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="rep" style="">
-            <div class="tile-icon-box ic-red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
-            <div class="tile-label">التقارير والقوائم المالية</div>
-            <div class="tile-sub">قائمة الدخل، الميزانية، والضريبة</div>
+          <div class="tile " data-key="rep" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-red" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">التقارير والقوائم المالية</div>
+            <div class="tile-sub" style="font-size: 11.2px;">قائمة الدخل، الميزانية، والضريبة</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'rep', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'rep', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="xls" style="">
-            <div class="tile-icon-box ic-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
-            <div class="tile-label">النسخ الاحتياطي وتحميل إندكس</div>
-            <div class="tile-sub">صيغ .xlsx / .bak / .json / .csv / .sql</div>
+          <div class="tile " data-key="xls" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-blue" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">النسخ الاحتياطي وتحميل إندكس</div>
+            <div class="tile-sub" style="font-size: 11.2px;">صيغ .xlsx / .bak / .json / .csv / .sql</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'xls', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'xls', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="set" style="">
-            <div class="tile-icon-box ic-slate"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
-            <div class="tile-label">إعدادات النظام والمظهر</div>
-            <div class="tile-sub">الخلفية، الشعار، والصلاحيات</div>
+          <div class="tile " data-key="set" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-slate" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">إعدادات النظام والمظهر</div>
+            <div class="tile-sub" style="font-size: 11.2px;">الخلفية، الشعار، والصلاحيات</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'set', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'set', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="wa" style="">
-            <div class="tile-icon-box ic-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"></path><path d="M9 9c0 3 3 6 6 6l1.3-1.6-2-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-2z"></path></svg></div>
-            <div class="tile-label">واتساب</div>
-            <div class="tile-sub">إرسال فواتير، تذكير مديونيات، كشوف حساب</div>
+          <div class="tile " data-key="wa" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-green" style="width: 44.8px; height: 44.8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"></path><path d="M9 9c0 3 3 6 6 6l1.3-1.6-2-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-2z"></path></svg></div>
+            <div class="tile-label" style="font-size: 17.6px;">واتساب</div>
+            <div class="tile-sub" style="font-size: 11.2px;">إرسال فواتير، تذكير مديونيات، كشوف حساب</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'wa', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'wa', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="r13search" style="">
-            <div class="tile-icon-box ic-green"><span style="font-size:26px">🔍</span></div>
-            <div class="tile-label">بحث فواتير</div>
-            <div class="tile-sub">ابحث عن عميل أو بضاعة أو فاتورة</div>
+          <div class="tile " data-key="r13search" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-green" style="width: 44.8px; height: 44.8px;"><span style="font-size: 20.8px;">🔍</span></div>
+            <div class="tile-label" style="font-size: 17.6px;">بحث فواتير</div>
+            <div class="tile-sub" style="font-size: 11.2px;">ابحث عن عميل أو بضاعة أو فاتورة</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'r13search', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'r13search', 1)">⬇️ للخلف</button>
             </div>
           </div>
         
-          <div class="tile " data-key="r13gps" style="">
-            <div class="tile-icon-box ic-blue"><span style="font-size:26px">🛰️</span></div>
-            <div class="tile-label">متابعة السيارات</div>
-            <div class="tile-sub">تتبع السيارات بالـ GPS</div>
+          <div class="tile " data-key="r13gps" style="padding: 11.2px; min-height: 120px;">
+            <div class="tile-icon-box ic-blue" style="width: 44.8px; height: 44.8px;"><span style="font-size: 20.8px;">🛰️</span></div>
+            <div class="tile-label" style="font-size: 17.6px;">متابعة السيارات</div>
+            <div class="tile-sub" style="font-size: 11.2px;">تتبع السيارات بالـ GPS</div>
             <div class="tile-reorder-bar">
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'r13gps', -1)">⬆️ للأمام</button>
               <button type="button" class="btn btn-xs c-slate" onclick="window.moveTile(event, 'r13gps', 1)">⬇️ للخلف</button>
@@ -2042,9 +2042,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <!-- ============================================================
          POS / INVOICES VIEW (SALE, SALE RETURN, PURCHASE, PURCHASE RETURN)
          ============================================================ -->
-    <div id="v-pos" class="view">
+    <div id="v-pos" class="view"><button id="r18-aiBtn" type="button" class="r18-btn" style="background: rgb(124, 58, 237); color: rgb(255, 255, 255); margin: 8px;">🤖 ذكاء اصطناعي</button>
       <div class="win-header">
-        <span class="win-title" id="posTitle">🔄 مرتجع مشتريات</span>
+        <span class="win-title" id="posTitle">🛒 فاتورة مبيعات</span>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <select id="posPrintMode" style="width:auto;margin:0;padding:5px 8px;font-size:11px;background:#fff;color:#0f172a;">
             <option value="80mm">طباعة 80mm</option>
@@ -2057,7 +2057,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <div class="win-body">
-        <input type="hidden" id="invType" value="purchase_return">
+        <input type="hidden" id="invType" value="sale">
 
         <!-- Previous Invoices Navigation Bar -->
         <div class="inv-nav-bar">
@@ -2079,7 +2079,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <input type="text" id="invTopNotes" placeholder="اكتب أي ملاحظات خاصة بالفاتورة هنا..." style="margin-bottom:0;">
     </div><div class="row-3">
           <div>
-            <label>المورد</label>
+            <label>العميل</label>
             <input type="text" id="invParty" value="نقدي عام" autocomplete="off" placeholder="اكتب الاسم أو اختر من القائمة">
             <datalist id="invPartyList"><option value="نقدي عام"></option></datalist>
             <div id="newPartyHint" style="display: none; font-size: 11px; font-weight: 700; color: rgb(5, 150, 105); margin-top: 3px;">✚ سيتم إضافته تلقائياً كـعميل جديد عند حفظ الفاتورة</div>
@@ -2208,7 +2208,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <div style="display:flex;justify-content:space-between;font-size:13px;">
           <span>صافي ربح الفاتورة:</span>
-          <strong id="invNetProfitVal" style="color:#059669;direction:ltr;">0.00 ج.م</strong>
+          <strong id="invNetProfitVal" style="color:#059669;direction:ltr;">+0.00 ج.م</strong>
         </div>
       </div>
     </div></div>
@@ -2495,7 +2495,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </div>
 
-        <div class="row" id="safePartyRow" style="display: grid;">
+        <div class="row" id="safePartyRow" style="display: none;">
         <div>
           <label>الاسم (عميل / مورد / بيان حر — اكتب أول حرف أو حرر الاسم)</label>
           <input type="text" id="safePartyCustomInput" placeholder="اكتب اسم العميل أو المورد أو أي اسم..." autocomplete="off">
@@ -2757,7 +2757,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div><button type="button" id="rsGo" class="btn c-amber">⏪ استرجاع لهذا التاريخ</button></div>
     </div>
     <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;">النسخ التلقائية المتاحة</h4>
-    <div class="table-wrap"><table data-r13s="1"><thead><tr><th data-lbl="اليوم" data-oi="0" style="cursor: pointer;">اليوم</th><th data-lbl="وقت الحفظ" data-oi="1" style="cursor: pointer;">وقت الحفظ</th><th data-lbl="المحتوى" data-oi="2" style="cursor: pointer;">المحتوى</th><th data-lbl="استرجاع" data-oi="3" style="cursor: pointer;">استرجاع</th></tr></thead><tbody id="rsList"><tr><td colspan="4">لا توجد نسخ بعد</td></tr></tbody></table></div></div><div class="card" style="border-right-color:#10b981;margin-bottom:14px;">
+    <div class="table-wrap"><table data-r13s="1"><thead><tr><th data-lbl="اليوم" data-oi="0" style="cursor: pointer;">اليوم</th><th data-lbl="وقت الحفظ" data-oi="1" style="cursor: pointer;">وقت الحفظ</th><th data-lbl="المحتوى" data-oi="2" style="cursor: pointer;">المحتوى</th><th data-lbl="استرجاع" data-oi="3" style="cursor: pointer;">استرجاع</th></tr></thead><tbody id="rsList"><tr><td data-oi="0">2026-12-10</td><td data-oi="1">٠١:٥٠&nbsp;ص</td><td style="font-size:11px;" data-oi="2">أصناف 0 — حسابات 0 — فواتير 0 — حركات 0</td><td data-oi="3"><button type="button" class="btn btn-xs c-amber" data-snap="0">استرجاع</button></td></tr></tbody></table></div></div><div class="card" style="border-right-color:#10b981;margin-bottom:14px;">
           <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">تحميل برنامج إندكس المحدث (ملف HTML مستقل)</h3>
           <p style="font-size:12px;color:#475569;margin-bottom:10px;">ملف واحد يعمل مباشرة على الهاتف والكمبيوتر بدون إنترنت، ويستقبل ويُصدّر النسخ الاحتياطية.</p>
           <button type="button" id="btnDownloadHtml2" class="btn c-green">⬇️ تحميل إندكس (.html)</button>
@@ -2919,18 +2919,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;align-items:center;">
           <label><input type="checkbox" data-f="active" checked=""> نشط</label>
-          <label><input type="checkbox" data-f="allowDiscount" checked=""> يسمح بالخصم/الإضافة</label>
-          <label><input type="checkbox" data-f="allowPriceEdit" checked=""> يسمح بتعديل السعر</label>
-          <label><input type="checkbox" data-f="allowCashbox" checked=""> يسمح بحركات الخزينة</label>
-          <label><input type="checkbox" data-f="allowEditInv"> يسمح بتعديل الفواتير</label>
-          <label><input type="checkbox" data-f="allowDelInv"> يسمح بحذف الفواتير</label>
-          <label>الفواتير بعد الإنشاء:
-            <select data-f="invLock" style="width:auto;margin:0;padding:3px 6px;font-size:12px;">
-              <option value="day" selected="">تُقفل بعد 24 ساعة</option>
-              <option value="open">تبقى مفتوحة للتعديل</option>
-            </select>
-          </label>
+          </div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-xs" onclick="window.applyCashierPreset(this,'cashier')">👤 كاشير عادي</button>
+          <button type="button" class="btn btn-xs" onclick="window.applyCashierPreset(this,'supervisor')">🧑‍💼 مشرف</button>
+          <button type="button" class="btn btn-xs" onclick="window.applyCashierPreset(this,'full')">👑 كل الصلاحيات</button>
         </div>
+        <div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">🛒 البيع والفاتورة</b><label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label></div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;"><label><input type="checkbox" data-f="allowSell" checked=""> البيع وعرض شاشة نقطة البيع</label><label><input type="checkbox" data-f="allowSaleReturn" checked=""> مرتجع المبيعات</label><label><input type="checkbox" data-f="allowDiscount" checked=""> الخصم والإضافة</label><label><input type="checkbox" data-f="allowPriceEdit" checked=""> تعديل سعر الصنف في الفاتورة</label><label><input type="checkbox" data-f="allowChangeQty" checked=""> تعديل الكمية في الفاتورة</label><label><input type="checkbox" data-f="allowDeleteCartItem" checked=""> حذف صنف من الفاتورة</label><label><input type="checkbox" data-f="allowClearCart" checked=""> مسح الفاتورة كلها</label><label><input type="checkbox" data-f="allowHoldInvoice" checked=""> تعليق / استدعاء فاتورة</label><label><input type="checkbox" data-f="allowQuote" checked=""> عروض الأسعار</label><label><input type="checkbox" data-f="allowFreeItem"> بيع صنف مجاناً (سعر صفر)</label><label><input type="checkbox" data-f="allowSellBelowCost"> البيع بأقل من سعر الشراء</label></div></div><div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">📦 الشراء والمخزون</b><label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label></div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;"><label><input type="checkbox" data-f="allowPurchase" checked=""> فواتير الشراء</label><label><input type="checkbox" data-f="allowPurchaseReturn" checked=""> مرتجع الشراء</label><label><input type="checkbox" data-f="allowAddProduct" checked=""> إضافة صنف جديد</label><label><input type="checkbox" data-f="allowEditProduct" checked=""> تعديل بيانات الصنف</label><label><input type="checkbox" data-f="allowDeleteProduct"> حذف صنف من المخزون</label><label><input type="checkbox" data-f="allowStockAdjust" checked=""> تسوية وجرد المخزون</label><label><input type="checkbox" data-f="allowViewStock" checked=""> عرض المخازن والمخزون</label></div></div><div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">💰 التكلفة والذكاء الاصطناعي</b><label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label></div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;"><label><input type="checkbox" data-f="allowViewCost"> عرض سعر الشراء في الصنف</label><label><input type="checkbox" data-f="allowViewCostHistory"> عرض آخر ومتوسط سعر الشراء</label><label><input type="checkbox" data-f="allowAI" checked=""> استخدام مساعد الذكاء الاصطناعي</label></div></div><div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">🧾 الفواتير</b><label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label></div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;"><label><input type="checkbox" data-f="allowViewInvoices" checked=""> عرض الفواتير</label><label><input type="checkbox" data-f="allowEditInv"> تعديل الفواتير</label><label><input type="checkbox" data-f="allowDelInv"> حذف الفواتير</label><label><input type="checkbox" data-f="allowPrintInv" checked=""> طباعة الفواتير</label><label><input type="checkbox" data-f="allowExportInv" checked=""> تصدير الفواتير Excel</label><label><input type="checkbox" data-f="allowSearchInv" checked=""> بحث الفواتير</label></div></div><div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">👥 العملاء والخزينة والتقارير</b><label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label></div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;"><label><input type="checkbox" data-f="allowViewAccounts" checked=""> عرض الحسابات والعملاء</label><label><input type="checkbox" data-f="allowAddAccount" checked=""> إضافة عميل / مورد</label><label><input type="checkbox" data-f="allowEditAccount" checked=""> تعديل حساب</label><label><input type="checkbox" data-f="allowDeleteAccount"> حذف حساب</label><label><input type="checkbox" data-f="allowRecordPayment" checked=""> تسجيل دفع / تحصيل</label><label><input type="checkbox" data-f="allowViewDebts" checked=""> عرض الديون والمستحقات</label><label><input type="checkbox" data-f="allowCashbox" checked=""> حركات الخزينة</label><label><input type="checkbox" data-f="allowSafeTransfer" checked=""> التحويل للخزنة الرئيسية</label><label><input type="checkbox" data-f="allowViewSafe" checked=""> عرض أرصدة الخزنة</label><label><input type="checkbox" data-f="allowExpense" checked=""> تسجيل المصروفات</label><label><input type="checkbox" data-f="allowViewReports" checked=""> عرض التقارير</label><label><input type="checkbox" data-f="allowViewProfit"> عرض الأرباح</label></div></div><div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">⚙️ النظام</b><label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label></div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;"><label><input type="checkbox" data-f="allowSettings"> فتح الإعدادات</label><label><input type="checkbox" data-f="allowManageCashiers"> إدارة الكاشيرات وصلاحياتهم</label><label><input type="checkbox" data-f="allowBackup"> النسخ الاحتياطي والتصدير</label><label><input type="checkbox" data-f="allowRestore"> استرجاع نسخة احتياطية</label><label><input type="checkbox" data-f="allowDeleteAll"> مسح كل البيانات (خطر)</label><label><input type="checkbox" data-f="allowViewLogs"> عرض سجل النشاط</label><label><input type="checkbox" data-f="allowBarcode" checked=""> الباركود والماسح</label><label><input type="checkbox" data-f="allowOCR" checked=""> قراءة الفاتورة بالكاميرا (OCR)</label></div></div><label style="display:block;margin-top:10px;font-size:12px;">الفواتير بعد الإنشاء: <select data-f="invLock" style="width:auto;margin:0;padding:3px 6px;font-size:12px;"><option value="day" selected="">تُقفل بعد 24 ساعة</option><option value="open">تبقى مفتوحة للتعديل</option></select></label>
         <div style="margin-top:8px;display:flex;gap:6px;">
           <button type="button" class="btn btn-xs c-green" data-act="saveCashier">حفظ</button>
           <button type="button" class="btn btn-xs c-red" data-act="delCashier">حذف</button>
@@ -3018,7 +3013,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <div id="ocrModal" class="modal-overlay">
     <div class="modal-card ocr-card" data-has-home-cancel="1"><button type="button" class="btn btn-xs c-red" style="float: left; margin-bottom: 6px; margin-right: 6px;">إلغاء / الرئيسية ✖</button>
       <h3 style="margin-bottom:6px;color:#0f172a;font-size:16px;font-weight:800;">📷 قراءة فاتورة بالكاميرا</h3>
-      <p style="font-size:12px;color:#475569;margin-bottom:8px;line-height:1.6;">صوّر الفاتورة الورقية (أو اختر صورة) وسيقرأ البرنامج الأصناف والكميات والأسعار، ثم تراجعها وتضيفها لفاتورة <b id="ocrTypeLbl">الشراء</b> الحالية. يتطلب اتصالاً بالإنترنت أول مرة لتحميل محرك القراءة.</p>
+      <p style="font-size:12px;color:#475569;margin-bottom:8px;line-height:1.6;">صوّر الفاتورة الورقية (أو اختر صورة) وسيقرأ البرنامج الأصناف والكميات والأسعار، ثم تراجعها وتضيفها لفاتورة <b id="ocrTypeLbl">البيع</b> الحالية. يتطلب اتصالاً بالإنترنت أول مرة لتحميل محرك القراءة.</p>
 
       <div id="ocrStep1">
         <div class="ocr-cam"><video id="ocrVideo" autoplay="" playsinline="" muted=""></video></div>
@@ -6908,23 +6903,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 #r13-sizeBar{background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;direction:rtl;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #r13-sizeBar input[type=range]{flex:1;accent-color:#f59e0b}
 </style>
-<div id="r13-searchModal" class="r13-modal"><div class="r13-sheet">
-<button onclick="document.getElementById('r13-searchModal').classList.remove('open')" style="float:left;background:#f1f5f9;border:0;padding:8px 14px;border-radius:10px;cursor:pointer">✕</button>
+<div id="r13-searchModal" class="r13-modal" data-r30close="1"><div class="r13-sheet">
+<button onclick="document.getElementById('r13-searchModal').classList.remove('open')" style="float:left;background:#f1f5f9;border:0;padding:8px 14px;border-radius:10px;cursor:pointer" data-r30close="1">✕</button>
 <h3 style="margin:6px 0 2px">🔍 بحث فواتير</h3>
 <input id="r13-q" placeholder="اكتب أول حرف من اسم العميل أو البضاعة" autocomplete="off">
 <div id="r13-sug" class="r13-sug" style="display:none"></div>
 <div class="r13-row"><button class="r13-btn" style="background:#0f172a;color:#fff" id="r13-doSearch">بحث</button></div>
 <div id="r13-results"></div>
 </div></div>
-<div id="r13-gpsModal" class="r13-modal"><div class="r13-sheet">
-<button onclick="document.getElementById('r13-gpsModal').classList.remove('open')" style="float:left;background:#f1f5f9;border:0;padding:8px 14px;border-radius:10px;cursor:pointer">✕</button>
+<div id="r13-gpsModal" class="r13-modal" data-r30close="1"><div class="r13-sheet">
+<button onclick="document.getElementById('r13-gpsModal').classList.remove('open')" style="float:left;background:#f1f5f9;border:0;padding:8px 14px;border-radius:10px;cursor:pointer" data-r30close="1">✕</button>
 <h3 style="margin:6px 0">🛰️ متابعة السيارات</h3>
 <input id="r13-vehName" placeholder="اسم العربية / السواق"><input id="r13-vehPlate" placeholder="رقم اللوحة">
 <div class="r13-row"><button class="r13-btn" style="background:#0284c7;color:#fff" id="r13-vehAdd">➕ إضافة عربية</button><button class="r13-btn" style="background:#111;color:#fff" id="r13-myLoc">📍 موقعي</button></div>
 <div style="height:250px;border-radius:12px;overflow:hidden;margin-top:10px;border:1px solid #eee"><iframe id="r13-map" style="width:100%;height:100%;border:0" src="https://www.openstreetmap.org/export/embed.html?bbox=29.5%2C30.0%2C32.5%2C31.5&amp;layer=mapnik&amp;marker=30.9%2C31.2"></iframe></div>
 <div id="r13-vehList"></div>
 </div></div>
-<div id="r13-pinModal" class="r13-modal"><div class="r13-sheet" style="max-width:380px"><h3>🔐 الرقم السري</h3><p id="r13-pinMsg">الاسترجاع / الحذف محتاج الرقم السري</p><input id="r13-pinInput" type="password" inputmode="numeric" placeholder="اكتب الرقم السري" style="text-align:center;font-size:20px"><div class="r13-row"><button class="r13-btn" id="r13-pinOk" style="background:#10b981;color:#fff">تأكيد</button><button class="r13-btn" onclick="document.getElementById('r13-pinModal').classList.remove('open')">إلغاء</button></div><p style="font-size:11px;color:#94a3b8">الافتراضي: 1234</p></div></div>
+<div id="r13-pinModal" class="r13-modal" data-r30close="1"><div class="r13-sheet" style="max-width:380px"><h3>🔐 الرقم السري</h3><p id="r13-pinMsg">الاسترجاع / الحذف محتاج الرقم السري</p><input id="r13-pinInput" type="password" inputmode="numeric" placeholder="اكتب الرقم السري" style="text-align:center;font-size:20px"><div class="r13-row"><button class="r13-btn" id="r13-pinOk" style="background:#10b981;color:#fff" data-r30close="1">تأكيد</button><button class="r13-btn" onclick="document.getElementById('r13-pinModal').classList.remove('open')">إلغاء</button></div><p style="font-size:11px;color:#94a3b8">الافتراضي: 1234</p></div></div>
 <script>
 window.openR13Search=function(){document.getElementById('r13-searchModal').classList.add('open');setTimeout(function(){var q=document.getElementById('r13-q');if(q)q.focus();},150);};
 window.openR13GPS=function(){document.getElementById('r13-gpsModal').classList.add('open');if(window.r13RenderVeh)window.r13RenderVeh();};
@@ -7493,6 +7488,136 @@ setInterval(makeSortable,3000); makeSortable();
   }
 })();
 </script>
+
+<style>
+.r18-btn{padding:8px 10px;border:0;border-radius:8px;font-weight:800;cursor:pointer;font-size:13px}
+.r18-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999999;display:none;overflow:auto;padding:12px;direction:rtl}
+.r18-modal.open{display:block}
+.r18-sheet{background:#fff;border-radius:12px;max-width:520px;margin:20px auto;padding:16px;color:#111}
+</style>
+<div id="r18-aiModal" class="r18-modal"><div class="r18-sheet"> <button onclick="document.getElementById('r18-aiModal').classList.remove('open')" style="float:left;background:#f1f5f9;border:0;padding:8px 14px;border-radius:8px;cursor:pointer">✕</button> <h3>🤖 مساعد ذكاء اصطناعي - الفاتورة</h3><div id="r18-aiBody"></div> <div style="display:flex;gap:6px;margin-top:10px"><input id="r18-aiQ" placeholder="اسأل: هكسب كام؟ أنزل السعر؟ ..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #ddd"><button class="r18-btn" style="background:#7c3aed;color:#fff" id="r18-aiAsk">اسأل 🤖</button></div> </div></div>
+<script>
+/* ================= R29: استرجاع مساعد الذكاء الاصطناعي (كان في R18 واتشال في R26) - نسخة متوافقة مع بيانات R28 ================= */
+(function(){
+  'use strict';
+  function aiAllowed(){
+    try{
+      var cur = window.currentCashier || (typeof currentCashier !== 'undefined' ? currentCashier : null);
+      if (cur && cur.perms && cur.perms.allowAI === false) return false;
+    }catch(e){}
+    return true;
+  }
+  function norm(s){ return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim(); }
+  function pick(){ for (var i=0;i<arguments.length;i++){ if (arguments[i]!=null && arguments[i]!=='') return arguments[i]; } return undefined; }
+  /* متوسط سعر الشراء من فواتير الشراء + تعريف الصنف - متوافق مع شكل بيانات R28 (حقل buy) */
+  function costHistory(name){
+    var costs=[];
+    try{
+      var invs = (typeof invoices !== 'undefined' && Array.isArray(invoices)) ? invoices : JSON.parse(localStorage.getItem('sahl_invoices')||'[]');
+      invs.forEach(function(inv){
+        var items = inv.items||inv.cart||inv.lines||[];
+        items.forEach(function(it){
+          var n = it.name||it.product||it.item||'';
+          if (norm(n)===norm(name) || norm(n).indexOf(norm(name))>=0 || norm(name).indexOf(norm(n))>=0){
+            var tp = inv.type||inv.kind||'';
+            var hasBuy = pick(it.buy, it.cost, it.buyPrice, it.purchasePrice) != null;
+            if (hasBuy || /شراء|purchase/.test(tp)){
+              var c = parseFloat(pick(it.buy, it.cost, it.buyPrice, it.purchasePrice, it.price) || 0);
+              if (c>0) costs.push({cost:c, date:inv.date||inv.createdAt||'', qty:parseFloat(it.qty||1)});
+            }
+          }
+        });
+      });
+    }catch(e){}
+    try{
+      var prods = (typeof products !== 'undefined' && Array.isArray(products)) ? products : JSON.parse(localStorage.getItem('sahl_products')||'[]');
+      prods.forEach(function(p){
+        if (norm(p.name||'')===norm(name)){
+          var c = parseFloat(pick(p.buy, p.buyPrice, p.cost, p.purchasePrice) || 0);
+          if (c>0) costs.push({cost:c, date:'من تعريف الصنف', qty:1});
+        }
+      });
+    }catch(e){}
+    if (!costs.length) return null;
+    var last = costs[costs.length-1];
+    var sum=0, q=0; costs.forEach(function(x){sum+=x.cost*x.qty; q+=x.qty;});
+    return {last:last.cost, lastDate:last.date, avg:q?sum/q:0, count:costs.length, min:Math.min.apply(null,costs.map(function(x){return x.cost;})), max:Math.max.apply(null,costs.map(function(x){return x.cost;}))};
+  }
+  function readCartRows(){
+    var rows=[];
+    document.querySelectorAll('#cartBody tr').forEach(function(tr){
+      var c = tr.querySelectorAll('td');
+      if (c.length>=4) rows.push({
+        name: (c[1].textContent||'').trim(),
+        qty: parseFloat(c[2].querySelector('input') ? c[2].querySelector('input').value : 0) || 0,
+        price: parseFloat(c[3].querySelector('input') ? c[3].querySelector('input').value : 0) || 0
+      });
+    });
+    return rows;
+  }
+  window.r18AI = function(){
+    if (!aiAllowed()){ alert('⛔ صلاحيتك لا تسمح باستخدام الذكاء الاصطناعي'); return; }
+    var rows = readCartRows();
+    var showCost = true;
+    try{ var curC = window.currentCashier || (typeof currentCashier !== 'undefined' ? currentCashier : null); if (curC && curC.perms && curC.perms.allowViewCost === false) showCost = false; }catch(e){}
+    var body = document.getElementById('r18-aiBody');
+    if (!rows.length){ body.innerHTML = '<p>الفاتورة فاضية - ضيف أصناف الأول وبعدين اسألني.</p>'; }
+    else {
+      var total=0, costTotal=0, warn=[];
+      rows.forEach(function(r){
+        total += r.qty*r.price;
+        var h = costHistory(r.name);
+        var c = h ? h.avg : 0;
+        costTotal += r.qty*c;
+        if (h && r.price < c) warn.push(r.name+' بيتباع بأقل من تكلفته ('+r.price+' < '+c.toFixed(2)+')');
+      });
+      var profit = total - costTotal;
+      body.innerHTML = '<div style="background:#f5f3ff;padding:12px;border-radius:10px;line-height:2">'
+        +'<b>إجمالي الفاتورة:</b> '+total.toFixed(2)+' ج<br>'
+        + (showCost ? '<b>إجمالي التكلفة (متوسط الشراء):</b> '+costTotal.toFixed(2)+' ج<br>' : '')
+        + (showCost ? '<b>المكسب المتوقع:</b> '+profit.toFixed(2)+' ج ('+(total?((profit/total)*100).toFixed(1):0)+'%)<br>' : '')
+        + (showCost ? (warn.length?'<span style="color:#dc2626"><b>⚠️ تحذير:</b><br>'+warn.join('<br>')+'</span>':'<span style="color:#16a34a">✅ مفيش صنف بيتباع بخسارة</span>') : '<span style="color:#64748b">🔒 التكلفة والمكسب مخفيين - مفيش صلاحية عرض سعر الشراء</span>')
+        +'</div>' + (showCost ? '<p style="font-size:13px;color:#64748b;margin-top:8px">اقتراحي: سعر البيع المثالي = متوسط الشراء × 1.25. لو هامش الربح أقل من 10%، ارفع السعر أو خد خصم أكبر من المورد.</p>' : '');
+    }
+    document.getElementById('r18-aiModal').classList.add('open');
+  };
+  var askBtn = document.getElementById('r18-aiAsk');
+  if (askBtn) askBtn.onclick = function(){
+    var q = document.getElementById('r18-aiQ').value.trim();
+    var body = document.getElementById('r18-aiBody');
+    if (!q){ alert('اكتب سؤالك'); return; }
+    var rows = readCartRows();
+    var showCost = true;
+    try{ var curC = window.currentCashier || (typeof currentCashier !== 'undefined' ? currentCashier : null); if (curC && curC.perms && curC.perms.allowViewCost === false) showCost = false; }catch(e){}
+    var ans = '<p><b>سؤالك:</b> '+q+'</p>';
+    if (/مكسب|ربح|هكسب/.test(q)){
+      var t=0, ct=0;
+      rows.forEach(function(r){ t += r.qty*r.price; var h = costHistory(r.name); ct += r.qty*(h?h.avg:0); });
+      ans += showCost ? '<p>💰 مكسبك المتوقع في الفاتورة دي: <b>'+(t-ct).toFixed(2)+' ج</b> من إجمالي '+t.toFixed(2)+' ج.</p>' : '<p>🔒 مكسب الفاتورة مخفي - مفيش صلاحية عرض سعر الشراء.</p>';
+    }
+    else if (/سعر|أنزل|ارفع|خصم/.test(q)){ ans += '<p>💡 قاعدة ذهبية: سعر البيع = متوسط الشراء × 1.25. متعملش خصم يوصّل السعر تحت التكلفة.</p>'; }
+    else if (/اشتري|مخزون|ناقص/.test(q)){ ans += '<p>📦 راجع الأصناف اللي رصيدها قرب يخلص في المخازن، واشتريها قبل ما تخلص، وخد من المورد سعر أقل من آخر سعر شراء.</p>'; }
+    else { ans += '<p>🤖 نصيحتي: راجع هامش الربح في الفاتورة فوق، ومتخليش أي صنف يتباع تحت متوسط سعر شراؤه.</p>'; }
+    body.innerHTML = ans + body.innerHTML;
+    document.getElementById('r18-aiQ').value = '';
+  };
+  function injectAIButton(){
+    var pos = document.getElementById('v-pos') || document.getElementById('v-log');
+    if (pos && !document.getElementById('r18-aiBtn')){
+      var b = document.createElement('button');
+      b.id = 'r18-aiBtn'; b.type = 'button'; b.className = 'r18-btn';
+      b.style.cssText = 'background:#7c3aed;color:#fff;margin:8px';
+      b.textContent = '🤖 ذكاء اصطناعي';
+      b.onclick = function(){ window.r18AI(); };
+      pos.insertBefore(b, pos.firstChild);
+    }
+  }
+  setInterval(injectAIButton, 2500);
+  injectAIButton();
+  console.log('R29 AI assistant restored');
+})();
+</script>
+
 
 
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
@@ -8115,7 +8240,62 @@ setInterval(makeSortable,3000); makeSortable();
   const uid = () => Date.now() + Math.floor(Math.random() * 100000);
 
   /* ---------- defaults for new settings ---------- */
-  const DEF_PERMS = { allowDiscount: true, allowPriceEdit: true, allowCashbox: true, invLock: 'day', allowEditInv: false, allowDelInv: false };
+  const DEF_PERMS = { allowSell: true, allowSaleReturn: true, allowDiscount: true, allowPriceEdit: true, allowChangeQty: true, allowDeleteCartItem: true, allowClearCart: true, allowHoldInvoice: true, allowQuote: true, allowFreeItem: false, allowSellBelowCost: false, allowPurchase: true, allowPurchaseReturn: true, allowAddProduct: true, allowEditProduct: true, allowDeleteProduct: false, allowStockAdjust: true, allowViewStock: true, allowViewCost: false, allowViewCostHistory: false, allowAI: true, allowViewInvoices: true, allowEditInv: false, allowDelInv: false, allowPrintInv: true, allowExportInv: true, allowSearchInv: true, allowViewAccounts: true, allowAddAccount: true, allowEditAccount: true, allowDeleteAccount: false, allowRecordPayment: true, allowViewDebts: true, allowCashbox: true, allowSafeTransfer: true, allowViewSafe: true, allowExpense: true, allowViewReports: true, allowViewProfit: false, allowSettings: false, allowManageCashiers: false, allowBackup: false, allowRestore: false, allowDeleteAll: false, allowViewLogs: false, allowBarcode: true, allowOCR: true, invLock: 'day' };
+/* R31-PERM-BLOCK-START */
+const PERM_GROUPS = [
+  { title: '🛒 البيع والفاتورة', perms: [['allowSell','البيع وعرض شاشة نقطة البيع'],['allowSaleReturn','مرتجع المبيعات'],['allowDiscount','الخصم والإضافة'],['allowPriceEdit','تعديل سعر الصنف في الفاتورة'],['allowChangeQty','تعديل الكمية في الفاتورة'],['allowDeleteCartItem','حذف صنف من الفاتورة'],['allowClearCart','مسح الفاتورة كلها'],['allowHoldInvoice','تعليق / استدعاء فاتورة'],['allowQuote','عروض الأسعار'],['allowFreeItem','بيع صنف مجاناً (سعر صفر)'],['allowSellBelowCost','البيع بأقل من سعر الشراء']] },
+  { title: '📦 الشراء والمخزون', perms: [['allowPurchase','فواتير الشراء'],['allowPurchaseReturn','مرتجع الشراء'],['allowAddProduct','إضافة صنف جديد'],['allowEditProduct','تعديل بيانات الصنف'],['allowDeleteProduct','حذف صنف من المخزون'],['allowStockAdjust','تسوية وجرد المخزون'],['allowViewStock','عرض المخازن والمخزون']] },
+  { title: '💰 التكلفة والذكاء الاصطناعي', perms: [['allowViewCost','عرض سعر الشراء في الصنف'],['allowViewCostHistory','عرض آخر ومتوسط سعر الشراء'],['allowAI','استخدام مساعد الذكاء الاصطناعي']] },
+  { title: '🧾 الفواتير', perms: [['allowViewInvoices','عرض الفواتير'],['allowEditInv','تعديل الفواتير'],['allowDelInv','حذف الفواتير'],['allowPrintInv','طباعة الفواتير'],['allowExportInv','تصدير الفواتير Excel'],['allowSearchInv','بحث الفواتير']] },
+  { title: '👥 العملاء والخزينة والتقارير', perms: [['allowViewAccounts','عرض الحسابات والعملاء'],['allowAddAccount','إضافة عميل / مورد'],['allowEditAccount','تعديل حساب'],['allowDeleteAccount','حذف حساب'],['allowRecordPayment','تسجيل دفع / تحصيل'],['allowViewDebts','عرض الديون والمستحقات'],['allowCashbox','حركات الخزينة'],['allowSafeTransfer','التحويل للخزنة الرئيسية'],['allowViewSafe','عرض أرصدة الخزنة'],['allowExpense','تسجيل المصروفات'],['allowViewReports','عرض التقارير'],['allowViewProfit','عرض الأرباح']] },
+  { title: '⚙️ النظام', perms: [['allowSettings','فتح الإعدادات'],['allowManageCashiers','إدارة الكاشيرات وصلاحياتهم'],['allowBackup','النسخ الاحتياطي والتصدير'],['allowRestore','استرجاع نسخة احتياطية'],['allowDeleteAll','مسح كل البيانات (خطر)'],['allowViewLogs','عرض سجل النشاط'],['allowBarcode','الباركود والماسح'],['allowOCR','قراءة الفاتورة بالكاميرا (OCR)']] }
+];
+const PERM_PRESETS = {
+  cashier: { ...DEF_PERMS },
+  supervisor: { ...DEF_PERMS, allowEditInv: true, allowDeleteProduct: true, allowViewCost: true, allowViewCostHistory: true, allowViewProfit: true, allowViewLogs: true },
+  full: {}
+};
+Object.keys(DEF_PERMS).forEach(function(k){ if (k !== 'invLock' && k !== 'allowDeleteAll') PERM_PRESETS.full[k] = true; });
+PERM_PRESETS.full.invLock = 'open';
+PERM_PRESETS.full.allowDeleteAll = false; // القالب الكامل بيفتح كل حاجة ما عدا مسح كل البيانات
+function cashierPermsHTML(c){
+  var out = '';
+  PERM_GROUPS.forEach(function(g){
+    out += '<div class="perm-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:8px;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
+      + '<b style="font-size:13px;">' + g.title + '</b>'
+      + '<label style="font-size:11px;color:#64748b;"><input type="checkbox" onclick="window.togglePermGroup(this)" style="width:auto;margin:0;"> تحديد الكل</label>'
+      + '</div><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:12px;">';
+    g.perms.forEach(function(p){
+      out += '<label><input type="checkbox" data-f="' + p[0] + '" ' + ((c.perms && c.perms[p[0]]) ? 'checked' : '') + '> ' + p[1] + '</label>';
+    });
+    out += '</div></div>';
+  });
+  out += '<label style="display:block;margin-top:10px;font-size:12px;">الفواتير بعد الإنشاء: '
+    + '<select data-f="invLock" style="width:auto;margin:0;padding:3px 6px;font-size:12px;">'
+    + '<option value="day" ' + (c.perms.invLock === 'day' ? 'selected' : '') + '>تُقفل بعد ' + storeInfo.invoiceEditHours + ' ساعة</option>'
+    + '<option value="open" ' + (c.perms.invLock === 'open' ? 'selected' : '') + '>تبقى مفتوحة للتعديل</option>'
+    + '</select></label>';
+  return out;
+}
+window.togglePermGroup = function(chk){
+  var box = chk.closest('.perm-group');
+  if (!box) return;
+  box.querySelectorAll('input[type="checkbox"][data-f]').forEach(function(cb){ cb.checked = chk.checked; });
+};
+window.applyCashierPreset = function(btn, preset){
+  var row = btn.closest('.cash-row');
+  var p = PERM_PRESETS[preset];
+  if (!row || !p) return;
+  row.querySelectorAll('input[type="checkbox"][data-f]').forEach(function(cb){
+    var f = cb.getAttribute('data-f');
+    if (f === 'active') return;
+    if (p[f] !== undefined) cb.checked = !!p[f];
+  });
+  var lk = row.querySelector('[data-f="invLock"]');
+  if (lk && p.invLock) lk.value = p.invLock;
+};
+/* R31-PERM-BLOCK-END */
   if (!storeInfo.cashiers || !storeInfo.cashiers.length) {
     storeInfo.cashiers = [{ id: 1, name: 'الكاشير الأول', pin: String(storeInfo.cashierPass || '0000'), active: true, perms: { ...DEF_PERMS } }];
   }
@@ -8222,18 +8402,13 @@ setInterval(makeSortable,3000); makeSortable();
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;align-items:center;">
           <label><input type="checkbox" data-f="active" ${c.active ? 'checked' : ''}> نشط</label>
-          <label><input type="checkbox" data-f="allowDiscount" ${c.perms.allowDiscount ? 'checked' : ''}> يسمح بالخصم/الإضافة</label>
-          <label><input type="checkbox" data-f="allowPriceEdit" ${c.perms.allowPriceEdit ? 'checked' : ''}> يسمح بتعديل السعر</label>
-          <label><input type="checkbox" data-f="allowCashbox" ${c.perms.allowCashbox ? 'checked' : ''}> يسمح بحركات الخزينة</label>
-          <label><input type="checkbox" data-f="allowEditInv" ${c.perms.allowEditInv ? 'checked' : ''}> يسمح بتعديل الفواتير</label>
-          <label><input type="checkbox" data-f="allowDelInv" ${c.perms.allowDelInv ? 'checked' : ''}> يسمح بحذف الفواتير</label>
-          <label>الفواتير بعد الإنشاء:
-            <select data-f="invLock" style="width:auto;margin:0;padding:3px 6px;font-size:12px;">
-              <option value="day" ${c.perms.invLock === 'day' ? 'selected' : ''}>تُقفل بعد ${storeInfo.invoiceEditHours} ساعة</option>
-              <option value="open" ${c.perms.invLock === 'open' ? 'selected' : ''}>تبقى مفتوحة للتعديل</option>
-            </select>
-          </label>
+          </div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-xs" onclick="window.applyCashierPreset(this,'cashier')">👤 كاشير عادي</button>
+          <button type="button" class="btn btn-xs" onclick="window.applyCashierPreset(this,'supervisor')">🧑‍💼 مشرف</button>
+          <button type="button" class="btn btn-xs" onclick="window.applyCashierPreset(this,'full')">👑 كل الصلاحيات</button>
         </div>
+        ${cashierPermsHTML(c)}
         <div style="margin-top:8px;display:flex;gap:6px;">
           <button type="button" class="btn btn-xs c-green" data-act="saveCashier">حفظ</button>
           <button type="button" class="btn btn-xs c-red" data-act="delCashier">حذف</button>
@@ -8248,18 +8423,18 @@ setInterval(makeSortable,3000); makeSortable();
 
   function readRow(row) {
     const get = (f) => row.querySelector(`[data-f="${f}"]`);
+    const perms = {};
+    row.querySelectorAll('input[type="checkbox"][data-f]').forEach(cb => {
+      const f = cb.getAttribute('data-f');
+      if (f !== 'active') perms[f] = cb.checked;
+    });
+    const lk = get('invLock');
+    if (lk) perms.invLock = lk.value;
     return {
       name: get('name').value.trim(),
       pin: normPin(get('pin').value),
       active: get('active').checked,
-      perms: {
-        allowDiscount: get('allowDiscount').checked,
-        allowPriceEdit: get('allowPriceEdit').checked,
-        allowCashbox: get('allowCashbox').checked,
-        allowEditInv: get('allowEditInv').checked,
-        allowDelInv: get('allowDelInv').checked,
-        invLock: get('invLock').value
-      }
+      perms
     };
   }
 
@@ -11762,6 +11937,142 @@ window.sohlReportFromRows = sohlReportFromRows;
   window.SahlFiles = { readFiles, applyAll, exportOne, exportAll, sheetFor, makeCtx, computePL };
 })();
 </script>
+
+<script>
+/* ================= R30: إصلاح قفل نافذة بحث فواتير (والـ GPS) =================
+   السبب: النافذة كانت بتتفتح بـ style.display='block' (طريقة v15) بينما زرار ✕ كان بيشيل كلاس 'open' بس (طريقة R13) - فالـ display:block كان بيفضل واقف والنافذة متتقفلش.
+   الحل: القفل بيشيل الاتنين مع بعض، والفتح بقى موحّد على الكلاس، + قفل بالضغطة على الخلفية وزر Escape. */
+(function(){
+  'use strict';
+  function closeModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('open');
+    m.style.display = 'none';
+  }
+  function bindModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    if (!m.dataset.r30close){
+      m.dataset.r30close = '1';
+      m.addEventListener('click', function(e){
+        if (e.target === m) closeModal(id); /* ضغطة على الخلفية الغامقة */
+      });
+    }
+    var x = m.querySelector('button');
+    if (x && !x.dataset.r30close){
+      x.dataset.r30close = '1';
+      x.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal(id);
+      });
+    }
+  }
+  function bindAll(){
+    document.querySelectorAll('.r13-modal').forEach(function(m){ if (m.id) bindModal(m.id); });
+    bindModal('r13-searchModal');
+    bindModal('r13-gpsModal');
+  }
+  function wrapOpen(name){
+    var orig = window[name];
+    if (typeof orig !== 'function' || orig._r30wrapped) return;
+    var wrapped = function(){
+      var r = orig.apply(this, arguments);
+      var id = (name === 'openR13GPS') ? 'r13-gpsModal' : 'r13-searchModal';
+      var m = document.getElementById(id);
+      if (m){ m.style.display = ''; m.classList.add('open'); }
+      bindModal(id);
+      setTimeout(function(){ var q = document.getElementById('r13-q'); if (q) q.focus(); }, 150);
+      return r;
+    };
+    wrapped._r30wrapped = true;
+    window[name] = wrapped;
+  }
+  window.closeR13Search = function(){ closeModal('r13-searchModal'); };
+  window.closeR13GPS = function(){ closeModal('r13-gpsModal'); };
+  document.addEventListener('keydown', function(e){
+    if (e && e.key === 'Escape'){
+      closeModal('r13-searchModal');
+      closeModal('r13-gpsModal');
+    }
+  });
+  wrapOpen('openR13Search');
+  wrapOpen('openR13GPS');
+  bindAll();
+  setInterval(bindAll, 1500);
+  console.log('R30 search modal close fix loaded');
+})();
+</script>
+
+<script>
+/* ================= R31: تطبيق صلاحيات الكاشير الموسّعة (46 اختيار) ================= */
+(function(){
+  'use strict';
+  function curPerms(){
+    try{
+      if (typeof currentRole !== 'undefined' && currentRole === 'cashier' && typeof currentCashier !== 'undefined' && currentCashier) return currentCashier.perms || {};
+    }catch(e){}
+    return null;
+  }
+  function deny(p, key){ return !!(p && p[key] === false); }
+  function applyPerms31(){
+    var p = curPerms();
+    document.querySelectorAll('.bnav-item').forEach(function(el){
+      if (!p){ el.style.display = ''; return; }
+      var v = el.getAttribute('data-nav');
+      if (v === 'v-safe') el.style.display = (deny(p,'allowViewSafe') && deny(p,'allowCashbox')) ? 'none' : '';
+      else if (v === 'v-pos') el.style.display = deny(p,'allowSell') ? 'none' : '';
+      else if (v === 'v-inv') el.style.display = deny(p,'allowViewStock') ? 'none' : '';
+      else if (v === 'v-log') el.style.display = deny(p,'allowViewInvoices') ? 'none' : '';
+      else el.style.display = '';
+    });
+    var tileMap = { sale:'allowSell', sale_return:'allowSaleReturn', purchase:'allowPurchase', purchase_return:'allowPurchaseReturn', quote:'allowQuote', add:'allowAddProduct', inv:'allowViewStock', log:'allowViewInvoices', acc:'allowViewAccounts', safe:'allowViewSafe', journal:'allowViewReports', checks:'allowRecordPayment', rep:'allowViewReports', xls:'allowExportInv', set:'allowSettings', r13search:'allowSearchInv', shift:'allowCashbox' };
+    document.querySelectorAll('.tile').forEach(function(el){
+      if (!p){ el.style.display = ''; return; }
+      var k = el.getAttribute('data-key');
+      if (k === 'safe') el.style.display = (deny(p,'allowViewSafe') && deny(p,'allowCashbox')) ? 'none' : '';
+      else if (tileMap[k]) el.style.display = deny(p, tileMap[k]) ? 'none' : '';
+    });
+    if (p){
+      var cab = document.getElementById('cashierAdminBox');
+      if (cab){ var card = cab.closest('.card'); if (card) card.style.display = deny(p,'allowManageCashiers') ? 'none' : ''; }
+      ['btnExportSahl','btnBackupAll','btnExportBak','btnExportJson','btnBackupWord'].forEach(function(id){
+        var el = document.getElementById(id); if (el) el.style.display = deny(p,'allowBackup') ? 'none' : '';
+      });
+      var imp = document.getElementById('importXlsFile');
+      if (imp){ var lbl = imp.closest('label'); if (lbl) lbl.style.display = deny(p,'allowRestore') ? 'none' : ''; }
+      var ex = document.getElementById('extraSetBox');
+      if (ex){ var card2 = ex.closest('.card'); if (card2) card2.style.display = deny(p,'allowSettings') ? 'none' : ''; }
+    } else {
+      ['cashierAdminBox','extraSetBox'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el){ var card = el.closest('.card'); if (card) card.style.display = ''; }
+      });
+      ['btnExportSahl','btnBackupAll','btnExportBak','btnExportJson','btnBackupWord'].forEach(function(id){
+        var el = document.getElementById(id); if (el) el.style.display = '';
+      });
+      var imp2 = document.getElementById('importXlsFile');
+      if (imp2){ var lbl2 = imp2.closest('label'); if (lbl2) lbl2.style.display = ''; }
+    }
+  }
+  window.applyCashierPerms31 = applyPerms31;
+  function wrapFn(name){
+    var orig = window[name];
+    if (typeof orig !== 'function' || orig._r31) return;
+    var w = function(){ var r = orig.apply(this, arguments); applyPerms31(); return r; };
+    w._r31 = true; window[name] = w;
+  }
+  wrapFn('applyRole');
+  wrapFn('renderCart');
+  wrapFn('switchView');
+  setInterval(applyPerms31, 2500);
+  applyPerms31();
+  console.log('R31 extended cashier perms loaded');
+})();
+</script>
+
+
 </body><!-- ============================================================
      ADDON 10: أرباح وخسائر كل فاتورة + إكمال تلقائي شامل + زر إلغاء يعود للرئيسية
      ============================================================ --></html>
