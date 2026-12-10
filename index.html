@@ -1713,7 +1713,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- SECURE LOCK SCREEN (WITHOUT ANY PIN NUMBERS DISPLAYED) -->
-  <div id="lockBox" style="display: flex;">
+  <div id="lockBox" style="display: none;">
     <div class="lock-card">
       <div class="lock-top-icon">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -1735,7 +1735,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <div class="pin-display-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
-        <div class="pin-dots" id="pinDotsContainer"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+        <div class="pin-dots" id="pinDotsContainer"><span class="pin-dot filled"></span><span class="pin-dot filled"></span><span class="pin-dot filled"></span><span class="pin-dot filled"></span></div>
         <span style="width:18px;"></span>
       </div>
 
@@ -1790,7 +1790,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <!-- ============================================================
          HOME DASHBOARD VIEW
          ============================================================ -->
-    <div id="v-home" class="view" style="background:transparent;box-shadow:none;">
+    <div id="v-home" class="view active" style="background:transparent;box-shadow:none;">
       <div class="hero-banner">
         <div>
           <div class="hero-title" id="heroStoreTitle">سهل لإدارة الأعمال</div>
@@ -2392,6 +2392,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <option value="negative">🔴 المنتجات السالبة فقط</option></select>
           </div>
         </div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" id="invZeroBtn" class="btn btn-sm c-slate" data-active="0">🙈 إخفاء صفر الكمية</button>
+          <span id="invZeroCount" style="font-size:12px;color:#64748b;"></span>
+        </div>
         <div class="table-wrap">
           <table data-r13s="1">
             <thead><tr><th data-lbl="الباركود" data-oi="0" style="cursor: pointer;">الباركود</th><th data-lbl="الصنف" data-oi="1" style="cursor: pointer;">الصنف</th><th data-lbl="المخزن" data-oi="2" style="cursor: pointer;">المخزن</th><th data-lbl="الكمية" data-oi="3" style="cursor: pointer;">الكمية</th><th data-lbl="شراء" data-oi="4" style="cursor: pointer;">شراء</th><th data-lbl="بيع" data-oi="5" style="cursor: pointer;">بيع</th><th data-lbl="الصلاحية" data-oi="6" style="cursor: pointer;">الصلاحية</th><th data-lbl="تسوية / حذف" data-oi="7" style="cursor: pointer;">تسوية / حذف</th></tr></thead>
@@ -2445,6 +2449,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div><label>الرصيد الافتتاحي (له/عليه)</label><input type="text" id="accBal" value="0" step="any" data-num="1" inputmode="decimal" autocomplete="off"></div>
         </div>
         <button type="button" id="btnAddAcc" class="btn c-green">➕ إضافة حساب</button>
+        <div class="row" style="margin-top:10px;">
+          <div><input type="text" id="accSearch" placeholder="🔍 بحث في العملاء والموردين بالاسم أو الهاتف..."></div>
+          <div><select id="accTypeFilter"><option value="all">الكل (عملاء وموردين)</option><option value="عميل">عملاء فقط</option><option value="مورد">موردين فقط</option></select></div>
+        </div>
+        <div id="accSearchCount" style="font-size:12px;color:#64748b;margin:6px 0 0;"></div>
+        <div style="margin-top:8px;"><button type="button" id="accZeroBtn" class="btn btn-sm c-slate" data-active="0">🙈 إخفاء الأرصدة الصفرية</button></div>
         <div class="table-wrap">
           <table data-r13s="1">
             <thead><tr><th data-lbl="الاسم" data-oi="0" style="cursor: pointer;">الاسم</th><th data-lbl="النوع" data-oi="1" style="cursor: pointer;">النوع</th><th data-lbl="الهاتف" data-oi="2" style="cursor: pointer;">الهاتف</th><th data-lbl="الرصيد" data-oi="3" style="cursor: pointer;">الرصيد</th><th data-lbl="إجراءات" data-oi="4" style="cursor: pointer;">إجراءات</th></tr></thead>
@@ -2729,7 +2739,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <!-- Backup & Index View -->
-    <div id="v-xls" class="view active">
+    <div id="v-xls" class="view">
       <div class="win-header">
         <span class="win-title">💾 النسخ الاحتياطي وتحميل إندكس</span>
         <button type="button" class="btn btn-sm c-red btn-home">الرئيسية ✖</button>
@@ -3119,7 +3129,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   <!-- Fixed Bottom Navigation Bar -->
   <nav class="bottom-nav">
-    <div class="bnav-item" data-nav="v-home">
+    <div class="bnav-item active" data-nav="v-home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
       <span>الرئيسية</span>
     </div>
@@ -12071,6 +12081,115 @@ window.sohlReportFromRows = sohlReportFromRows;
   console.log('R31 extended cashier perms loaded');
 })();
 </script>
+
+<script>
+/* ================= R32: بحث في العملاء والموردين ================= */
+(function(){
+  'use strict';
+  function accNorm(s){ try{ return norm(String(s || '')); }catch(e){ return String(s || '').trim().toLowerCase(); } }
+  function accDigits(s){ return String(s || '').replace(/\D/g, ''); }
+  function filterAccTable(){
+    var inp = document.getElementById('accSearch');
+    var tf = document.getElementById('accTypeFilter');
+    var cnt = document.getElementById('accSearchCount');
+    if (!inp) return;
+    var q = accNorm(inp.value);
+    var qd = accDigits(inp.value);
+    var type = tf ? tf.value : 'all';
+    var shown = 0, total = 0;
+    var _zb = document.getElementById('accZeroBtn');
+    var hideZeroAll = !!(_zb && _zb.dataset.active === '1');
+    document.querySelectorAll('#accBody tr').forEach(function(tr){
+      var cells = tr.querySelectorAll('td');
+      if (cells.length < 4) return;
+      total++;
+      var name = accNorm(cells[0].textContent);
+      var typ = (cells[1].textContent || '').trim();
+      var phone = accDigits(cells[2].textContent);
+      var okType = (type === 'all' || typ === type);
+      var okQ = true;
+      if (q) okQ = (name.indexOf(q) >= 0) || (qd !== '' && phone.indexOf(qd) >= 0);
+      var _bm = String(cells[3].textContent || '').replace(/[^0-9.\-]/g, '');
+      var bal = parseFloat(_bm); if (isNaN(bal)) bal = 0;
+      var show = okType && okQ && !(hideZeroAll && Math.abs(bal) < 0.005);
+      tr.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    if (cnt) cnt.textContent = (q || type !== 'all' || hideZeroAll) ? ('المعروض: ' + shown + ' من ' + total + ' حساب') : '';
+  }
+  window.filterAccTable = filterAccTable;
+  var inp0 = document.getElementById('accSearch');
+  if (inp0) inp0.addEventListener('input', filterAccTable);
+  var tf0 = document.getElementById('accTypeFilter');
+  if (tf0) tf0.addEventListener('change', filterAccTable);
+  var _r = window.render;
+  if (typeof _r === 'function' && !_r._r32){
+    var w = function(){ var r = _r.apply(this, arguments); try{ filterAccTable(); }catch(e){} return r; };
+    w._r32 = true; window.render = w;
+  }
+  filterAccTable();
+})();
+</script>
+
+<script>
+/* ================= R33: إخفاء الأرصدة الصفرية ================= */
+(function(){
+  'use strict';
+  function numFromText(t){ var m = String(t || '').replace(/[^0-9.\-]/g, ''); var v = parseFloat(m); return isNaN(v) ? 0 : v; }
+  function store(k, v){ try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k) === '1'; }catch(e){ return false; } }
+  function paintBtn(btn, on, offTxt, onTxt){
+    if (!btn) return;
+    btn.dataset.active = on ? '1' : '0';
+    btn.textContent = on ? onTxt : offTxt;
+    btn.style.background = on ? '#059669' : '';
+    btn.style.color = on ? '#fff' : '';
+  }
+  function filterInvZero(){
+    var btn = document.getElementById('invZeroBtn');
+    var cnt = document.getElementById('invZeroCount');
+    if (!btn) return;
+    var hide = btn.dataset.active === '1';
+    var shown = 0, total = 0;
+    document.querySelectorAll('#invBody tr').forEach(function(tr){
+      var cells = tr.querySelectorAll('td');
+      if (cells.length < 4) return;
+      total++;
+      var qty = numFromText(cells[3].textContent);
+      var show = !(hide && Math.abs(qty) < 0.000001);
+      tr.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    if (cnt) cnt.textContent = hide ? ('المعروض: ' + shown + ' من ' + total + ' صنف') : '';
+  }
+  window.filterInvZero = filterInvZero;
+  var invBtn = document.getElementById('invZeroBtn');
+  if (invBtn) invBtn.addEventListener('click', function(){
+    var on = invBtn.dataset.active !== '1';
+    paintBtn(invBtn, on, '🙈 إخفاء صفر الكمية', '👁️ إظهار صفر الكمية');
+    store('sahlHideZeroStock', on);
+    filterInvZero();
+  });
+  var accBtn = document.getElementById('accZeroBtn');
+  if (accBtn) accBtn.addEventListener('click', function(){
+    var on = accBtn.dataset.active !== '1';
+    paintBtn(accBtn, on, '🙈 إخفاء الأرصدة الصفرية', '👁️ إظهار الأرصدة الصفرية');
+    store('sahlHideZeroAcc', on);
+    if (typeof window.filterAccTable === 'function') window.filterAccTable();
+  });
+  paintBtn(invBtn, load('sahlHideZeroStock'), '🙈 إخفاء صفر الكمية', '👁️ إظهار صفر الكمية');
+  paintBtn(accBtn, load('sahlHideZeroAcc'), '🙈 إخفاء الأرصدة الصفرية', '👁️ إظهار الأرصدة الصفرية');
+  var _r = window.render;
+  if (typeof _r === 'function' && !_r._r33){
+    var w = function(){ var r = _r.apply(this, arguments); try{ filterInvZero(); }catch(e){} return r; };
+    w._r33 = true; window.render = w;
+  }
+  filterInvZero();
+  if (typeof window.filterAccTable === 'function') window.filterAccTable();
+})();
+</script>
+
+
 
 
 </body><!-- ============================================================
