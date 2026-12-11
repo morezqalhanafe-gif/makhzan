@@ -3780,7 +3780,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     // =========================================================
     // SECURE LOCK SCREEN (NO PIN NUMBERS DISPLAYED)
     // =========================================================
-    let pinBuffer = '';
+    function normPin(v) { return String(v == null ? '' : v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim(); }
+     let pinBuffer = '';
     let selectedLockRole = 'admin';
 
     function updatePinDots() {
@@ -3826,11 +3827,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const adminPin = String(storeInfo.adminPass || '1234');
       const cashierPin = String(storeInfo.cashierPass || '0000');
 
-      if ((selectedLockRole === 'admin' && pinBuffer === adminPin) || pinBuffer === adminPin) {
+      if (normPin(pinBuffer) === normPin(adminPin)) {
         document.getElementById('lockBox').style.display = 'none';
         applyRole('admin');
         showToast('تم تسجيل الدخول بصلاحية مدير النظام');
-      } else if ((selectedLockRole === 'cashier' && pinBuffer === cashierPin) || pinBuffer === cashierPin) {
+      } else if (normPin(pinBuffer) === normPin(cashierPin)) {
         document.getElementById('lockBox').style.display = 'none';
         applyRole('cashier');
         showToast('تم تسجيل الدخول بصلاحية كاشير');
@@ -7505,7 +7506,7 @@ setInterval(makeSortable,3000); makeSortable();
 
   window.verifyAndUnlock = function () {
     const adminPin = String(storeInfo.adminPass || '1234');
-    if (pinBuffer === adminPin) {
+    if (normPin(pinBuffer) === normPin(adminPin)) {
       currentCashier = null;
       $('lockBox').style.display = 'none';
       applyRole('admin');
@@ -7513,7 +7514,7 @@ setInterval(makeSortable,3000); makeSortable();
       checkBackupReminder();
       return;
     }
-    const found = storeInfo.cashiers.find(c => c.active && normPin(c.pin) === normPin(pinBuffer));
+    const found = (storeInfo.cashiers || []).find(c => c.active && normPin(c.pin) === normPin(pinBuffer));
     if (found && pinBuffer !== '') {
       currentCashier = found;
       $('lockBox').style.display = 'none';
