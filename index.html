@@ -2864,7 +2864,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
         return folders;
       }
-      /* IndexedDB لحفظ مقابض المجلدات على الكمبيوتر (File System Access API) */
       function idb() {
         return new Promise(function (res, rej) {
           var req = indexedDB.open('sahl_big', 1);
@@ -2898,7 +2897,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         var payload = buildFullPayload();
         var name = 'Sahl_Backup_' + stamp();
         if (format === 'json') return { blob: new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), filename: name + '.json', label: '.json' };
-        if (format === 'xlsx') return null; /* يُحفظ بدالة Excel الأصلية */
+        if (format === 'xlsx') return null;
         var content = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
         return { blob: new Blob([content], { type: 'application/octet-stream' }), filename: name + '.bak', label: '.bak' };
       }
@@ -2938,7 +2937,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         addHistory({ date: new Date().toLocaleString('ar-EG'), format: b.label, size: (b.blob.size / 1024).toFixed(1) + ' KB', dest: saved ? ('حُفظ في ' + saved + ' مجلد + تنزيل') : 'تنزيل' });
         showToast(saved ? ('تم حفظ النسخة في ' + saved + ' مجلد + تنزيل') : 'تم تنزيل النسخة الاحتياطية');
       }
-      /* أحداث */
       el('btnGoBackupFromSet') && el('btnGoBackupFromSet').addEventListener('click', function () { switchView('v-backup'); });
       el('btnGoBackupFromXls') && el('btnGoBackupFromXls').addEventListener('click', function () { switchView('v-backup'); });
       el('bkAddFolder').addEventListener('click', function () {
@@ -8727,13 +8725,25 @@ setInterval(makeSortable,3000); makeSortable();
       <div><button type="button" id="rsGo" class="btn c-amber">⏪ استرجاع لهذا التاريخ</button></div>
     </div>
     <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;">النسخ التلقائية المتاحة</h4>
-    <div class="table-wrap"><table><thead><tr><th>اليوم</th><th>وقت الحفظ</th><th>المحتوى</th><th>استرجاع</th></tr></thead><tbody id="rsList"></tbody></table></div>`;
+     <div style="margin-bottom:8px;"><button type="button" id="rsGoBackupMethods" class="btn btn-sm c-blue">🗄️ فتح شاشة طرق النسخ الاحتياطي (مجلدات + سحابة + سجل)</button></div>
+    <div class="table-wrap"><table><thead><tr><th>اليوم</th><th>وقت الحفظ</th><th>المحتوى</th><th>استرجاع / حذف</th></tr></thead><tbody id="rsList"></tbody></table></div>`;
 
   async function renderRestoreList() {
     const list = await snapshotsList();
-    restoreCard.querySelector('#rsList').innerHTML = list.slice(0, 60).map((s, i) => `<tr><td>${s.day}</td><td>${new Date(s.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</td><td style="font-size:11px;">${countsOf(s.payload)}</td><td><button type="button" class="btn btn-xs c-amber" data-snap="${i}">استرجاع</button></td></tr>`).join('') || '<tr><td colspan="4">لا توجد نسخ بعد</td></tr>';
+    restoreCard.querySelector('#rsList').innerHTML = list.slice(0, 60).map((s, i) => `<tr><td>${s.day}</td><td>${new Date(s.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</td><td style="font-size:11px;">${countsOf(s.payload)}</td><td style="white-space:nowrap;"><button type="button" class="btn btn-xs c-amber" data-snap="${i}">استرجاع</button> <button type="button" class="btn btn-xs c-red" data-snap-del="${i}">حذف</button></td></tr>`).join('') || '<tr><td colspan="4">لا توجد نسخ بعد</td></tr>';
     restoreCard.querySelector('#rsList').onclick = async (e) => {
-      const b = e.target.closest('[data-snap]'); if (!b) return;
+      const d = e.target.closest('[data-snap-del]');
+       if (d) {
+         const snap = list[Number(d.dataset.snapDel)];
+         if (!snap) return;
+         const ok = await showDialog({ title: '🗑️ حذف نسخة يوم ' + snap.day, msg: 'سيتم حذف النسخة التلقائية بتاعة يوم ' + snap.day + ' نهائياً من الجهاز.\n' + countsOf(snap.payload) + '\n\nهل تريد المتابعة؟' });
+         if (!ok) return;
+         await kvDel('snap:' + snap.day);
+         showToast('تم حذف نسخة يوم ' + snap.day);
+         await renderRestoreList();
+         return;
+       }
+       const b = e.target.closest('[data-snap]'); if (!b) return;
       await restoreSnapshot(list[Number(b.dataset.snap)], '');
     };
   }
@@ -8743,6 +8753,8 @@ setInterval(makeSortable,3000); makeSortable();
     const s = list.find(x => x.day <= d); // latest snapshot on or before the chosen day
     if (!s) return showToast('لا توجد نسخة قبل التاريخ ده', true);
     await restoreSnapshot(s, '');
+   };
+   restoreCard.querySelector('#rsGoBackupMethods').onclick = () => switchView('v-backup');
   };
 
   /* ================= 3) Excel backup with Arabic column headers (+ exact restore data) ================= */
