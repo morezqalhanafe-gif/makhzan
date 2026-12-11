@@ -3971,7 +3971,7 @@
       const remain = Math.max(0, total - paid);
 
       if (payIs('نقدي') || payIs('شبكة') || payIs('تحويل') || paid > 0) {
-        const cashPart = (!payIs('آجل')) ? total : paid;
+        const cashPart = Math.min(Math.max(0, paid), total); /* R47: المدفوع فعلاً فقط يدخل الدُرج (كان يدخل الإجمالي كله حتى لو الدفع جزئي) */
         if (rawType === 'sale' || rawType === 'purchase_return') bal.drawer += (cashPart * multiplier);
         else bal.drawer -= (cashPart * multiplier);
       }
@@ -3979,7 +3979,7 @@
       if ((payIs('آجل') || remain > 0) && invData.party !== 'نقدي عام') {
         const acc = accounts.find(a => a.name === invData.party);
         if (acc) {
-          const debtPart = payIs('آجل') ? remain : 0;
+          const debtPart = remain; /* R47: أي متبقي يتسجل دين على الطرف حتى لو طريقة الدفع نقدي */
           if (rawType === 'sale' || rawType === 'purchase') acc.balance += (debtPart * multiplier);
           else acc.balance -= (debtPart * multiplier);
         }
@@ -4279,6 +4279,7 @@
     // COMPREHENSIVE SAFE & TREASURY OPERATIONS
     // =========================================================
     function updateSafePartyUI() {
+      if (!document.getElementById('safeOp') || !document.getElementById('safePartyRow') || !document.getElementById('safePartySelect')) return;
       const op = document.getElementById('safeOp').value;
       const row = document.getElementById('safePartyRow');
       const lbl = document.getElementById('safePartyLabel');
@@ -4313,6 +4314,7 @@
     }
 
     function refreshSelectedSafePartyBal() {
+      if (!document.getElementById('safePartySelect') || !document.getElementById('safePartyCurrentBal')) return;
       const id = Number(document.getElementById('safePartySelect').value);
       const acc = accounts.find(a => a.id === id);
       document.getElementById('safePartyCurrentBal').value = acc ? `${acc.balance.toFixed(2)} ج.م` : '0.00 ج.م';
@@ -12579,17 +12581,19 @@ window.sohlReportFromRows = sohlReportFromRows;
 })();
 </script>
 
- كانت بترجع المقارنة النصية). */
+<script id="r44Tail">
+/* PATCH R44 (tail) — القفل + التدقيق + الإيصال الحراري، أعيد تغليفه كسكربت صحيح */
 (function(){
   "use strict";
+  var $ = function(id){ return document.getElementById(id); };
   var hashPin = window.__sahlHashPin;
   var pinMatch = window.__sahlPinMatch;
   if (typeof hashPin !== 'function' || typeof pinMatch !== 'function') return;
   /* ---------- 1) شاشة القفل بالمقارنة المشفرة — النسخة الأخيرة الفاصلة ---------- */
   window.verifyAndUnlock = function(){
-    var adminPin = String((typeof storeInfo !== 'undefined' &amp;&amp; storeInfo.adminPass) || '1234');
+    var adminPin = String((typeof storeInfo !== 'undefined' && storeInfo.adminPass) || '1234');
     if (pinMatch(pinBuffer, adminPin)){
-      currentCashier = null;
+      window.currentCashier = null;
       $('lockBox').style.display = 'none';
       applyRole('admin');
       showToast('تم تسجيل الدخول بصلاحية مدير النظام');
@@ -12598,9 +12602,9 @@ window.sohlReportFromRows = sohlReportFromRows;
       return;
     }
     var found = null;
-    try { found = (storeInfo.cashiers||[]).find(function(c){ return c.active &amp;&amp; pinMatch(pinBuffer, c.pin); }); } catch(e){}
-    if (found &amp;&amp; pinBuffer !== ''){
-      currentCashier = found;
+    try { found = (storeInfo.cashiers||[]).find(function(c){ return c.active && pinMatch(pinBuffer, c.pin); }); } catch(e){}
+    if (found && pinBuffer !== ''){
+      window.currentCashier = found;
       $('lockBox').style.display = 'none';
       applyRole('cashier');
       showToast('تم تسجيل الدخول: ' + found.name);
@@ -12612,30 +12616,30 @@ window.sohlReportFromRows = sohlReportFromRows;
   try { var ub = $('btnUnlock'); if (ub){ var nb = ub.cloneNode(true); ub.replaceWith(nb); nb.addEventListener('click', function(){ window.verifyAndUnlock(); }); } } catch(e){}
   /* ---------- 2) إعادة ربط التدقيق (السكربتات اللاحقة كانت بتلغيه) ---------- */
   try{
-    if (typeof openLockScreen === 'function' &amp;&amp; !openLockScreen.__sahlAudit44){
+    if (typeof openLockScreen === 'function' && !openLockScreen.__sahlAudit44){
       var _ols = openLockScreen;
       var ols2 = function(){ try { if (typeof sahlAudit === 'function') sahlAudit('قفل النظام', 'قفل الشاشة'); } catch(e){} return _ols.apply(this, arguments); };
       ols2.__sahlAudit44 = true; openLockScreen = ols2;
     }
   }catch(e){}
   try{
-    if (typeof handleSaveInvoice === 'function' &amp;&amp; !handleSaveInvoice.__sahlAudit44){
+    if (typeof handleSaveInvoice === 'function' && !handleSaveInvoice.__sahlAudit44){
       var _hsi = handleSaveInvoice;
       var hsi2 = function(){ var r = _hsi.apply(this, arguments);
-        try { var inv = (typeof invoices !== 'undefined' &amp;&amp; invoices.length) ? invoices[0] : null;
-          if (inv &amp;&amp; typeof sahlAudit === 'function') sahlAudit('حفظ فاتورة', (inv.type||'') + ' #' + (inv.invNo||'') + ' | ' + (inv.party||'') + ' | ' + Number(inv.total||0).toFixed(2) + ' ج.م'); } catch(e){}
+        try { var inv = (typeof invoices !== 'undefined' && invoices.length) ? invoices[0] : null;
+          if (inv && typeof sahlAudit === 'function') sahlAudit('حفظ فاتورة', (inv.type||'') + ' #' + (inv.invNo||'') + ' | ' + (inv.party||'') + ' | ' + Number(inv.total||0).toFixed(2) + ' ج.م'); } catch(e){}
         return r; };
       hsi2.__sahlAudit44 = true; handleSaveInvoice = hsi2;
     }
   }catch(e){}
   /* ---------- 3) إعادة تطبيق الإيصال الحراري بالباركود فوق آخر نسخة من printInv ---------- */
   try{
-    if (typeof window.printInv === 'function' &amp;&amp; !window.printInv.__sahlThermal44){
+    if (typeof window.printInv === 'function' && !window.printInv.__sahlThermal44){
       var _pi = window.printInv;
       var tp = function(id){
         try{
           var inv = (typeof invoices !== 'undefined') ? invoices.find(function(i){ return i.id === id; }) : null;
-          var mode = null; try { mode = ($('posPrintMode') &amp;&amp; $('posPrintMode').value) || (typeof storeInfo !== 'undefined' &amp;&amp; storeInfo.printFormat) || 'a5'; } catch(e){}
+          var mode = null; try { mode = ($('posPrintMode') && $('posPrintMode').value) || (typeof storeInfo !== 'undefined' && storeInfo.printFormat) || 'a5'; } catch(e){}
           if (!inv || mode !== '80mm' || typeof buildInvoiceHTML !== 'function') return _pi(id);
           var area = $('printArea'), pageStyle = $('dynamicPageStyle');
           if (!area) return _pi(id);
@@ -12659,7 +12663,7 @@ window.sohlReportFromRows = sohlReportFromRows;
   }catch(e){}
   /* ---------- 4) إعادة تطبيق التتبع الحي عند فتح GPS ---------- */
   try{
-    if (typeof window.openR13GPS === 'function' &amp;&amp; !window.openR13GPS.__sahlLive44){
+    if (typeof window.openR13GPS === 'function' && !window.openR13GPS.__sahlLive44){
       var _gps = window.openR13GPS;
       var gps2 = function(){ var r = _gps.apply(this, arguments); try { if (typeof window.sahlGpsStart === 'function') window.sahlGpsStart(); } catch(e){} return r; };
       gps2.__sahlLive44 = true; window.openR13GPS = gps2;
@@ -12677,7 +12681,7 @@ window.sohlReportFromRows = sohlReportFromRows;
   };
   window.sahlPinReset = function(){
     try{
-      if (typeof storeInfo !== 'undefined' &amp;&amp; storeInfo){
+      if (typeof storeInfo !== 'undefined' && storeInfo){
         storeInfo.adminPass = hashPin('1234');
         storeInfo.cashierPass = hashPin('0000');
         if (Array.isArray(storeInfo.cashiers)) storeInfo.cashiers.forEach(function(c){ c.pin = hashPin('0000'); });
@@ -12689,6 +12693,7 @@ window.sohlReportFromRows = sohlReportFromRows;
     }catch(e){ return false; }
   };
 })();
+</script>
 
 <script id="sahlCleanupPatch">
 /* PATCH R46 — تنظيف: حفظ إندكس نظيف + تنبيهات أمان + نسخة قبل أي مزامنة */
