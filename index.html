@@ -1675,6 +1675,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- SECURE LOCK SCREEN (WITHOUT ANY PIN NUMBERS DISPLAYED) -->
+  <div id="lockOptionsBox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:20px;width:min(92vw,360px);text-align:center;">
+      <div style="font-size:18px;font-weight:800;margin-bottom:6px;">🔒 قفل النظام</div>
+      <p style="font-size:12px;color:#64748b;margin-bottom:14px;">عايز تعمل نسخة احتياطية قبل القفل؟</p>
+      <button type="button" id="btnLockOnly" class="btn" style="width:100%;margin-bottom:8px;">🔒 قفل فقط</button>
+      <button type="button" id="btnLockBackup" class="btn c-green" style="width:100%;margin-bottom:8px;">💾 نسخة احتياطية ثم قفل</button>
+      <button type="button" id="btnLockCancel" class="btn c-slate" style="width:100%;">إلغاء</button>
+    </div>
+  </div>
   <div id="lockBox" style="display: none;">
     <div class="lock-card">
       <div class="lock-top-icon">
@@ -2789,7 +2798,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <button type="button" class="btn btn-sm c-blue bk-cloud" data-svc="mega">حفظ نسخة على MEGA</button>
             </div>
           </div>
-          <p style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.7;">الزرار بينزّل النسخة على جهازك وبيفتح موقع الخدمة — ارفع الملف اللي نزل هناك.</p>
+          <div style="border:1px dashed #0284c7;border-radius:10px;padding:10px;margin-top:10px;">
+            <div style="font-size:13px;font-weight:800;">☁️ الرفع المباشر على Dropbox</div>
+            <p style="font-size:11px;color:#64748b;margin:4px 0 8px;line-height:1.7;">هات الرمز من: <b>dropbox.com/developers</b> ← My apps ← Create app ← Generate access token — والصقه هنا مرة واحدة. بعد كده زرار Dropbox هيرفع النسخة على حسابك على طول من غير تنزيل.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input type="password" id="bkDropboxToken" placeholder="الصق رمز Dropbox هنا" style="flex:2;min-width:160px;" dir="ltr">
+              <button type="button" id="bkSaveDropboxToken" class="btn btn-sm c-blue">💾 حفظ الرمز</button>
+              <button type="button" id="bkUploadDropboxNow" class="btn btn-sm c-green">☁️ ارفع النسخة على Dropbox الآن</button>
+            </div>
+            <div id="bkDropboxStatus" style="font-size:11px;color:#334155;margin-top:6px;"></div>
+          </div>
+          <p style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.7;">زرار Drive و MEGA بينزّل النسخة ويفتح موقع الخدمة — أما Dropbox فبيرفع على طول لو الرمز متسجل.</p>
           <button type="button" id="bkGoCloud" class="btn c-purple" style="width:100%;margin-top:8px;">⚡ المزامنة اللحظية (Firebase) — الفواتير توصل للكمبيوتر لوحدها</button>
         </div>
         <div class="card">
@@ -2975,9 +2994,45 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           } else { showToast('المشاركة غير مدعومة على هذا المتصفح — استخدم التنزيل', true); }
         } catch (err) {}
       });
+      function getDropboxToken() { try { return localStorage.getItem('sahl_dropbox_token') || ''; } catch (e) { return ''; } }
+      function setDropboxToken(t) { try { localStorage.setItem('sahl_dropbox_token', t); } catch (e) {} }
+      async function uploadToDropbox() {
+        var token = getDropboxToken();
+        if (!token) { showToast('الصق رمز Dropbox الأول في الخانة اللي فوق', true); var ti = el('bkDropboxToken'); if (ti) ti.focus(); return; }
+        var st = el('bkDropboxStatus'); if (st) st.textContent = 'جارٍ تجهيز النسخة ورفعها على Dropbox...';
+        try {
+          var b = buildBackup('bak');
+          var res = await fetch('https://content.dropboxapi.com/2/files/upload', {
+            method: 'POST',
+            headers: {
+              'Authorization': 'Bearer ' + token,
+              'Dropbox-API-Arg': JSON.stringify({ path: '/SAHL_Backups/' + b.filename, mode: 'add', autorename: true, mute: true }),
+              'Content-Type': 'application/octet-stream'
+            },
+            body: b.blob
+          });
+          if (res.status === 401) { if (st) st.textContent = 'الرمز غلط أو منتهي — هات رمز جديد من Dropbox Developers.'; return showToast('رمز Dropbox غلط أو منتهي', true); }
+          if (!res.ok) { if (st) st.textContent = 'تعذر الرفع — حاول تاني.'; return showToast('تعذر الرفع على Dropbox', true); }
+          var data = await res.json();
+          addHistory({ date: new Date().toLocaleString('ar-EG'), format: '.bak', size: (b.blob.size / 1024).toFixed(1) + ' KB', dest: 'Dropbox: ' + (data.path_display || data.name) });
+          if (st) st.textContent = 'تم الرفع على Dropbox: ' + (data.path_display || data.name);
+          showToast('تم رفع النسخة على Dropbox بنجاح');
+        } catch (err) {
+          if (st) st.textContent = 'تعذر الرفع — اتأكد إن النت شغال وحاول تاني.';
+          showToast('تعذر الرفع على Dropbox — اتأكد من النت', true);
+        }
+      }
+      el('bkSaveDropboxToken') && el('bkSaveDropboxToken').addEventListener('click', function () {
+        var v = el('bkDropboxToken').value.trim();
+        if (!v) return showToast('الصق الرمز الأول', true);
+        setDropboxToken(v); showToast('تم حفظ رمز Dropbox');
+      });
+      el('bkUploadDropboxNow') && el('bkUploadDropboxNow').addEventListener('click', uploadToDropbox);
+      var _tok = el('bkDropboxToken'); if (_tok) _tok.value = getDropboxToken();
       document.querySelectorAll('.bk-cloud').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var svc = btn.getAttribute('data-svc');
+          if (svc === 'dropbox' && getDropboxToken()) { uploadToDropbox(); return; }
           doSave('bak', { downloadOnly: false });
           var url = svc === 'drive' ? 'https://drive.google.com/drive/u/0/my-drive'
             : svc === 'dropbox' ? 'https://www.dropbox.com/home'
@@ -3797,7 +3852,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     if (storeInfo.lockOnStart) openLockScreen();
-    document.getElementById('btnLock').addEventListener('click', openLockScreen);
+    document.getElementById('btnLock').addEventListener('click', () => {
+       const box = document.getElementById('lockOptionsBox');
+       if (box) box.style.display = 'flex';
+     });
+     document.getElementById('btnLockOnly').addEventListener('click', () => {
+       document.getElementById('lockOptionsBox').style.display = 'none';
+       openLockScreen();
+     });
+     document.getElementById('btnLockBackup').addEventListener('click', async () => {
+       document.getElementById('lockOptionsBox').style.display = 'none';
+       const ok = await showDialog({ title: 'نسخة احتياطية سريعة', msg: 'هل تريد تحميل نسخة احتياطية كاملة (Excel شامل) الآن؟' });
+       if (ok) { try { await downloadFullBackup(); } catch (e) {} }
+       openLockScreen();
+     });
+     document.getElementById('btnLockCancel').addEventListener('click', () => {
+       document.getElementById('lockOptionsBox').style.display = 'none';
+     });
 
     document.querySelectorAll('.role-opt').forEach(opt => {
       opt.addEventListener('click', () => {
@@ -7619,7 +7690,7 @@ setInterval(makeSortable,3000); makeSortable();
     const mins = Number(storeInfo.autoLockMinutes || 0);
     if (!mins) return;
     idleTimer = setTimeout(() => {
-      if ($('lockBox').style.display !== 'flex') { $('btnLock').click(); }
+      if ($('lockBox').style.display !== 'flex') { openLockScreen(); }
     }, mins * 60000);
   }
   ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));
