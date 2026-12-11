@@ -1731,7 +1731,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <span>بصمة الإصبع</span>
         </button>
       </div>
-      <div id="lockBioHint" style="font-size:11px;color:#94a3b8;margin-top:8px;">بصمة الوجه متاحة • بصمة الإصبع متاحة • أو أدخل الرمز السري</div>
+      <button type="button" id="btnBioRecover" class="btn btn-sm c-amber" style="width:100%;margin-top:8px;">🆘 نسيت الرمز؟ استعادة ببصمة الوجه / الإصبع</button>
+       <div id="lockBioHint" style="font-size:11px;color:#94a3b8;margin-top:8px;">بصمة الوجه متاحة • بصمة الإصبع متاحة • أو أدخل الرمز السري</div>
     </div>
   </div>
 
@@ -2743,7 +2744,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="card"><div class="card-title">آخر نسخة احتياطية</div><div class="card-val" id="bkLastBackupLabel" style="font-size:14px;">--</div></div>
           <div class="card" style="border-right-color:#0284c7;"><div class="card-title">عدد النسخ المسجلة</div><div class="card-val" id="bkHistoryCountLabel" style="font-size:14px;">0</div></div>
         </div>
-
         <div class="card" style="border-right-color:#eab308;">
           <h3 style="font-size:15px;font-weight:800;margin-bottom:4px;">📁 اختر مجلد (فولدر) لحفظ النسخ الاحتياطية به</h3>
           <p style="font-size:11px;color:#64748b;margin-bottom:10px;line-height:1.7;">يُنصح أن يكون على هارد ديسك Hard Disk مختلف عن الويندوز. تقدر تضيف أكتر من مجلد — النسخة هتتحفظ فيهم كلهم. على الكمبيوتر زرار «تصفح» بيختار المجلد الحقيقي، وعلى التليفون النسخة بتنزل في التنزيلات.</p>
@@ -2753,7 +2753,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <button type="button" id="bkSaveFolders" class="btn btn-sm c-blue">💾 حفظ المجلدات</button>
           </div>
         </div>
-
         <div class="card" style="border-right-color:#facc15;">
           <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">💾 احفظ النسخة الاحتياطية</h3>
           <div class="row">
@@ -2770,7 +2769,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <button type="button" id="bkShareNow" class="btn c-green" style="width:100%;margin-top:8px;">📤 مشاركة النسخة (واتساب / إيميل / درايف)</button>
           <p style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.7;">زرار المشاركة بيفتح قايمة المشاركة بتاعة جهازك — ابعت النسخة لنفسك على واتساب أو إيميل أو ارفعها على درايف.</p>
         </div>
-
         <div class="card">
           <h3 style="font-size:15px;font-weight:800;margin-bottom:4px;">☁️ كيف تحمي بياناتك الهامة من الفقد</h3>
           <p style="font-size:11px;color:#64748b;margin-bottom:10px;line-height:1.7;">ننصح بالاشتراك واستخدام خدمات حفظ الملفات السحابية لحفظ ملفات النسخ الاحتياطية أونلاين. ننصح بهذه الخدمات المجانية:</p>
@@ -2794,7 +2792,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <p style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.7;">الزرار بينزّل النسخة على جهازك وبيفتح موقع الخدمة — ارفع الملف اللي نزل هناك.</p>
           <button type="button" id="bkGoCloud" class="btn c-purple" style="width:100%;margin-top:8px;">⚡ المزامنة اللحظية (Firebase) — الفواتير توصل للكمبيوتر لوحدها</button>
         </div>
-
         <div class="card">
           <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">🕘 سجل النسخ الاحتياطية</h3>
           <div id="bkHistory" style="font-size:12px;color:#334155;line-height:2;"></div>
@@ -2806,7 +2803,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       </div>
     </div>
-
     <script>
     /* ===== طرق النسخ الاحتياطي (v-backup) — لا يغيّر أي شاشة موجودة ===== */
     (function () {
@@ -3998,7 +3994,54 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     }
 
-    async function updateBiometricUI() {
+    /* ---------- استعادة الرمز بالبصمة من شاشة القفل — مش محتاجة تسجيل مسبق ---------- */
+/* الآيفون نفسه هو اللي بيتحقق من وشّك / إصبعك، والبرنامج مش بيحفظ صورة وشّك أبداً */
+async function recoverPinWithBiometric() {
+  if (!window.PublicKeyCredential || !navigator.credentials) {
+    return showToast('المتصفح الحالي لا يدعم المصادقة الحيوية', true);
+  }
+  const supported = await isPlatformBiometricAvailable();
+  if (!supported) {
+    return showToast('مفيش بصمة مفعّلة على الجهاز ده — فعّل Face ID من إعدادات الآيفون الأول', true);
+  }
+  const ok = await showDialog({ title: '🆘 استعادة الرمز بالبصمة', msg: 'الآيفون هيطلب بصمة وشّك أو إصبعك. لو نجحت، هتقدر تحط رمز جديد لمدير النظام من غير ما أي بيانات تتمسح.' });
+  if (!ok) return;
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge,
+      rp: { name: storeInfo.name || 'سهل لإدارة الأعمال' },
+      user: { id: new TextEncoder().encode('sahl_recovery_admin'), name: 'recovery_admin@sahl.local', displayName: 'استعادة رمز المدير' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+      timeout: 60000, attestation: 'none'
+    }});
+    if (!cred) throw new Error('No credential');
+    bioConfig.faceEnabled = true;
+    bioConfig.faceCreds = bioConfig.faceCreds || {};
+    bioConfig.faceCreds.admin = bufToBase64Url(cred.rawId);
+    saveBioConfig();
+    const inp = document.getElementById('modalInput');
+    inp.type = 'password'; inp.setAttribute('inputmode', 'numeric'); inp.value = '';
+    const np1 = await showDialog({ title: '🔐 رمز جديد لمدير النظام', msg: 'اكتب الرمز الجديد (أرقام فقط):', hasInput: true, defaultVal: '' });
+    inp.type = 'password'; inp.setAttribute('inputmode', 'numeric'); inp.value = '';
+    const np2 = await showDialog({ title: '🔐 تأكيد الرمز الجديد', msg: 'اكتب الرمز الجديد مرة تانية:', hasInput: true, defaultVal: '' });
+    inp.type = 'text'; inp.removeAttribute('inputmode');
+    if (np1 === null || np2 === null) return showToast('تم إلغاء تعيين الرمز الجديد', true);
+    const n1 = normPin(np1), n2 = normPin(np2);
+    if (!n1 || n1 !== n2) return showToast('الرمزان مش زي بعض — حاول تاني من الأول', true);
+    storeInfo.adminPass = n1;
+    save();
+    pinBuffer = ''; updatePinDots();
+    document.getElementById('lockBox').style.display = 'none';
+    applyRole('admin');
+    showToast('تم تعيين رمز جديد لمدير النظام');
+  } catch (err) {
+    showToast('تعذر التحقق بالبصمة — اتأكد إن Face ID مفعّل على الآيفون وحاول تاني', true);
+  }
+}
+
+async function updateBiometricUI() {
       const hasFaceCred = !!(bioConfig.faceCreds && (bioConfig.faceCreds.admin || bioConfig.faceCreds.cashier));
       const hasFingerCred = !!(bioConfig.fingerCreds && (bioConfig.fingerCreds.admin || bioConfig.fingerCreds.cashier));
 
@@ -4036,6 +4079,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     document.getElementById('btnFaceLogin').addEventListener('click', () => authenticateWithBiometric('face'));
+     document.getElementById('btnBioRecover').addEventListener('click', recoverPinWithBiometric);
     document.getElementById('btnFingerLogin').addEventListener('click', () => authenticateWithBiometric('finger'));
     document.getElementById('btnRegisterFace').addEventListener('click', () => registerBiometricFactor('face'));
     document.getElementById('btnRegisterFinger').addEventListener('click', () => registerBiometricFactor('finger'));
