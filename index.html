@@ -1646,18 +1646,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .grid-menu .tile{border-radius:14px!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important}
     .tile-icon-box{border-radius:12px!important}
     #v-safe .table-wrap table thead th{background:#0f7a4f;color:#fff}
-    #v-safe .table-wrap table tbody tr:nth-child(even){background:#f0fdf4}</style><link rel="manifest" href="blob:https://1584733291382526.a.metaaiusercontent.com/886e7eab-1af7-4b33-aca3-4444e958bd2b"><link rel="apple-touch-icon" href="blob:https://1584733291382526.a.metaaiusercontent.com/14f60f9d-e8ce-4409-9ecf-da3b2ced14bf"></head>
+    #v-safe .table-wrap table tbody tr:nth-child(even){background:#f0fdf4}</style><link rel="manifest" href="blob:https://1584880484701140.a.metaaiusercontent.com/47f7e376-399b-4a39-8158-6aa88c933cbd"><link rel="apple-touch-icon" href="blob:https://1584880484701140.a.metaaiusercontent.com/8241d3d2-c990-4523-ae53-9844611560d0"></head>
 <body>
 
   <!-- Toast Container -->
   <div id="toastBox"></div>
 
   <!-- Custom Modal -->
-  <div id="customModal" class="modal-overlay" style="display: none;">
+  <div id="customModal" class="modal-overlay">
     <div class="modal-card" data-has-home-cancel="1"><button type="button" class="btn btn-xs c-red" style="float: left; margin-bottom: 6px; margin-right: 6px;">إلغاء / الرئيسية ✖</button>
-      <h3 id="modalTitle" style="margin-bottom:8px;color:#0f172a;font-size:16px;font-weight:800;">🔐 تأكيد الرمز السري (1 من 2)</h3>
-      <p id="modalMsg" style="margin-bottom:14px;color:#334155;font-size:13px;line-height:1.6;">أدخل الرمز السري للمدير للمتابعة:</p>
-      <input type="text" id="modalInput" style="display: block; margin-bottom: 14px;" placeholder="أدخل القيمة...">
+      <h3 id="modalTitle" style="margin-bottom:8px;color:#0f172a;font-size:16px;font-weight:800;">تأكيد</h3>
+      <p id="modalMsg" style="margin-bottom:14px;color:#334155;font-size:13px;line-height:1.6;"></p>
+      <input type="text" id="modalInput" style="display:none;margin-bottom:14px;" placeholder="أدخل القيمة...">
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button type="button" id="modalCancel" class="btn btn-sm c-slate" data-home-bound="1">إلغاء</button>
         <button type="button" id="modalOk" class="btn btn-sm c-green">موافق</button>
@@ -2489,7 +2489,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div><label>المبلغ</label><input type="text" id="xbAmt" inputmode="decimal" data-num="1" placeholder="0.00"></div>
     </div>
     <label>ملاحظة</label><input type="text" id="xbNote" placeholder="سبب التحويل">
-    <button type="button" id="xbSave" class="btn c-blue" style="margin-top:6px;">تنفيذ التحويل</button></div><div class="r37-icons"><button type="button" class="r37-icon" data-mode="cabz" style="background:#16a34a">💰 قبض</button><button type="button" class="r37-icon" data-mode="sarf" style="background:#dc2626">💸 صرف</button><button type="button" class="r37-icon" data-mode="tahweel" style="background:#0284c7">🔁 تحويل</button></div><div class="r37-form" id="r37Form"><div class="r37-fhead"><b id="r37Title">سند قبض</b><span>سند رقم: <b id="r37No">#1</b></span><span id="r37DateMirror"></span></div><div class="r37-frow"><div class="r37-field" id="r37BoxSlot"><div>
+    <button type="button" id="xbSave" class="btn c-blue" style="margin-top:6px;">تنفيذ التحويل</button></div><div class="r37-icons" style="display: none;"><button type="button" class="r37-icon" data-mode="cabz" style="background:#16a34a">💰 قبض</button><button type="button" class="r37-icon" data-mode="sarf" style="background:#dc2626">💸 صرف</button><button type="button" class="r37-icon" data-mode="tahweel" style="background:#0284c7">🔁 تحويل</button></div><div class="r37-form" id="r37Form" style="display: block;"><div class="r37-fhead"><b id="r37Title">سند قبض</b><span>سند رقم: <b id="r37No">#1</b></span><span id="r37DateMirror">2026-12-12 21:47</span></div><div class="r37-frow"><div class="r37-field" id="r37BoxSlot"><div>
             <label>الحساب النقدي (المصدر / الوجهة)</label>
             <select id="safeAccountBox"><option value="drawer">الدرج الحالي</option><option value="mainSafe">الخزينة الرئيسية</option></select>
           </div></div></div><div class="r37-frow" id="r37NameRow"><div class="r37-field"><label>الاسم (عميل / مورد / أي اسم)</label><input type="text" id="r37Name" placeholder="اكتب اسم العميل أو المورد... (من أول حرف)" autocomplete="off" list="r59NameList"><div class="r37-hint" id="r37NameHint"></div><div class="r37-bal" id="r37Bal"></div><datalist id="r59NameList"></datalist></div></div><div class="r37-frow" id="r37BandRow"><div class="r37-field"><label>البند</label><input type="text" id="r37Band" list="r37BandList" placeholder="اختر البند أو اكتب بند جديد..."><datalist id="r37BandList"><option value="تحصيل من عميل"></option><option value="دفعة من عميل"></option><option value="مبيعات نقدية"></option><option value="إيراد متنوع"></option></datalist></div></div><div class="r37-frow"><div class="r37-field"><label>الملاحظات</label><textarea id="r37Note" placeholder="مثال: سداد دفعة مورد، منصرف لعميل، فاتورة كهرباء، عهدة..."></textarea></div></div><div class="r37-frow" id="r37XferRow" style="display:none"><div class="r37-field"><label>من خزينة</label><select id="r37From"><option value="drawer">الدرج الحالي</option><option value="mainSafe">الخزينة الرئيسية</option></select></div><div class="r37-field"><label>إلى خزينة</label><select id="r37To"><option value="drawer">الدرج الحالي</option><option value="mainSafe">الخزينة الرئيسية</option></select></div></div><div class="r37-frow"><div class="r37-field" id="r37AmtSlot"><div>
@@ -2538,7 +2538,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <option value="receipt">📥 قبض (استلام نقدية)</option>
       <option value="payout">📤 صرف (دفع نقدية)</option>
     </select>
-          </div><div class="row" id="safePartyRow" style="display: grid;">
+          </div><div class="row" id="safePartyRow" style="display: none;">
         <div>
           <label>الاسم (عميل / مورد / بيان حر — اكتب أول حرف أو حرر الاسم)</label>
           <input type="text" id="safePartyCustomInput" placeholder="اكتب اسم العميل أو المورد أو أي اسم..." autocomplete="off">
@@ -2923,7 +2923,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="cash-row" data-cid="1" style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
         <div class="row" style="margin-bottom:6px;">
           <div><label>اسم الكاشير</label><input type="text" data-f="name" value="الكاشير الأول"></div>
-          <div><label>رمز الدخول (PIN)</label><input type="password" inputmode="numeric" data-f="pin" value="sha256$10addc033ae4a6a72dcc7d84881c5654d93b157193b13540e09aeda130511a1a"></div>
+          <div><label>رمز الدخول (PIN)</label><input type="password" inputmode="numeric" data-f="pin" value="sha256$3a367f8a00ab8f8006a45781697a4e9ac84434dd9d6e87d682591b5eadf839b3"></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;align-items:center;">
           <label><input type="checkbox" data-f="active" checked=""> نشط</label>
@@ -7871,6 +7871,8 @@ setInterval(makeSortable,3000); makeSortable();
     case 'إيداع نقدي': bal[box] += amt*s; break;
     case 'عهدة موظف': bal[box] -= amt*s; break;
     case 'تسوية عهدة': bal[box] += amt*s; break;
+    case 'سند قبض': bal[box] += amt*s; break;
+    case 'سند صرف': bal[box] -= amt*s; break;
   }
 }
   function expectedCashEntry(){
