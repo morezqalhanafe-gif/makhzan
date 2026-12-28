@@ -538,7 +538,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="top">
     <h1>الخزينة</h1>
     <div class="row" style="align-items:center">
-      <div class="sub"><span id="today">2026-12-28</span> · <span id="sync" style="display: none;"></span></div>
+      <div class="sub"><span id="today">2026-12-29</span> · <span id="sync" style="display: none;"></span></div>
       <span class="userchip" id="userChip"></span>
       <button type="button" class="ghost" id="btnSettings" style="display: none;">⚙ الإعدادات</button>
       <button type="button" class="ghost" id="btnLock" style="display: none;">🔒 قفل</button>
@@ -549,9 +549,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">11:45 مساءً</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">12:28 صباحاً</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my7t2nbxboyz2x&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my7t2nbxboyz2x">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my7umubojswi87&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my7umubojswi87">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -608,6 +608,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" id="vGo">نفّذ</button>
     </div>
     <div class="msg" id="vMsg"></div>
+    <button type="button" id="vDictate" style="width:100%;margin-top:8px">🎙 أو املِ الأمر بمايك الكيبورد (أثبت على الآيفون)</button>
   </section>
 
   <section class="card" id="camCard" style="display: none;">
@@ -636,9 +637,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><input id="mAmt" inputmode="decimal" placeholder="0.00"></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my7t2nbxboyz2x&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7t2nbxboyz2x">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my7t2nbxboyz2x&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7t2nbxboyz2x">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my7t2nbxboyz2x&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7t2nbxboyz2x">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my7umubojswi87&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7umubojswi87">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my7umubojswi87&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7umubojswi87">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my7umubojswi87&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7umubojswi87">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" list="dlAcc" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="field"><label for="mItem">البند</label><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" list="dlItem" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -726,7 +727,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my7t2nbxboyz2x&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7t2nbxboyz2x">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my7umubojswi87&quot;&gt;الخزينة&lt;/option&gt;"><option value="my7umubojswi87">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -775,7 +776,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my7t2nbxboyz2x"><label><input type="checkbox" data-userbox="my7t2nbxboyz2x" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my7umubojswi87"><label><input type="checkbox" data-userbox="my7umubojswi87" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -811,7 +812,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
         <label><input type="checkbox" id="autoBkCloud" disabled=""> جوجل وكل المواقع</label>
       </div>
       <div class="muted">شغّل وقت واحد أو الاتنين براحتك. «كل يوم» يعني تتكرر كل يوم، ولو شلت العلامة هتتعمل مرة واحدة في الوقت ده وبعدها تقف لوحدها.</div>
-      <div class="muted" id="autoBkStatus">شغالة: 12:00 صباحاً كل يوم + 12:00 مساءً كل يوم. اللي جاية: ٢٩‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;ص · آخر نسخة أوتوماتيك: ٢٨‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;م</div>
+      <div class="muted" id="autoBkStatus">شغالة: 12:00 صباحاً كل يوم + 12:00 مساءً كل يوم. اللي جاية: ٢٩‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;م · آخر نسخة أوتوماتيك: ٢٩‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;ص</div>
       <div class="muted">النسخة بتتعمل لوحدها على الجهاز والمجلد المربوط. جوجل والمواقع التانية أمان التليفون بيطلب دوسة منك، فالبرنامج هيجهز النسخة ويطلع لك زرار إرسال تختار منه كل المواقع.</div>
     </div>
     <div class="muted" style="margin-bottom:6px">تصدير نسخة كاملة بكل الصيغ، واستعادتها من نفس الملف. الاستعادة بتعرض ملخص وبتطلب تأكيد قبل ما تتطبق.</div>
@@ -868,7 +869,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" class="ghost" data-bk="snapNow" style="display: none;">نسخة دلوقتي</button>
     </div>
     <div class="muted" style="margin:8px 0 4px">النسخ التلقائية المتاحة</div>
-    <div id="bkSnaps"><div class="bk-snap"><span>2026-12-28</span><button type="button" data-snap="2026-12-28">استرجاع</button></div></div>
+    <div id="bkSnaps"><div class="bk-snap"><span>2026-12-29</span><button type="button" data-snap="2026-12-29">استرجاع</button></div></div>
     <div class="msg" id="bkMsg"></div>
   </div>
 
@@ -895,7 +896,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 9)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 10)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -2128,7 +2129,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   }
   function clean(v){ return String(v||'').replace(/^خزن[ةه]\s+/,'').replace(/\s+(وارد|منصرف|قبض|صرف|احفظ|سجل|جنيه|جنيها)$/i,'').trim(); }
   /* ---------- مكتبة الأوامر الصوتية الموسعة ---------- */
-  var NUMWORDS={'صفر':0,'واحد':1,'واحده':1,'احد':1,'احدي':1,'اتنين':2,'اثنين':2,'اثنان':2,'اثنا':2,'تنين':2,'تلاته':3,'ثلاثه':3,'ثلاث':3,'تلات':3,'اربعه':4,'اربع':4,'خمسه':5,'خمس':5,'سته':6,'ست':6,'سبعه':7,'سبع':7,'تمانيه':8,'ثمانيه':8,'تمن':8,'ثمان':8,'تسعه':9,'تسع':9,'عشره':10,'عشر':10,'حداشر':11,'اتناشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'عشرون':20,'تلاتين':30,'ثلاثين':30,'ثلاثون':30,'اربعين':40,'اربعون':40,'خمسين':50,'خمسون':50,'ستين':60,'ستون':60,'سبعين':70,'سبعون':70,'تمانين':80,'ثمانين':80,'ثمانون':80,'تسعين':90,'تسعون':90,'ميه':100,'مايه':100,'مائه':100,'مئه':100,'ميتين':200,'مائتين':200,'مئتين':200,'مائتان':200,'تلتميه':300,'تلتوميه':300,'ثلاثميه':300,'ثلاثمائه':300,'ربعميه':400,'اربعميه':400,'اربعمائه':400,'خمسميه':500,'خمسمائه':500,'ستميه':600,'ستوميه':600,'ستمائه':600,'سبعوميه':700,'تمنوميه':800,'تسعوميه':900,'دزينه':12,'دسته':12,'سبعميه':700,'سبعمائه':700,'تمنميه':800,'ثمنميه':800,'ثمانمائه':800,'تسعميه':900,'تسعمائه':900,'الف':1000,'الاف':1000,'تلاف':1000,'الفات':1000,'الفين':2000,'الفان':2000,'مليون':1000000,'ملايين':1000000,'مليونين':2000000,'مليونان':2000000,'مليار':1000000000,'مليارات':1000000000,'مليارين':2000000000,'ملياران':2000000000};
+  var NUMWORDS={'صفر':0,'واحد':1,'واحده':1,'احد':1,'احدي':1,'اتنين':2,'اثنين':2,'اثنان':2,'اثنا':2,'تنين':2,'تلاته':3,'ثلاثه':3,'ثلاث':3,'تلات':3,'اربعه':4,'اربع':4,'خمسه':5,'خمس':5,'سته':6,'ست':6,'سبعه':7,'سبع':7,'تمانيه':8,'ثمانيه':8,'تمن':8,'ثمان':8,'تسعه':9,'تسع':9,'عشره':10,'عشر':10,'حداشر':11,'اتناشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'عشرون':20,'تلاتين':30,'ثلاثين':30,'ثلاثون':30,'اربعين':40,'اربعون':40,'خمسين':50,'خمسون':50,'ستين':60,'ستون':60,'سبعين':70,'سبعون':70,'تمانين':80,'ثمانين':80,'ثمانون':80,'تسعين':90,'تسعون':90,'ميه':100,'مايه':100,'مائه':100,'مئه':100,'ميتين':200,'مائتين':200,'مئتين':200,'مائتان':200,'تلتميه':300,'تلتوميه':300,'ثلاثميه':300,'ثلاثمائه':300,'ربعميه':400,'اربعميه':400,'اربعمائه':400,'خمسميه':500,'خمسمائه':500,'ستميه':600,'ستوميه':600,'ستمائه':600,'سبعوميه':700,'تمنوميه':800,'تسعوميه':900,'دزينه':12,'دسته':12,'سبعميه':700,'سبعمائه':700,'تمنميه':800,'ثمنميه':800,'ثمانمائه':800,'تسعميه':900,'تسعمائه':900,'الف':1000,'الاف':1000,'تلاف':1000,'الفات':1000,'تلاتتلاف':3000,'اربعتلاف':4000,'خمستلاف':5000,'ستتلاف':6000,'سبعتلاف':7000,'تمنتلاف':8000,'تسعتلاف':9000,'عشرتلاف':10000,'خمسمييه':500,'سبعمييه':700,'تلتمييه':300,'اربعمييه':400,'ستمييه':600,'تمنمييه':800,'تسعمييه':900,'الفين':2000,'الفان':2000,'مليون':1000000,'ملايين':1000000,'مليونين':2000000,'مليونان':2000000,'مليار':1000000000,'مليارات':1000000000,'مليارين':2000000000,'ملياران':2000000000};
   function voiceAmount(s){
     var t=normDigits(s).replace(/٫/g,'.')
       .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
@@ -2379,10 +2380,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     };
     var noteM=s.match(/(?:ملاحظه|ملحوظه|بيان)\s+(.+?)(?:\s+(?:احفظ|سجل))?$/);
     /* تحويل طبيعي: حول 200 من خزنة كاش لخزنة الخزينة */
-    if(/(^| )(حول|تحويل)( |$)/.test(s)&&amt!==null){
+    var boxesIn=visibleBoxes().filter(function(b){return s.indexOf(norm(b.name))>=0;})
+      .sort(function(a,b){return s.indexOf(norm(a.name))-s.indexOf(norm(b.name));});
+    if(/(^| )(حول|تحويل)( |$)/.test(s)&&amt!==null&&(boxesIn.length||/خزنه/.test(s))){
       if(!perm('voiceCreate')) return say('ما عندكش صلاحية تنفيذ حركات بالصوت',false),true;
-      var boxesIn=visibleBoxes().filter(function(b){return s.indexOf(norm(b.name))>=0;})
-        .sort(function(a,b){return s.indexOf(norm(a.name))-s.indexOf(norm(b.name));});
       openModal('tr');
       if(!$('modal').classList.contains('open')) return true;
       $('mAmt').value=amt;
@@ -2398,12 +2399,14 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var explicitAcc=fieldVal('باسم|علي اسم|على اسم|لحساب|في حساب|اسم|الاسم|حساب|الحساب|عميل|العميل');
     var explicitItem=fieldVal('علي بند|في بند|لبند|بند|البند');
     var explicitBox=fieldVal('خزنه|الخزنه');
-    var m1=s.match(/^(.+?)\s+(دفع|اداني|سلمني|جاب لي|جابلي|بعت لي|حول لي|دفع لي|سدد لي|رجع لي|رجعلي|سلم|بعت|حول|سدد|رجع)(?=\s|$)/);
+    var m1=s.match(/^(.+?)\s+(دفع|اداني|سلمني|جاب لي|جابلي|بعت لي|حول لي|دفع لي|سدد لي|رجع لي|رجعلي|سلم|بعت|حول|سدد|رجع|دفعت|سلمت|بعتت|جابت)(?=\s|$)/);
     var m9=s.match(/^(.+?)\s+(جاب)(?=\s|$)/);
-    var m8=s.match(/^(.+?)\s+(خد|اخد|اخذ|استلم|قبض|سحب)(?=\s|$)/);
-    var m2=s.match(/(?:خدت|اخدت|قبضت|استلمت|استلم|استلمي|اقبض|اقبضي|خد|خدي|هات|هاتي|جيب|جالي|جاني|وصلني|حصلت|اتحصلت)\s+من\s+(.+)$/);
+    var m8=s.match(/^(.+?)\s+(خد|اخد|اخذ|استلم|قبض|سحب|خدت|اخدت|استلمت|قبضت|سحبت)(?=\s|$)/);
+    var m2=s.match(/(?:خدت|اخدت|قبضت|استلمت|استلم|استلمي|اقبض|اقبضي|خد|خدي|هات|هاتي|جيب|نزل|نزلي|جالي|جاني|وصلني|حصلت|اتحصلت)\s+من\s+(.+)$/);
     var m2b=s.match(/(?:دفع لي|اداني|سلمني|جاب لي|بعت لي|حول لي|رجع لي)\s+(.+)$/);
-    var m3=s.match(/(?:اديت|دفعت|سلمت|صرفت|حولت|ادفع|ادفعي|اصرف|اصرفي|ودي|ابعت|ابعتي|سدد|سددي|رجع)\s+ل(\S+(?:\s+\S+)?)/);
+    var m2c=s.match(/(?:نزل|نزلي|استلم|استلمي|اقبض|اقبضي|خد|خدي|هات|هاتي)\s+(?:\S+\s+){0,3}?من\s+(.+)$/);
+    var m3d=s.match(/(?:حول|حولي|ادفع|ادفعي|اصرف|اصرفي|ودي|ابعت|ابعتي|سدد|سددي|رجع|طلع|طلعي|نزل|نزلي)\s+(?:\S+\s+){0,3}?ل(\S+(?:\s+\S+)?)$/);
+    var m3=s.match(/(?:اديت|دفعت|سلمت|صرفت|حولت|حول|حولي|ادفع|ادفعي|اصرف|اصرفي|ودي|ابعت|ابعتي|سدد|سددي|رجع|طلع|طلعي|نزل|نزلي)\s+ل(\S+(?:\s+\S+)?)/);
     var m3c=s.match(/(?:اديت|دفعت|سلمت|صرفت|ادفع|ادفعي|اصرف|اصرفي|ودي|ابعت|ابعتي|سدد|سددي|رجع)\s+ل\s+(.+)$/);
     var m3b=s.match(/(?:اديت|دفعت|سلمت|صرفت|حولت|ادفع|اصرف|ودي|ابعت|سدد|رجع)\s+(?:الي|الى)\s+(.+)$/);
     var m4=s.match(/(?:اديت|سلمت)\s+(.+)$/);
@@ -2417,6 +2420,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     else if(m8&&!badSubj(m8[1])){ dir='out'; accName=nameTokens(m8[1]); }
     else if(m2){ dir='in'; accName=nameTokens(m2[1]); }
     else if(m2b){ dir='in'; accName=nameTokens(m2b[1]); }
+    else if(m2c){ dir='in'; accName=nameTokens(m2c[1]); }
+    else if(m3d&&!badSubj(m3d[1])){ dir='out'; accName=nameTokens(m3d[1]); }
     else if(m3){ dir='out'; accName=nameTokens(m3[1]); }
     else if(m3c){ dir='out'; accName=nameTokens(m3c[1]); }
     else if(m3b){ dir='out'; accName=nameTokens(m3b[1]); }
@@ -2426,8 +2431,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     else if(m7){ dir='in'; itemName=nameTokens(m7[1].replace(/\s+ب(?=\d)/,' ')); }
     else if(m4){ dir='out'; accName=nameTokens(m4[1]); }
     else {
-      var inM=s.match(/(^| )(وارد|ايراد|قبض|استلام|تحصيل|استلمت|قبضت|خدت|اخدت|جالي|جاني|وصلني|رجعلي|اورد|اوردي|دخل|دخلي|استلم|استلمي|اقبض|اقبضي|هات|هاتي|دخل الخزنه|دخلت الخزنه)( |$)/);
-      var outM=s.match(/(^| )(منصرف|مصروف|مصاريف|صرف|انفقت|سددت|خرج|خرجي|طلع|طلعي|اصرف|اصرفي|ادفع|ادفعي|سدد|سددي|ودي|ابعت|ابعتي|خصم|طلع من الخزنه|صرفت|دفعت|اديت|اشتريت|شريت)( |$)/);
+      var inM=s.match(/(^| )(وارد|ايراد|قبض|استلام|تحصيل|استلمت|قبضت|خدت|اخدت|جالي|جاني|وصلني|رجعلي|اورد|اوردي|دخل|دخلي|داخل|ايرادات|حط|حطيت|استلم|استلمي|اقبض|اقبضي|هات|هاتي|دخل الخزنه|دخلت الخزنه)( |$)/);
+      var outM=s.match(/(^| )(منصرف|مصروف|مصاريف|صرف|انفقت|سددت|خرج|خرجي|طلع|طلعي|اصرف|اصرفي|ادفع|ادفعي|سدد|سددي|ودي|ابعت|ابعتي|خصم|خارج|مصروفات|شيل|شلت|طلع من الخزنه|صرفت|دفعت|اديت|اشتريت|شريت)( |$)/);
       if(inM&&outM) dir=inM.index<outM.index?'in':'out';
       else if(inM) dir='in';
       else if(outM) dir='out';
@@ -2477,10 +2482,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if(!perm('useVoice')) return say('ما عندكش صلاحية الأوامر الصوتية والمكتوبة',false);
     var t=String(raw||'').trim(), s=stripFillers(norm(t));
     if(!s) return;
-    var wkEl=$('wakeName'), wk=norm(wkEl?wkEl.value:'')||'مريم';
-    var wm=s.match(new RegExp('^(?:يا\\s+)?'+wk.replace(/[.*+?^${}()|[\]\\\\]/g,'\\\\$&')+'(?:\\s+(.*))?$'));
-    if(wm){
-      var wrest=(wm[1]||'').trim();
+    var wrest=wakeMatch(s);
+    if(wrest!==null){
       if(!wrest) return say('نعم، سامعاك. قول الأمر.',true);
       if(/^(وارد|منصرف|اصرف|اصرفي|ادفع|ادفعي|استلم|استلمي|اقبض|اقبضي|اورد|اوردي|دخل|دخلي|خرج|خرجي|طلع|طلعي|احفظ|احفظي|رصيد|كام|افتح|اقفل|حول|خليها|زودها|نقصها|الاوامر|سجل|سجلي|اعمل|اعملي)/.test(wrest)){ t=wrest; s=stripFillers(wrest); }
     }
@@ -2552,7 +2555,29 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     say('اتملت: '+applied.join('، ')+'. قول "احفظ".',true);
   }
   /* ---------- المناداة زي سيري: اسم مناداة + نعم + أمر ---------- */
-  var wakeOn=false, wakeAwait=false, wakeTimer=null, wakeRestartTimer=null;
+  var wakeOn=false, wakeAwait=false, wakeTimer=null, wakeRestartTimer=null, wakeInterimAt=0;
+  function editDist(a,b){
+    var m=a.length,n=b.length,d=[],i,j;
+    for(i=0;i<=m;i++){ d[i]=[i]; }
+    for(j=0;j<=n;j++){ d[0][j]=j; }
+    for(i=1;i<=m;i++) for(j=1;j<=n;j++)
+      d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    return d[m][n];
+  }
+  function wakeMatch(ns){
+    var wk=wakeWord(), toks=String(ns||'').split(/\s+/).filter(Boolean), i=0;
+    if(toks[i]==='اسمعي'||toks[i]==='اسمع'||toks[i]==='ردي') i++;
+    if(toks[i]==='يا') i++;
+    var wkToks=wk.split(/\s+/);
+    if(toks.length-i<wkToks.length) return null;
+    for(var j=0;j<wkToks.length;j++){
+      var got=toks[i+j], want=wkToks[j];
+      if(got===want) continue;
+      if(want.length>=4&&(editDist(got,want)<=1||got.indexOf(want)===0||want.indexOf(got)===0)) continue;
+      return null;
+    }
+    return toks.slice(i+wkToks.length).join(' ');
+  }
   function wakeWord(){ var el=$('wakeName'); return norm(el?el.value:'')||'مريم'; }
   function wakeLabel(){ var el=$('wakeName'); return (el&&el.value.trim())||'مريم'; }
   function wakeStatus(msg){
@@ -2574,13 +2599,23 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   }
   function wakeListenStart(){
     if(!wakeOn||!rec||listening) return;
-    try{ rec.continuous=true; rec.start(); listening=true; $('vMic').textContent='⏹'; }catch(e){}
+    try{ rec.continuous=false; rec.start(); listening=true; $('vMic').textContent='⏹'; }
+    catch(e){ wakeRestartTimer=setTimeout(wakeListenStart,900); }
   }
   function startWake(){
     if(!perm('useVoice')) return say('ما عندكش صلاحية الأوامر الصوتية والمكتوبة',false);
-    if(!rec) return say('المايك مش متاح في المتصفح ده. اكتب الأمر واضغط نفّذ.',false);
+    if(!rec){
+      wakeStatus('المايك المباشر مش متاح في المتصفح ده. استخدم زر إملاء الكيبورد تحت.');
+      return say('المايك المباشر مش متاح هنا. دوس زر إملاء الكيبورد واملِ الأمر بمايك الكيبورد.',false);
+    }
+    try{
+      if(typeof speechSynthesis!=='undefined'){
+        var unlock=new SpeechSynthesisUtterance('نعم'); unlock.volume=0; unlock.lang='ar-EG';
+        speechSynthesis.speak(unlock);
+      }
+    }catch(e){}
     wakeOn=true; wakeAwait=false;
-    wakeStatus('بسمع اسم «'+wakeLabel()+'»… قول الاسم، هرد نعم، وبعدين قول الأمر');
+    wakeStatus('بسمع اسم «'+wakeLabel()+'» دلوقتي… قول الاسم، هرد نعم، وبعدين قول الأمر');
     say('تمام، ناديني بـ«'+wakeLabel()+'»',true);
     wakeListenStart();
   }
@@ -2594,31 +2629,35 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var mic=$('vMic'); if(mic) mic.textContent='🎤';
     wakeStatus(silent?'':(was?'وقفت المناداة':''));
   }
-  function wakeHandleTranscript(raw){
+  function wakeHandleTranscript(raw,interim){
     var t=String(raw||'').trim();
     var ns=norm(t).replace(/[.,،؛:!?؟]+/g,' ').replace(/\s+/g,' ').trim();
     if(!ns) return true;
-    var wk=wakeWord();
-    var wm=ns.match(new RegExp('^(?:اسمعي\\s+يا\\s+|اسمع\\s+يا\\s+|ردي\\s+يا\\s+|يا\\s+)?'+wk.replace(/[.*+?^${}()|[\]\\\\]/g,'\\\\$&')+'(?:\\s+(.*))?$'));
-    if(wm){
-      var rest=(wm[1]||'').replace(/^(اسمعي|اسمع|ردي|رد|قولي|قول|من فضلك|لو سمحتي|لو سمحت)\s+/,'').trim();
-      if(wakeTimer) clearTimeout(wakeTimer);
+    var rest=wakeMatch(ns);
+    if(rest!==null){
+      rest=rest.replace(/^(اسمعي|اسمع|ردي|رد|قولي|قول|من فضلك|لو سمحتي|لو سمحت)\s+/,'').trim();
       if(rest&&rest!=='نعم'){
+        if(interim) return true;
+        if(wakeTimer) clearTimeout(wakeTimer);
         wakeAwait=false; $('vText').value=rest;
         handleVoice(rest);
         wakeStatus('بسمع اسم «'+wakeLabel()+'» تاني…');
         return true;
       }
+      if(!interim&&wakeAwait&&Date.now()-wakeInterimAt<3000) return true;
+      wakeInterimAt=Date.now();
+      if(wakeTimer) clearTimeout(wakeTimer);
       wakeAwait=true; $('vText').value=t;
       say('نعم، سامعاك. قول الأمر.',true);
       speakShort('نعم');
       wakeStatus('نعم… مستني الأمر');
       wakeTimer=setTimeout(function(){
         if(wakeAwait){ wakeAwait=false; wakeStatus('ما سمعتش أمر. ناديني تاني بـ«'+wakeLabel()+'»'); }
-      },10000);
+      },12000);
       return true;
     }
     if(wakeAwait){
+      if(interim) return true;
       if(ns==='نعم'||ns==='نعم سامعاك'||ns==='سامعاك') return true;
       wakeAwait=false;
       if(wakeTimer) clearTimeout(wakeTimer);
@@ -2627,6 +2666,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       wakeStatus('بسمع اسم «'+wakeLabel()+'» تاني…');
       return true;
     }
+    if(!interim) wakeStatus('سمعت: «'+t+'» — مستني اسم «'+wakeLabel()+'»');
     return true;
   }
   function initWake(){
@@ -2634,39 +2674,56 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     wakeStatus('اكتب اسم المناداة ودوس ناديني، وبعدين قول الاسم زي سيري');
   }
   function setupMic(){
-    if(!SRC){ $('vMic').disabled=true; $('vMic').title='المايك مش متاح في المتصفح ده'; return; }
-    rec=new SRC(); rec.lang='ar-EG'; rec.continuous=false; rec.interimResults=true; rec.maxAlternatives=3;
+    if(!SRC){
+      $('vMic').disabled=true; $('vMic').title='المايك مش متاح في المتصفح ده';
+      wakeStatus('المايك المباشر مش متاح في المتصفح ده. استخدم زر إملاء الكيبورد تحت.');
+      return;
+    }
+    rec=new SRC(); rec.lang='ar-EG'; rec.continuous=false; rec.interimResults=true; rec.maxAlternatives=5;
     rec.onresult=function(e){
-      var r=e.results[e.results.length-1], t=r[0].transcript;
-      if(r.isFinal&&r.length>1){
-        var best=t, bestScore=-1;
-        for(var i=0;i<r.length;i++){
-          var cand=r[i].transcript, ns=norm(cand), score=0;
-          if(/(وارد|منصرف|ايراد|مصروف|قبضت|صرفت|دفعت|استلمت|خدت|اديت|اصرف|اصرفي|ادفع|ادفعي|استلم|استلمي|اورد|دخل|خرج)/.test(ns)) score+=3;
-          if(ns===wakeWord()||ns.indexOf('يا '+wakeWord())===0||ns.indexOf(wakeWord()+' ')===0) score+=6;
-          if(/\d/.test(ns)||ns.split(/\s+/).some(function(w){ return (w.replace(/^و/,'') in NUMWORDS); })) score+=3;
-          if(/(اسم|باسم|بند|حساب|خزنه)/.test(ns)) score+=2;
-          if(/جنيه/.test(ns)) score+=1;
-          if(score>bestScore){ bestScore=score; best=cand; }
+      for(var ri=e.resultIndex;ri<e.results.length;ri++){
+        var r=e.results[ri], t=r[0].transcript;
+        if(r.length>1){
+          var best=t, bestScore=-1;
+          for(var i=0;i<r.length;i++){
+            var cand=r[i].transcript, ns=norm(cand), score=0;
+            if(/(وارد|منصرف|ايراد|مصروف|قبضت|صرفت|دفعت|استلمت|خدت|اديت|اصرف|اصرفي|ادفع|ادفعي|استلم|استلمي|اورد|دخل|خرج)/.test(ns)) score+=3;
+            if(wakeMatch(ns)!==null) score+=6;
+            if(/\d/.test(ns)||ns.split(/\s+/).some(function(w){ return (w.replace(/^و/,'') in NUMWORDS); })) score+=3;
+            if(/(اسم|باسم|بند|حساب|خزنه)/.test(ns)) score+=2;
+            if(/جنيه/.test(ns)) score+=1;
+            if(score>bestScore){ bestScore=score; best=cand; }
+          }
+          t=best;
         }
-        t=best;
-      }
-      if(!wakeOn||wakeAwait) $('vText').value=t;
-      if(r.isFinal){
-        if(wakeOn) wakeHandleTranscript(t);
-        else handleVoice(t);
+        if(wakeOn){
+          if(r.isFinal) wakeHandleTranscript(t,false);
+          else { wakeStatus('سمعت: «'+t+'»'); wakeHandleTranscript(t,true); }
+        } else {
+          $('vText').value=t;
+          if(r.isFinal) handleVoice(t);
+        }
       }
     };
     rec.onerror=function(e){
+      var err=e.error||'خطأ';
+      if(err==='not-allowed'||err==='service-not-allowed'){
+        if(wakeOn) stopWake(true);
+        wakeStatus('المايك ممنوع. اسمح بيه من إعدادات سفاري، وافتح البرنامج من رابط https مش ملف محفوظ.');
+        return say('المايك ممنوع. اسمح بيه من إعدادات سفاري للموقع، ولازم البرنامج يكون مفتوح من رابط https مش ملف محفوظ. أو استخدم إملاء الكيبورد.',false);
+      }
       if(wakeOn){
-        if(e.error==='not-allowed'||e.error==='service-not-allowed'){ stopWake(true); say('اسمح بالمايك من إعدادات المتصفح',false); }
+        if(err==='no-speech') wakeStatus(wakeAwait?'مستني الأمر… قول الأمر':'لسه بسمع اسم «'+wakeLabel()+'»…');
+        else if(err==='network') wakeStatus('النت قطع على السمع، لسه بحاول…');
+        else if(err==='audio-capture') wakeStatus('مش لاقي مايك في الجهاز');
+        else if(err!=='aborted') wakeStatus('السمع وقف ('+err+')، بحاول تاني…');
         return;
       }
-      say(e.error==='not-allowed'?'اسمح بالمايك من إعدادات المتصفح':e.error==='no-speech'?'ماسمعتش صوت، قرب من المايك وجرب تاني':'ماسمعتش حاجة ('+(e.error||'خطأ')+')',false);
+      say(err==='no-speech'?'ماسمعتش صوت، قرب من المايك وجرب تاني':err==='network'?'النت قطع على السمع، جرب تاني':'ماسمعتش حاجة ('+err+')',false);
     };
     rec.onend=function(){
       listening=false; $('vMic').textContent='🎤';
-      if(wakeOn){ wakeRestartTimer=setTimeout(wakeListenStart,600); }
+      if(wakeOn){ wakeRestartTimer=setTimeout(wakeListenStart,350); }
     };
   }
 
@@ -3170,6 +3227,21 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   });
   if($('wakeToggle')) $('wakeToggle').addEventListener('click',function(){
     if(wakeOn) stopWake(); else startWake();
+  });
+  var dictateArmed=false, dictateTimer=null;
+  if($('vDictate')) $('vDictate').addEventListener('click',function(){
+    dictateArmed=true; $('vText').value=''; $('vText').focus();
+    say('دوس مايك الكيبورد تحت واملِ الأمر، وهيتنفذ لوحده لما تخلص إملاء.',true);
+  });
+  $('vText').addEventListener('input',function(){
+    if(!dictateArmed) return;
+    clearTimeout(dictateTimer);
+    if(this.value.trim().length<3) return;
+    dictateTimer=setTimeout(function(){
+      if(!dictateArmed) return;
+      dictateArmed=false;
+      handleVoice($('vText').value);
+    },1600);
   });
   if($('wakeName')) $('wakeName').addEventListener('input',function(){
     try{ localStorage.setItem(LSK+'wakename',this.value.trim()); }catch(e){}
@@ -3894,8 +3966,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=9#join='+setup.code
-      : base+'?v=9#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=10#join='+setup.code
+      : base+'?v=10#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
