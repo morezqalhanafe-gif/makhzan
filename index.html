@@ -368,6 +368,18 @@ td[data-label="إجراء"] button{min-height:30px;padding:4px 10px;font-size:12
 #dayTable tr.prevbal td{background:#22a85c;color:#fff;font-weight:900}
 #dayTable tr.prevbal .in-t,#dayTable tr.prevbal .out-t{color:#fff}
 #dayTable tfoot td{background:var(--thead);font-weight:900;border-top:2px solid var(--line)}
+#gsIn{width:100%;min-height:40px;font-size:15px;padding:6px 12px;border-radius:12px}
+.gs-hint{font-size:12px;margin:6px 2px 2px}
+.gs-group{font-size:12px;font-weight:900;color:var(--muted);margin:10px 2px 4px}
+.gs-row{display:block;width:100%;text-align:right;background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin:0 0 5px;min-height:0}
+.gs-row b{display:block;font-size:14px}
+.gs-row span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.gs-empty{padding:14px 4px;font-size:14px}
+.gs-flash{outline:3px solid #ffb020!important;outline-offset:2px}
+tr.gs-flash td{background:#fff3c4!important;color:#111!important}
+.seqcell{display:flex;align-items:center;gap:5px;font-weight:800}
+.seqcell input[type=checkbox]{width:17px;height:17px;flex:0 0 auto;accent-color:#22a85c;margin:0}
+#colHead th input[type=checkbox]{width:15px;height:15px;accent-color:#22a85c;vertical-align:-2px}
 .rowpadbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:800;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rowpadbar>span{font-size:13px!important;white-space:nowrap}
 .rowpadbar input[type=range]{flex:1;min-width:60px;accent-color:#35c48d}
@@ -464,7 +476,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 .bgimg-box label.pick{display:block;text-align:center;background:var(--soft);color:var(--ink);font-weight:800;font-size:13px;border-radius:10px;padding:9px 6px;cursor:pointer}
 .bgimg-box input[type=file]{display:none}
 .bgimg-box button{min-height:34px;font-size:13px}
-@media print{.big,#voiceCard,#btnAI,#aiPanel,#btnSettings,#btnLock,#btnPrint,#btnCalc,.pinbtn{display:none!important}body{background:#fff}}
+@media print{.big,#voiceCard,#btnAI,#aiPanel,#btnSettings,#btnLock,#btnPrint,#btnCalc,#btnGlobalSearch,.pinbtn{display:none!important}body{background:#fff}}
 .ac-wrap{position:relative;display:block}
 #acAcc{left:0;right:auto}
 .ac-wrap input{width:100%}
@@ -707,6 +719,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="row" style="align-items:center">
       <div class="sub"><span id="today">2026-12-29</span> · <span id="sync" style="display: none;"></span></div>
       <span class="userchip" id="userChip"></span>
+      <button type="button" class="ghost" id="btnGlobalSearch" style="display: none;">🔎 بحث</button>
       <button type="button" class="ghost" id="btnCalc" style="display: none;">🧮 حاسبة</button>
       <button type="button" class="ghost" id="btnSettings" style="display: none;">⚙ الإعدادات</button>
       <button type="button" class="ghost" id="btnLock" style="display: none;">🔒 قفل</button>
@@ -717,9 +730,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">7:56 مساءً</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">8:16 م</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my90d2vhmslayv">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my911uzxy2wxy3&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my911uzxy2wxy3">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -753,11 +766,16 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" id="rowPadPlus" class="ghost small" title="أوسع">+</button>
       <span id="rowPadVal" class="muted">4</span>
     </div>
+    <div id="selBar" class="rowpadbar" style="display:none">
+      <span id="selInfo">محدد 0 حركة</span>
+      <button type="button" id="btnDelSel" class="small danger">حذف المحدد</button>
+      <button type="button" id="btnClearSel" class="ghost small">إلغاء التحديد</button>
+    </div>
     <div class="table-wrap">
-      <table id="dayTable" style="width: 883px;">
-        <colgroup id="colGroup"><col style="width:105px"><col style="width:95px"><col style="width:85px"><col style="width:85px"><col style="width:95px"><col style="width:95px"><col style="width:85px"><col style="width:120px"><col style="width:118px"></colgroup>
-        <thead><tr id="colHead"><th draggable="true" data-col="time">الوقت</th><th draggable="true" data-col="date">التاريخ</th><th draggable="true" data-col="in">وارد</th><th draggable="true" data-col="out">منصرف</th><th draggable="true" data-col="box">الخزنة</th><th draggable="true" data-col="acc">الحساب</th><th draggable="true" data-col="item">البند</th><th draggable="true" data-col="note">الملاحظة</th><th>إجراء</th></tr></thead>
-        <tbody id="dayRows"><tr><td colspan="9" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr></tbody>
+      <table id="dayTable" style="width: 1067px;">
+        <colgroup id="colGroup"><col style="width:64px"><col style="width:88px"><col style="width:152px"><col style="width:80px"><col style="width:85px"><col style="width:85px"><col style="width:95px"><col style="width:95px"><col style="width:85px"><col style="width:120px"><col style="width:118px"></colgroup>
+        <thead><tr id="colHead"><th draggable="true" data-col="seq">م</th><th draggable="true" data-col="kind">الحركة</th><th draggable="true" data-col="date">التاريخ</th><th draggable="true" data-col="time">الوقت</th><th draggable="true" data-col="in">وارد</th><th draggable="true" data-col="out">منصرف</th><th draggable="true" data-col="box">الخزنة</th><th draggable="true" data-col="acc">الحساب</th><th draggable="true" data-col="item">البند</th><th draggable="true" data-col="note">الملاحظة</th><th>إجراء</th></tr></thead>
+        <tbody id="dayRows"><tr><td colspan="11" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr></tbody>
         <tfoot id="dayFoot"></tfoot>
       </table>
     </div>
@@ -805,9 +823,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my911uzxy2wxy3&quot;&gt;الخزينة&lt;/option&gt;"><option value="my911uzxy2wxy3">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my911uzxy2wxy3&quot;&gt;الخزينة&lt;/option&gt;"><option value="my911uzxy2wxy3">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my911uzxy2wxy3&quot;&gt;الخزينة&lt;/option&gt;"><option value="my911uzxy2wxy3">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -933,6 +951,14 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 </div></div>
 
+<!-- البحث العام -->
+<div class="overlay" id="gsModal"><div class="sheet">
+  <div class="head"><h2>🔎 بحث في البرنامج كله</h2><button type="button" class="ghost small" id="gsClose">✕</button></div>
+  <input id="gsIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="دور على إعداد أو حساب أو بند أو حركة أو مبلغ..." autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="muted gs-hint">بيبحث في الإعدادات والصلاحيات والخزن والحسابات والبنود والمستخدمين والحركات، ودوس على النتيجة توصلك لمكانها.</div>
+  <div id="gsResults"></div>
+</div></div>
+
 <!-- الإعدادات -->
 <div class="overlay" id="setModal"><div class="sheet">
   <div class="head"><h2>الإعدادات</h2><button type="button" class="ghost small" id="setClose">✕</button></div>
@@ -987,7 +1013,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my911uzxy2wxy3&quot;&gt;الخزينة&lt;/option&gt;"><option value="my911uzxy2wxy3">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -1023,7 +1049,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <div class="field"><label for="userPin">الرقم السري</label><input id="userPin" name="khazinaUserPin" class="pinmask" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="4 إلى 6 أرقام"></div>
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الصلاحيات</div>
-    <div class="permgrid" id="permList"><label><input type="checkbox" data-perm="addIn" checked="">إضافة وارد</label><label><input type="checkbox" data-perm="addOut" checked="">إضافة منصرف</label><label><input type="checkbox" data-perm="addTransfer">عمل تحويل</label><label><input type="checkbox" data-perm="editOwn" checked="">تعديل حركاته هو</label><label><input type="checkbox" data-perm="editOthers">تعديل حركات غيره</label><label><input type="checkbox" data-perm="editAfter24">تعديل بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteOwn">حذف حركاته هو</label><label><input type="checkbox" data-perm="deleteOthers">حذف حركات غيره</label><label><input type="checkbox" data-perm="deleteAfter24">حذف بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteTransfer">حذف تحويل</label><label><input type="checkbox" data-perm="viewBalances" checked="">شوف أرصدة الخزن</label><label><input type="checkbox" data-perm="viewOldDays">شوف أيام قديمة</label><label><input type="checkbox" data-perm="viewHistory" checked="">كشف حساب وبند</label><label><input type="checkbox" data-perm="addBox">إضافة خزنة</label><label><input type="checkbox" data-perm="renameBox">تعديل اسم خزنة</label><label><input type="checkbox" data-perm="deleteBox">حذف خزنة</label><label><input type="checkbox" data-perm="addAccount" checked="">إضافة حساب</label><label><input type="checkbox" data-perm="renameAccount">تعديل اسم عميل</label><label><input type="checkbox" data-perm="deleteAccount">حذف اسم حساب</label><label><input type="checkbox" data-perm="addItem" checked="">إضافة بند</label><label><input type="checkbox" data-perm="renameItem">تعديل اسم بند</label><label><input type="checkbox" data-perm="deleteItem">حذف بند</label><label><input type="checkbox" data-perm="openSettings" checked="">فتح الإعدادات</label><label><input type="checkbox" data-perm="changeColors">تغيير الألوان</label><label><input type="checkbox" data-perm="editColumns">ترتيب الأعمدة</label><label><input type="checkbox" data-perm="manageUsers">إدارة المستخدمين</label><label><input type="checkbox" data-perm="useVoice" checked="">الأوامر الصوتية والمكتوبة</label><label><input type="checkbox" data-perm="pinBox" checked="">تثبيت الخزنة الشغالة</label><label><input type="checkbox" data-perm="viewTotals" checked="">شوف إجمالي اليوم</label><label><input type="checkbox" data-perm="viewAllBoxes" checked="">شوف كل الخزن</label><label><input type="checkbox" data-perm="searchMoves" checked="">بحث في الحركات</label><label><input type="checkbox" data-perm="editAmount">تعديل مبلغ حركة</label><label><input type="checkbox" data-perm="editDate">تعديل تاريخ حركة</label><label><input type="checkbox" data-perm="changeDateTime">تغيير التاريخ والوقت في الوارد والمنصرف والتحويل</label><label><input type="checkbox" data-perm="editMoveBox">نقل حركة لخزنة تانية</label><label><input type="checkbox" data-perm="makeBackup">عمل نسخة احتياطية</label><label><input type="checkbox" data-perm="restoreBackup">استعادة نسخة احتياطية</label><label><input type="checkbox" data-perm="encryptedBackup">نسخة مشفرة بكلمة سر</label><label><input type="checkbox" data-perm="cloudBackup">نسخة على جوجل والكلاود</label><label><input type="checkbox" data-perm="exportTables">تصدير Excel وCSV وSQL</label><label><input type="checkbox" data-perm="downloadIndex">تحميل إندكس البرنامج</label><label><input type="checkbox" data-perm="linkFolder">ربط مجلد حفظ</label><label><input type="checkbox" data-perm="compareBackup">مقارنة النسخ</label><label><input type="checkbox" data-perm="autoBackup">تشغيل النسخة الأوتوماتيك وأماكن حفظها</label><label><input type="checkbox" data-perm="restoreDay">استرجاع يوم قديم</label><label><input type="checkbox" data-perm="deleteSnapshot">حذف نسخة تلقائية</label><label><input type="checkbox" data-perm="addUser">إضافة مستخدم</label><label><input type="checkbox" data-perm="editUser">تعديل مستخدم وصلاحياته</label><label><input type="checkbox" data-perm="deleteUser">حذف مستخدم</label><label><input type="checkbox" data-perm="stopUser">إيقاف وتفعيل مستخدم</label><label><input type="checkbox" data-perm="viewUsers">شوف المستخدمين</label><label><input type="checkbox" data-perm="changeAdminPin">تغيير رقم المسؤول</label><label><input type="checkbox" data-perm="factoryReset">ضبط المصنع</label><label><input type="checkbox" data-perm="printReport" checked="">طباعة كشف</label><label><input type="checkbox" data-perm="useAI" checked="">استخدام الذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiViewData" checked="">الذكاء يشوف الأرصدة والحسابات</label><label><input type="checkbox" data-perm="aiCreateMoves" checked="">تنفيذ حركات بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiReports" checked="">تقارير وتحليل بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiExternal">ذكاء اصطناعي خارجي Gemini</label><label><input type="checkbox" data-perm="aiWhatsApp">رسائل واتساب بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="viewGrandTotal" checked="">شوف إجمالي كل الخزن</label><label><input type="checkbox" data-perm="viewNotes" checked="">شوف ملاحظات الحركات</label><label><input type="checkbox" data-perm="viewCreatedBy" checked="">شوف مين عمل الحركة</label><label><input type="checkbox" data-perm="viewEditedMark" checked="">شوف علامة المعدّلة</label><label><input type="checkbox" data-perm="viewSettlement" checked="">شوف بند الرصيد السابق</label><label><input type="checkbox" data-perm="editSettlement">تعديل بند الرصيد السابق</label><label><input type="checkbox" data-perm="deleteSettlement">حذف بند الرصيد السابق</label><label><input type="checkbox" data-perm="syncSettings">إعداد المزامنة</label><label><input type="checkbox" data-perm="viewSyncStatus" checked="">شوف حالة المزامنة</label><label><input type="checkbox" data-perm="bioSettings">تفعيل البصمة</label><label><input type="checkbox" data-perm="lockProgram" checked="">قفل البرنامج</label><label><input type="checkbox" data-perm="searchAccounts" checked="">بحث في الحسابات والبنود</label><label><input type="checkbox" data-perm="viewAccountTotals" checked="">شوف صافي الحسابات</label><label><input type="checkbox" data-perm="exportDay">تصدير حركات اليوم</label><label><input type="checkbox" data-perm="shareReport">مشاركة كشف أو تقرير</label><label><input type="checkbox" data-perm="requireAccount">لازم حساب في كل حركة</label><label><input type="checkbox" data-perm="requireItem">لازم بند في كل حركة</label><label><input type="checkbox" data-perm="requireNote">لازم ملاحظة في كل حركة</label><label><input type="checkbox" data-perm="allowBackDate" checked="">تسجيل بتاريخ قديم</label><label><input type="checkbox" data-perm="allowFutureDate">تسجيل بتاريخ جاي</label><label><input type="checkbox" data-perm="autoBkTime">ضبط وقت النسخة الأوتوماتيك</label><label><input type="checkbox" data-perm="appearanceMode" checked="">المظهر نهاري وليلي</label><label><input type="checkbox" data-perm="bgImage">صورة خلفية البرنامج</label><label><input type="checkbox" data-perm="colWidth">تكبير وتصغير خانات الجدول</label><label><input type="checkbox" data-perm="rowSpacing" checked="">تضييق وتوسيع مسافة الصفوف</label><label><input type="checkbox" data-perm="viewDateRange">عرض من يوم ليوم</label><label><input type="checkbox" data-perm="switchBox" checked="">التبديل بين الخزن</label><label><input type="checkbox" data-perm="editMoveFields" checked="">تعديل حساب وبند وملاحظة الحركة</label><label><input type="checkbox" data-perm="syncLink">نسخ رابط ربط الأجهزة</label><label><input type="checkbox" data-perm="syncQR">إظهار QR ربط الأجهزة</label><label><input type="checkbox" data-perm="syncOff">إيقاف المزامنة</label><label><input type="checkbox" data-perm="syncRules">نسخ قواعد المزامنة</label><label><input type="checkbox" data-perm="aiKeySettings">إعداد مفتاح الذكاء الخارجي</label><label><input type="checkbox" data-perm="voiceQuery" checked="">أسئلة واستفسارات صوتية</label><label><input type="checkbox" data-perm="voiceCreate" checked="">تنفيذ حركات بالصوت</label><label><input type="checkbox" data-perm="voiceDelete">حذف بالصوت</label><label><input type="checkbox" data-perm="voiceNav" checked="">تنقل وفتح شاشات بالصوت</label><label><input type="checkbox" data-perm="backupOnClose" checked="">نسخة عند قفل البرنامج</label><label><input type="checkbox" data-perm="restoreSnapshot">استعادة نسخة تلقائية</label><label><input type="checkbox" data-perm="exportZipWord">تصدير ZIP وWord</label><label><input type="checkbox" data-perm="aiVoice" checked="">الكلام مع الذكاء بالمايك</label><label><input type="checkbox" data-perm="aiSpeak" checked="">الذكاء يرد بصوت</label><label><input type="checkbox" data-perm="camImport">نقل بالكاميرا من صورة</label><label><input type="checkbox" data-perm="camAI" checked="">قراءة الصورة بالذكاء Gemini</label><label><input type="checkbox" data-perm="previewItems" checked="">معاينة يوم الحركة</label><label><input type="checkbox" data-perm="previewAllItems" checked="">معاينة الخزنة</label><label><input type="checkbox" data-perm="nameSuggest" checked="">اقتراحات الأسماء والبنود من أول حرف</label><label><input type="checkbox" data-perm="saveAndNew" checked="">حفظ وجديد في الحركة</label><label><input type="checkbox" data-perm="useCalc" checked="">استخدام الآلة الحاسبة</label><label><input type="checkbox" data-perm="calcToMove" checked="">نقل نتيجة الحاسبة لحركة أو مبلغ</label><label><input type="checkbox" data-perm="wakeWord" checked="">المناداة بالاسم (ناديني)</label><label><input type="checkbox" data-perm="wakeName">تغيير اسم المناداة</label><label><input type="checkbox" data-perm="typedCommand" checked="">كتابة أمر وتنفيذه</label><label><input type="checkbox" data-perm="dictateKeyboard" checked="">الإملاء بمايك الكيبورد</label><label><input type="checkbox" data-perm="voiceReply" checked="">الرد الصوتي على الأوامر</label><label><input type="checkbox" data-perm="camGallery" checked="">اختيار صورة من المعرض للنقل</label><label><input type="checkbox" data-perm="camSelect" checked="">تعليم واختيار حركات الصورة</label><label><input type="checkbox" data-perm="camMorePic" checked="">إضافة صورة كمان في النقل</label><label><input type="checkbox" data-perm="camBoxPick" checked="">اختيار خزنة نزول حركات الصورة</label><label><input type="checkbox" data-perm="calcSci" checked="">الحاسبة العلمية</label><label><input type="checkbox" data-perm="calcMoney" checked="">حاسبة الفلوس والنسب والتقسيم</label><label><input type="checkbox" data-perm="calcCopy" checked="">نسخ نتيجة الحاسبة</label><label><input type="checkbox" data-perm="calcHistory" checked="">شوف تاريخ الحاسبة</label><label><input type="checkbox" data-perm="aiTyped" checked="">الكتابة للذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiChips" checked="">أزرار الذكاء السريعة</label><label><input type="checkbox" data-perm="viewDayInOut" checked="">شوف وارد ومنصرف اليوم فوق</label><label><input type="checkbox" data-perm="viewDayState" checked="">شوف حالة اليوم والتسوية</label><label><input type="checkbox" data-perm="previewRange" checked="">معاينة من يوم ليوم</label><label><input type="checkbox" data-perm="previewTotals" checked="">شوف إجماليات المعاينة</label><label><input type="checkbox" data-perm="resetColors">رجوع الألوان الأصلية</label><label><input type="checkbox" data-perm="deleteBgImage">حذف صورة الخلفية</label><label><input type="checkbox" data-perm="syncGenCode">توليد كود مزامنة قوي</label><label><input type="checkbox" data-perm="syncActivate">تفعيل المزامنة على الجهاز</label><label><input type="checkbox" data-perm="syncDeviceName">تغيير اسم الجهاز في المزامنة</label><label><input type="checkbox" data-perm="syncCfgEdit">تعديل بيانات Firebase وكود المزامنة</label><label><input type="checkbox" data-perm="autoCloudSend">إرسال النسخة الأوتوماتيك للكلاود</label><label><input type="checkbox" data-perm="snapNow">عمل نسخة تلقائية دلوقتي</label><label><input type="checkbox" data-perm="backupToDate">استرجاع البيانات لتاريخ محدد</label><label><input type="checkbox" data-perm="closeRestoredDay">قفل اليوم المستعاد</label><label><input type="checkbox" data-perm="factoryPinSet">ضبط رقم ضبط المصنع</label><label><input type="checkbox" data-perm="editLimits">تعديل حدود المبالغ وساعات الشغل</label><label><input type="checkbox" data-perm="editAllowedBoxes">تعديل الخزن المسموحة للمستخدم</label><label><input type="checkbox" data-perm="viewTransfers" checked="">شوف حركات التحويل في الجدول</label><label><input type="checkbox" data-perm="viewBoxEach" checked="">شوف رصيد كل خزنة لوحدها</label></div>
+    <div class="permgrid" id="permList"><label><input type="checkbox" data-perm="addIn" checked="">إضافة وارد</label><label><input type="checkbox" data-perm="addOut" checked="">إضافة منصرف</label><label><input type="checkbox" data-perm="addTransfer">عمل تحويل</label><label><input type="checkbox" data-perm="editOwn" checked="">تعديل حركاته هو</label><label><input type="checkbox" data-perm="editOthers">تعديل حركات غيره</label><label><input type="checkbox" data-perm="editAfter24">تعديل بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteOwn">حذف حركاته هو</label><label><input type="checkbox" data-perm="deleteOthers">حذف حركات غيره</label><label><input type="checkbox" data-perm="deleteAfter24">حذف بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteTransfer">حذف تحويل</label><label><input type="checkbox" data-perm="viewBalances" checked="">شوف أرصدة الخزن</label><label><input type="checkbox" data-perm="viewOldDays">شوف أيام قديمة</label><label><input type="checkbox" data-perm="viewHistory" checked="">كشف حساب وبند</label><label><input type="checkbox" data-perm="addBox">إضافة خزنة</label><label><input type="checkbox" data-perm="renameBox">تعديل اسم خزنة</label><label><input type="checkbox" data-perm="deleteBox">حذف خزنة</label><label><input type="checkbox" data-perm="addAccount" checked="">إضافة حساب</label><label><input type="checkbox" data-perm="renameAccount">تعديل اسم عميل</label><label><input type="checkbox" data-perm="deleteAccount">حذف اسم حساب</label><label><input type="checkbox" data-perm="addItem" checked="">إضافة بند</label><label><input type="checkbox" data-perm="renameItem">تعديل اسم بند</label><label><input type="checkbox" data-perm="deleteItem">حذف بند</label><label><input type="checkbox" data-perm="openSettings" checked="">فتح الإعدادات</label><label><input type="checkbox" data-perm="changeColors">تغيير الألوان</label><label><input type="checkbox" data-perm="editColumns">ترتيب الأعمدة</label><label><input type="checkbox" data-perm="manageUsers">إدارة المستخدمين</label><label><input type="checkbox" data-perm="useVoice" checked="">الأوامر الصوتية والمكتوبة</label><label><input type="checkbox" data-perm="pinBox" checked="">تثبيت الخزنة الشغالة</label><label><input type="checkbox" data-perm="viewTotals" checked="">شوف إجمالي اليوم</label><label><input type="checkbox" data-perm="viewAllBoxes" checked="">شوف كل الخزن</label><label><input type="checkbox" data-perm="searchMoves" checked="">بحث في الحركات</label><label><input type="checkbox" data-perm="globalSearch" checked="">البحث العام في البرنامج</label><label><input type="checkbox" data-perm="selectMoves" checked="">تحديد حركات من الجدول</label><label><input type="checkbox" data-perm="editAmount">تعديل مبلغ حركة</label><label><input type="checkbox" data-perm="editDate">تعديل تاريخ حركة</label><label><input type="checkbox" data-perm="changeDateTime">تغيير التاريخ والوقت في الوارد والمنصرف والتحويل</label><label><input type="checkbox" data-perm="editMoveBox">نقل حركة لخزنة تانية</label><label><input type="checkbox" data-perm="makeBackup">عمل نسخة احتياطية</label><label><input type="checkbox" data-perm="restoreBackup">استعادة نسخة احتياطية</label><label><input type="checkbox" data-perm="encryptedBackup">نسخة مشفرة بكلمة سر</label><label><input type="checkbox" data-perm="cloudBackup">نسخة على جوجل والكلاود</label><label><input type="checkbox" data-perm="exportTables">تصدير Excel وCSV وSQL</label><label><input type="checkbox" data-perm="downloadIndex">تحميل إندكس البرنامج</label><label><input type="checkbox" data-perm="linkFolder">ربط مجلد حفظ</label><label><input type="checkbox" data-perm="compareBackup">مقارنة النسخ</label><label><input type="checkbox" data-perm="autoBackup">تشغيل النسخة الأوتوماتيك وأماكن حفظها</label><label><input type="checkbox" data-perm="restoreDay">استرجاع يوم قديم</label><label><input type="checkbox" data-perm="deleteSnapshot">حذف نسخة تلقائية</label><label><input type="checkbox" data-perm="addUser">إضافة مستخدم</label><label><input type="checkbox" data-perm="editUser">تعديل مستخدم وصلاحياته</label><label><input type="checkbox" data-perm="deleteUser">حذف مستخدم</label><label><input type="checkbox" data-perm="stopUser">إيقاف وتفعيل مستخدم</label><label><input type="checkbox" data-perm="viewUsers">شوف المستخدمين</label><label><input type="checkbox" data-perm="changeAdminPin">تغيير رقم المسؤول</label><label><input type="checkbox" data-perm="factoryReset">ضبط المصنع</label><label><input type="checkbox" data-perm="printReport" checked="">طباعة كشف</label><label><input type="checkbox" data-perm="useAI" checked="">استخدام الذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiViewData" checked="">الذكاء يشوف الأرصدة والحسابات</label><label><input type="checkbox" data-perm="aiCreateMoves" checked="">تنفيذ حركات بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiReports" checked="">تقارير وتحليل بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiExternal">ذكاء اصطناعي خارجي Gemini</label><label><input type="checkbox" data-perm="aiWhatsApp">رسائل واتساب بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="viewGrandTotal" checked="">شوف إجمالي كل الخزن</label><label><input type="checkbox" data-perm="viewNotes" checked="">شوف ملاحظات الحركات</label><label><input type="checkbox" data-perm="viewCreatedBy" checked="">شوف مين عمل الحركة</label><label><input type="checkbox" data-perm="viewEditedMark" checked="">شوف علامة المعدّلة</label><label><input type="checkbox" data-perm="viewSettlement" checked="">شوف بند الرصيد السابق</label><label><input type="checkbox" data-perm="editSettlement">تعديل بند الرصيد السابق</label><label><input type="checkbox" data-perm="deleteSettlement">حذف بند الرصيد السابق</label><label><input type="checkbox" data-perm="syncSettings">إعداد المزامنة</label><label><input type="checkbox" data-perm="viewSyncStatus" checked="">شوف حالة المزامنة</label><label><input type="checkbox" data-perm="bioSettings">تفعيل البصمة</label><label><input type="checkbox" data-perm="lockProgram" checked="">قفل البرنامج</label><label><input type="checkbox" data-perm="searchAccounts" checked="">بحث في الحسابات والبنود</label><label><input type="checkbox" data-perm="viewAccountTotals" checked="">شوف صافي الحسابات</label><label><input type="checkbox" data-perm="exportDay">تصدير حركات اليوم</label><label><input type="checkbox" data-perm="shareReport">مشاركة كشف أو تقرير</label><label><input type="checkbox" data-perm="requireAccount">لازم حساب في كل حركة</label><label><input type="checkbox" data-perm="requireItem">لازم بند في كل حركة</label><label><input type="checkbox" data-perm="requireNote">لازم ملاحظة في كل حركة</label><label><input type="checkbox" data-perm="allowBackDate" checked="">تسجيل بتاريخ قديم</label><label><input type="checkbox" data-perm="allowFutureDate">تسجيل بتاريخ جاي</label><label><input type="checkbox" data-perm="autoBkTime">ضبط وقت النسخة الأوتوماتيك</label><label><input type="checkbox" data-perm="appearanceMode" checked="">المظهر نهاري وليلي</label><label><input type="checkbox" data-perm="bgImage">صورة خلفية البرنامج</label><label><input type="checkbox" data-perm="colWidth">تكبير وتصغير خانات الجدول</label><label><input type="checkbox" data-perm="rowSpacing" checked="">تضييق وتوسيع مسافة الصفوف</label><label><input type="checkbox" data-perm="viewDateRange">عرض من يوم ليوم</label><label><input type="checkbox" data-perm="switchBox" checked="">التبديل بين الخزن</label><label><input type="checkbox" data-perm="editMoveFields" checked="">تعديل حساب وبند وملاحظة الحركة</label><label><input type="checkbox" data-perm="syncLink">نسخ رابط ربط الأجهزة</label><label><input type="checkbox" data-perm="syncQR">إظهار QR ربط الأجهزة</label><label><input type="checkbox" data-perm="syncOff">إيقاف المزامنة</label><label><input type="checkbox" data-perm="syncRules">نسخ قواعد المزامنة</label><label><input type="checkbox" data-perm="aiKeySettings">إعداد مفتاح الذكاء الخارجي</label><label><input type="checkbox" data-perm="voiceQuery" checked="">أسئلة واستفسارات صوتية</label><label><input type="checkbox" data-perm="voiceCreate" checked="">تنفيذ حركات بالصوت</label><label><input type="checkbox" data-perm="voiceDelete">حذف بالصوت</label><label><input type="checkbox" data-perm="voiceNav" checked="">تنقل وفتح شاشات بالصوت</label><label><input type="checkbox" data-perm="backupOnClose" checked="">نسخة عند قفل البرنامج</label><label><input type="checkbox" data-perm="restoreSnapshot">استعادة نسخة تلقائية</label><label><input type="checkbox" data-perm="exportZipWord">تصدير ZIP وWord</label><label><input type="checkbox" data-perm="aiVoice" checked="">الكلام مع الذكاء بالمايك</label><label><input type="checkbox" data-perm="aiSpeak" checked="">الذكاء يرد بصوت</label><label><input type="checkbox" data-perm="camImport">نقل بالكاميرا من صورة</label><label><input type="checkbox" data-perm="camAI" checked="">قراءة الصورة بالذكاء Gemini</label><label><input type="checkbox" data-perm="previewItems" checked="">معاينة يوم الحركة</label><label><input type="checkbox" data-perm="previewAllItems" checked="">معاينة الخزنة</label><label><input type="checkbox" data-perm="nameSuggest" checked="">اقتراحات الأسماء والبنود من أول حرف</label><label><input type="checkbox" data-perm="saveAndNew" checked="">حفظ وجديد في الحركة</label><label><input type="checkbox" data-perm="useCalc" checked="">استخدام الآلة الحاسبة</label><label><input type="checkbox" data-perm="calcToMove" checked="">نقل نتيجة الحاسبة لحركة أو مبلغ</label><label><input type="checkbox" data-perm="wakeWord" checked="">المناداة بالاسم (ناديني)</label><label><input type="checkbox" data-perm="wakeName">تغيير اسم المناداة</label><label><input type="checkbox" data-perm="typedCommand" checked="">كتابة أمر وتنفيذه</label><label><input type="checkbox" data-perm="dictateKeyboard" checked="">الإملاء بمايك الكيبورد</label><label><input type="checkbox" data-perm="voiceReply" checked="">الرد الصوتي على الأوامر</label><label><input type="checkbox" data-perm="camGallery" checked="">اختيار صورة من المعرض للنقل</label><label><input type="checkbox" data-perm="camSelect" checked="">تعليم واختيار حركات الصورة</label><label><input type="checkbox" data-perm="camMorePic" checked="">إضافة صورة كمان في النقل</label><label><input type="checkbox" data-perm="camBoxPick" checked="">اختيار خزنة نزول حركات الصورة</label><label><input type="checkbox" data-perm="calcSci" checked="">الحاسبة العلمية</label><label><input type="checkbox" data-perm="calcMoney" checked="">حاسبة الفلوس والنسب والتقسيم</label><label><input type="checkbox" data-perm="calcCopy" checked="">نسخ نتيجة الحاسبة</label><label><input type="checkbox" data-perm="calcHistory" checked="">شوف تاريخ الحاسبة</label><label><input type="checkbox" data-perm="aiTyped" checked="">الكتابة للذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiChips" checked="">أزرار الذكاء السريعة</label><label><input type="checkbox" data-perm="viewDayInOut" checked="">شوف وارد ومنصرف اليوم فوق</label><label><input type="checkbox" data-perm="viewDayState" checked="">شوف حالة اليوم والتسوية</label><label><input type="checkbox" data-perm="previewRange" checked="">معاينة من يوم ليوم</label><label><input type="checkbox" data-perm="previewTotals" checked="">شوف إجماليات المعاينة</label><label><input type="checkbox" data-perm="resetColors">رجوع الألوان الأصلية</label><label><input type="checkbox" data-perm="deleteBgImage">حذف صورة الخلفية</label><label><input type="checkbox" data-perm="syncGenCode">توليد كود مزامنة قوي</label><label><input type="checkbox" data-perm="syncActivate">تفعيل المزامنة على الجهاز</label><label><input type="checkbox" data-perm="syncDeviceName">تغيير اسم الجهاز في المزامنة</label><label><input type="checkbox" data-perm="syncCfgEdit">تعديل بيانات Firebase وكود المزامنة</label><label><input type="checkbox" data-perm="autoCloudSend">إرسال النسخة الأوتوماتيك للكلاود</label><label><input type="checkbox" data-perm="snapNow">عمل نسخة تلقائية دلوقتي</label><label><input type="checkbox" data-perm="backupToDate">استرجاع البيانات لتاريخ محدد</label><label><input type="checkbox" data-perm="closeRestoredDay">قفل اليوم المستعاد</label><label><input type="checkbox" data-perm="factoryPinSet">ضبط رقم ضبط المصنع</label><label><input type="checkbox" data-perm="editLimits">تعديل حدود المبالغ وساعات الشغل</label><label><input type="checkbox" data-perm="editAllowedBoxes">تعديل الخزن المسموحة للمستخدم</label><label><input type="checkbox" data-perm="viewTransfers" checked="">شوف حركات التحويل في الجدول</label><label><input type="checkbox" data-perm="viewBoxEach" checked="">شوف رصيد كل خزنة لوحدها</label></div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">حدود المبالغ وساعات الشغل</div>
     <div class="muted">سيب الخانة فاضية لو مفيش حد. الحدود دي بتتطبق على الحركات الجديدة بس.</div>
     <div class="row">
@@ -1036,7 +1062,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my90d2vhmslayv" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my90d2vhmslayv" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my911uzxy2wxy3" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my911uzxy2wxy3" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1162,7 +1188,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 24)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 26)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
@@ -1194,7 +1220,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div id="secCols" style="display: none;">
     <div class="sub-h">ترتيب أعمدة الجدول</div>
     <div class="muted" style="margin-bottom:6px">الأسهم لترتيب العمود، و − و + لتصغير أو تكبير الخانة.</div>
-    <div id="colList"><div class="colbox"><span>الوقت</span><button type="button" class="iconbtn" data-colw="time" data-dir="-1" title="تصغير">−</button><span class="colw">105</span><button type="button" class="iconbtn" data-colw="time" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="time" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="time" data-dir="1">▼</button></div><div class="colbox"><span>التاريخ</span><button type="button" class="iconbtn" data-colw="date" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="date" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="date" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="date" data-dir="1">▼</button></div><div class="colbox"><span>وارد</span><button type="button" class="iconbtn" data-colw="in" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="in" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="in" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="in" data-dir="1">▼</button></div><div class="colbox"><span>منصرف</span><button type="button" class="iconbtn" data-colw="out" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="out" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="out" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="out" data-dir="1">▼</button></div><div class="colbox"><span>الرصيد المتبقي</span><button type="button" class="iconbtn" data-colw="bal" data-dir="-1" title="تصغير">−</button><span class="colw">105</span><button type="button" class="iconbtn" data-colw="bal" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="bal" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="bal" data-dir="1">▼</button></div><div class="colbox"><span>الخزنة</span><button type="button" class="iconbtn" data-colw="box" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="box" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="box" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="box" data-dir="1">▼</button></div><div class="colbox"><span>الحساب</span><button type="button" class="iconbtn" data-colw="acc" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="acc" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="acc" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="acc" data-dir="1">▼</button></div><div class="colbox"><span>البند</span><button type="button" class="iconbtn" data-colw="item" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="item" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="item" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="item" data-dir="1">▼</button></div><div class="colbox"><span>الملاحظة</span><button type="button" class="iconbtn" data-colw="note" data-dir="-1" title="تصغير">−</button><span class="colw">120</span><button type="button" class="iconbtn" data-colw="note" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="note" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="note" data-dir="1">▼</button></div></div>
+    <div id="colList"><div class="colbox"><span>م</span><button type="button" class="iconbtn" data-colw="seq" data-dir="-1" title="تصغير">−</button><span class="colw">64</span><button type="button" class="iconbtn" data-colw="seq" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="seq" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="seq" data-dir="1">▼</button></div><div class="colbox"><span>الحركة</span><button type="button" class="iconbtn" data-colw="kind" data-dir="-1" title="تصغير">−</button><span class="colw">88</span><button type="button" class="iconbtn" data-colw="kind" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="kind" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="kind" data-dir="1">▼</button></div><div class="colbox"><span>التاريخ</span><button type="button" class="iconbtn" data-colw="date" data-dir="-1" title="تصغير">−</button><span class="colw">152</span><button type="button" class="iconbtn" data-colw="date" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="date" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="date" data-dir="1">▼</button></div><div class="colbox"><span>الوقت</span><button type="button" class="iconbtn" data-colw="time" data-dir="-1" title="تصغير">−</button><span class="colw">80</span><button type="button" class="iconbtn" data-colw="time" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="time" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="time" data-dir="1">▼</button></div><div class="colbox"><span>وارد</span><button type="button" class="iconbtn" data-colw="in" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="in" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="in" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="in" data-dir="1">▼</button></div><div class="colbox"><span>منصرف</span><button type="button" class="iconbtn" data-colw="out" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="out" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="out" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="out" data-dir="1">▼</button></div><div class="colbox"><span>الرصيد المتبقي</span><button type="button" class="iconbtn" data-colw="bal" data-dir="-1" title="تصغير">−</button><span class="colw">105</span><button type="button" class="iconbtn" data-colw="bal" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="bal" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="bal" data-dir="1">▼</button></div><div class="colbox"><span>الخزنة</span><button type="button" class="iconbtn" data-colw="box" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="box" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="box" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="box" data-dir="1">▼</button></div><div class="colbox"><span>الحساب</span><button type="button" class="iconbtn" data-colw="acc" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="acc" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="acc" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="acc" data-dir="1">▼</button></div><div class="colbox"><span>البند</span><button type="button" class="iconbtn" data-colw="item" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="item" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="item" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="item" data-dir="1">▼</button></div><div class="colbox"><span>الملاحظة</span><button type="button" class="iconbtn" data-colw="note" data-dir="-1" title="تصغير">−</button><span class="colw">120</span><button type="button" class="iconbtn" data-colw="note" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="note" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="note" data-dir="1">▼</button></div></div>
   </div>
 </div></div>
 
@@ -1262,7 +1288,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     ['addItem','إضافة بند',1],['renameItem','تعديل اسم بند',0],['deleteItem','حذف بند',0],
     ['openSettings','فتح الإعدادات',1],['changeColors','تغيير الألوان',0],['editColumns','ترتيب الأعمدة',0],['manageUsers','إدارة المستخدمين',0],
     ['useVoice','الأوامر الصوتية والمكتوبة',1],['pinBox','تثبيت الخزنة الشغالة',1],
-    ['viewTotals','شوف إجمالي اليوم',1],['viewAllBoxes','شوف كل الخزن',1],['searchMoves','بحث في الحركات',1],
+    ['viewTotals','شوف إجمالي اليوم',1],['viewAllBoxes','شوف كل الخزن',1],['searchMoves','بحث في الحركات',1],['globalSearch','البحث العام في البرنامج',1],['selectMoves','تحديد حركات من الجدول',1],
     ['editAmount','تعديل مبلغ حركة',0],['editDate','تعديل تاريخ حركة',0],['changeDateTime','تغيير التاريخ والوقت في الوارد والمنصرف والتحويل',0],['editMoveBox','نقل حركة لخزنة تانية',0],
     ['makeBackup','عمل نسخة احتياطية',0],['restoreBackup','استعادة نسخة احتياطية',0],
     ['encryptedBackup','نسخة مشفرة بكلمة سر',0],['cloudBackup','نسخة على جوجل والكلاود',0],
@@ -1321,7 +1347,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   ];
   var S={boxes:[],accounts:[],items:[],moves:[],users:[]}, theme=Object.assign({},DEFAULT_THEME);
   var db=null, useDb=false, adminHash=null, factoryHash=null, isAdmin=false, currentUser=null;
-  var pendingDel=null, mode='in', editId=null, lastToday=null, rec=null, listening=false;
+  var pendingDel=null, selMoves={}, pendingSelDel=false, mode='in', editId=null, lastToday=null, rec=null, listening=false;
   var pinnedBoxId=null, lockPin='', lockWho='admin', setupStep=0, setupFirst='', editingUserId=null, creatingDefaultBox=false, reopenedDay=null, factoryArmed=false;
   try{ pinnedBoxId=localStorage.getItem(LSK+'pinned')||null; reopenedDay=localStorage.getItem(LSK+'reopened')||null; }catch(e){}
 
@@ -1341,9 +1367,11 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function dayStart(k){ var p=k.split('-'); return new Date(+p[0],+p[1]-1,+p[2]).getTime(); }
   function nextDayStart(k){ var p=k.split('-'); return new Date(+p[0],+p[1]-1,+p[2]+1).getTime(); }
   function timeStr(ts){
-    var d=new Date(ts), h=d.getHours(), suffix=h<12?'صباحاً':'مساءً', h12=h%12; if(h12===0) h12=12;
+    var d=new Date(ts), h=d.getHours(), suffix=h<12?'ص':'م', h12=h%12; if(h12===0) h12=12;
     return h12+':'+pad(d.getMinutes())+' '+suffix;
   }
+  function fmtDateAr(ts){ var d=new Date(ts);
+    return ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); }
   function money(n){ return (Math.round(n*100)/100).toFixed(2); }
   function fmt(n){
     var v=Math.round(n*100)/100, neg=v<0, p=Math.abs(v).toFixed(2).split('.');
@@ -1654,6 +1682,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function applyPermissions(){
     $('userChip').textContent=currentUser?('داخل باسم: '+currentUser.name+(isAdmin?' (مسؤول)':'')):'';
     $('btnSettings').style.display=perm('openSettings')?'':'none';
+    if($('btnGlobalSearch')) $('btnGlobalSearch').style.display=perm('globalSearch')?'':'none';
     $('voiceCard').style.display=perm('useVoice')?'':'none';
     if($('camCard')) $('camCard').style.display=perm('camImport')?'':'none';
     $('boxesCard').style.display=perm('viewBalances')?'':'none';
@@ -1849,13 +1878,22 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     $('btnPin').textContent=pin?'📌 إلغاء التثبيت':'📌 تثبيت';
     $('pinInfo').textContent=pin?('الخزنة المثبتة: '+boxName(pin)+'، أي وارد أو منصرف جديد هيتسجل عليها.'):'';
   }
-  var COLS={time:'الوقت',date:'التاريخ',in:'وارد',out:'منصرف',bal:'الرصيد المتبقي',box:'الخزنة',acc:'الحساب',item:'البند',note:'الملاحظة'};
-  var DEF_ORDER=['time','date','in','out','bal','box','acc','item','note'];
+  var COLS={seq:'م',kind:'الحركة',date:'التاريخ',time:'الوقت',in:'وارد',out:'منصرف',bal:'الرصيد المتبقي',box:'الخزنة',acc:'الحساب',item:'البند',note:'الملاحظة'};
+  var DEF_ORDER=['seq','kind','date','time','in','out','bal','box','acc','item','note'];
   var colOrder=DEF_ORDER.slice();
-  var DEF_W={time:105,date:95,in:85,out:85,bal:105,box:95,acc:95,item:85,note:120};
+  var DEF_W={seq:64,kind:88,date:152,time:80,in:85,out:85,bal:105,box:95,acc:95,item:85,note:120};
   var colWidths={}; DEF_ORDER.forEach(function(k){colWidths[k]=DEF_W[k];});
-  function validWidths(o){ var w={}; DEF_ORDER.forEach(function(k){ var v=o&&+o[k]; w[k]=(v>=45&&v<=280)?Math.round(v):DEF_W[k]; }); return w; }
-  function validCols(a){ return Array.isArray(a)&&a.length===DEF_ORDER.length&&DEF_ORDER.every(function(k){return a.indexOf(k)>=0;})?a.slice():DEF_ORDER.slice(); }
+  function validWidths(o){ var w={}; DEF_ORDER.forEach(function(k){ var v=o&&+o[k]; w[k]=(v>=45&&v<=280)?Math.round(v):DEF_W[k]; if(k==='date'&&w[k]<148)w[k]=DEF_W.date; if(k==='kind'&&w[k]<84)w[k]=DEF_W.kind; }); return w; }
+  function validCols(a){
+    if(Array.isArray(a)&&a.length===DEF_ORDER.length&&DEF_ORDER.every(function(k){return a.indexOf(k)>=0;})) return a.slice();
+    var old=['time','date','in','out','bal','box','acc','item','note'];
+    if(Array.isArray(a)&&a.length===old.length&&old.every(function(k){return a.indexOf(k)>=0;})){
+      var r=a.slice(), ti=r.indexOf('time'), di=r.indexOf('date');
+      if(di===ti+1){ r[ti]='date'; r[di]='time'; }
+      return ['seq','kind'].concat(r);
+    }
+    return DEF_ORDER.slice();
+  }
   function loadCols(){ try{ colOrder=validCols(JSON.parse(localStorage.getItem(LSK+'cols')||'null')); }catch(e){ colOrder=DEF_ORDER.slice(); }
     try{ colWidths=validWidths(JSON.parse(localStorage.getItem(LSK+'colw')||'null')); }catch(e){ colWidths=validWidths(null); } }
   var rowPad=4;
@@ -1940,19 +1978,21 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     $('dayTable').style.width=(cols.reduce(function(s,k){return s+colWidths[k];},0)+118)+'px';
     $('colHead').innerHTML=cols.map(function(k){
       var ctl=(perm('editColumns')&&window.__selCol===k)?'<div class="colctl"><button type="button" data-colmove="'+k+'" data-dir="-1" title="نقل يمين">▶</button><button type="button" data-colw="'+k+'" data-dir="-1" title="تصغير الخانة">−</button><button type="button" data-colw="'+k+'" data-dir="1" title="تكبير الخانة">+</button><button type="button" data-colmove="'+k+'" data-dir="1" title="نقل شمال">◀</button></div>':'';
-      return '<th draggable="true" data-col="'+k+'">'+COLS[k]+ctl+'</th>';
+      return '<th draggable="true" data-col="'+k+'">'+(k==='seq'&&perm('selectMoves')?'<input type="checkbox" data-selall="1" title="تحديد الكل"> ':'')+COLS[k]+ctl+'</th>';
     }).join('')+'<th>إجراء</th>';
     var q=norm(($('searchIn')||{}).value||''); var view=(perm('viewTransfers')?list:list.filter(function(m){return !m.transferId;})).filter(function(m){return !m.settlement;}); view=q?view.filter(function(m){ return norm((m.account||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '+m.amount).indexOf(q)>=0; }):view;
     var settleMoves=list.filter(function(m){return m.settlement;});
     var prevRow='';
     if(!q&&perm('viewSettlement')&&perm('viewBalances')&&(prevBal!==0||settleMoves.length)){
       var pCells=cols.map(function(k){
-        if(k==='date') return '<td data-label="التاريخ" class="num">'+esc(dayKey(rs-1))+'</td>';
+        if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(perm('selectMoves')?'<input type="checkbox" disabled>':'')+'1</span></td>';
+        if(k==='kind') return '<td data-label="الحركة">رصيد سابق</td>';
+        if(k==='date') return '<td data-label="التاريخ">'+esc(fmtDateAr(rs-1))+'</td>';
         if(k==='in') return prevBal>0?'<td data-label="وارد"><span class="num">'+fmt(prevBal)+'</span></td>':'<td data-label="وارد" class="empty"></td>';
         if(k==='out') return prevBal<0?'<td data-label="منصرف"><span class="num">'+fmt(-prevBal)+'</span></td>':'<td data-label="منصرف" class="empty"></td>';
         if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num">'+fmt(prevBal)+'</td>';
         if(k==='box') return '<td data-label="الخزنة">'+esc(fb?boxName(fb):'كل الخزن')+'</td>';
-        if(k==='acc') return '<td data-label="الحساب">رصيد سابق</td>';
+        if(k==='acc') return '<td data-label="الحساب" class="empty"></td>';
         if(k==='note') return '<td data-label="الملاحظة">'+(key===keyTo?'رصيد أول اليوم':'رصيد قبل الفترة')+'</td>';
         return '<td class="empty"></td>';
       }).join('');
@@ -1962,11 +2002,13 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
         if(canDelete(sm)) pAct+='<button type="button" class="small danger" data-act="del" data-id="'+esc(sm.id)+'">'+(pendingDel===sm.id?'تأكيد الحذف':'حذف')+'</button> '; }
       prevRow='<tr class="prevbal">'+pCells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+pAct+'</span></td></tr>';
     }
-    $('dayRows').innerHTML=prevRow+(view.map(function(m){
+    $('dayRows').innerHTML=prevRow+(view.map(function(m,idx){
       var b=bal[m.id]||{after:0};
       var cells=cols.map(function(k){
+        if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(perm('selectMoves')?'<input type="checkbox" data-sel="'+esc(m.id)+'"'+(selMoves[m.id]?' checked':'')+'>':'')+(idx+1+(prevRow?1:0))+'</span></td>';
+        if(k==='kind') return '<td data-label="الحركة"><b class="'+(m.type==='in'?'in-t':'out-t')+'">'+(m.type==='in'?'قبض':'صرف')+'</b></td>';
         if(k==='time') return '<td data-label="الوقت" class="num"><span class="cell">'+esc(timeStr(m.ts))+'</span></td>';
-        if(k==='date') return '<td data-label="التاريخ" class="num"><span class="cell">'+esc(dayKey(m.ts))+'</span></td>';
+        if(k==='date') return '<td data-label="التاريخ"><span class="cell">'+esc(fmtDateAr(m.ts))+'</span></td>';
         if(k==='in') return m.type==='in'?'<td data-label="وارد"><span class="in-t num">+'+fmt(m.amount)+'</span></td>':'<td data-label="وارد" class="empty"></td>';
         if(k==='out') return m.type==='out'?'<td data-label="منصرف"><span class="out-t num">-'+fmt(m.amount)+'</span></td>':'<td data-label="منصرف" class="empty"></td>';
         if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num"><b>'+fmt(b.after)+'</b></td>';
@@ -1981,20 +2023,23 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       if(canEdit(m)) act+='<button type="button" class="ghost small" data-act="edit" data-id="'+esc(m.id)+'">تعديل</button> ';
       if(canDelete(m)) act+='<button type="button" class="small danger" data-act="del" data-id="'+esc(m.id)+'">'+(pendingDel===m.id?'تأكيد الحذف':'حذف')+'</button> ';
       if(!canEdit(m)&&!canDelete(m)) act+='<span class="muted">'+(m.transferId?'تحويل':'مقفولة')+'</span>';
-      return '<tr>'+cells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+act+'</span></td></tr>';
+      return '<tr data-moveid="'+esc(m.id)+'">'+cells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+act+'</span></td></tr>';
     }).join('')||(prevRow?'':'<tr><td colspan="'+(cols.length+1)+'" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr>'));
     var fIn=tin, fOut=tout;
     if(q){ fIn=0; fOut=0; view.forEach(function(m){ if(m.type==='in')fIn+=+m.amount; else fOut+=+m.amount; }); }
     $('dayFoot').innerHTML=(perm('viewTotals')&&(realList.length||prevBal!==0))?'<tr>'+cols.map(function(k){
-      if(k==='date') return '<td data-label="التاريخ" class="num">'+esc(keyTo)+'</td>';
+      if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(view.length+(prevRow?1:0))+'</span></td>';
+      if(k==='kind') return '<td data-label="الحركة">'+(q?'إجمالي البحث':'الإجمالي')+'</td>';
+      if(k==='date') return '<td data-label="التاريخ">'+esc(fmtDateAr(dayStart(keyTo)))+'</td>';
       if(k==='in') return '<td data-label="وارد"><span class="in-t num">'+fmt(fIn)+'</span></td>';
       if(k==='out') return '<td data-label="منصرف"><span class="out-t num">'+fmt(fOut)+'</span></td>';
       if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num">'+fmt(q?fIn-fOut:closeBal)+'</td>';
       if(k==='box') return '<td data-label="الخزنة">'+esc(fb?boxName(fb):'كل الخزن')+'</td>';
-      if(k==='acc') return '<td data-label="الحساب">'+(q?'إجمالي البحث':'الإجمالي')+'</td>';
+      if(k==='acc') return '<td data-label="الحساب" class="empty"></td>';
       if(k==='note') return '<td data-label="الملاحظة">الصافي '+fmt(fIn-fOut)+'</td>';
       return '<td class="empty"></td>';
     }).join('')+'<td data-label="إجراء"></td></tr>':'';
+    renderSelBar();
   }
   function renderClock(){
     $('nowClock').textContent=timeStr(Date.now());
@@ -2005,6 +2050,235 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if(!$('dayPick').value) $('dayPick').value=t; if(!$('dayTo').value) $('dayTo').value=t;
   }
   function render(){ syncCurrentUser(); renderClock(); applyPermissions(); renderBoxes(); renderSettings(); renderAdmin(); renderDay(); }
+
+  /* ---------- البحث العام في البرنامج كله ---------- */
+  var gsItems=[], gsLastHTML='';
+  function gsMatch(q,text){
+    var t=norm(text); if(!q) return true;
+    if(t.indexOf(q)>=0) return true;
+    return q.split(' ').every(function(w){ return !w||t.indexOf(w)>=0; });
+  }
+  function gsHidden(el){
+    var n=el;
+    while(n&&n!==document.body){
+      if(n.style&&n.style.display==='none') return true;
+      if(n.classList&&n.classList.contains('hidden')) return true;
+      n=n.parentElement;
+    }
+    return false;
+  }
+  function gsFlash(el){
+    if(!el) return;
+    try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ el.scrollIntoView(); }
+    el.classList.add('gs-flash');
+    setTimeout(function(){ el.classList.remove('gs-flash'); },1800);
+    if(/INPUT|SELECT|TEXTAREA/.test(el.tagName)&&el.type!=='checkbox'&&el.type!=='color'&&el.type!=='file'){
+      setTimeout(function(){ try{ el.focus({preventScroll:true}); }catch(e){} },450);
+    }
+  }
+  function gsGoSettings(el){
+    if(!perm('openSettings')) return;
+    renderSettings(); renderAdmin(); if(typeof renderColList==='function') renderColList();
+    $('setModal').classList.add('open');
+    setTimeout(function(){ gsFlash(el); },90);
+  }
+  function gsBoxBalance(id){
+    var v=0;
+    S.moves.filter(function(m){return m.boxId===id;}).sort(function(a,b){return a.ts-b.ts;})
+      .forEach(function(m){ if(m.settlement)v=0; v+=m.type==='in'?+m.amount:-m.amount; });
+    return Math.round(v*100)/100;
+  }
+  function gsRender(){
+    var q=norm($('gsIn').value||'');
+    var groups=[];
+    function group(title,items,limit){
+      items=items.slice(0,limit||12);
+      if(items.length) groups.push({title:title,items:items});
+    }
+    /* أقسام وشاشات وأزرار رئيسية */
+    var main=[
+      {t:'أرصدة الخزن',m:'شاشة رئيسية',type:'el',id:'boxesCard',kw:'خزن ارصده رصيد'},
+      {t:'حركات اليوم',m:'شاشة رئيسية',type:'el',id:'dayCard',kw:'حركات جدول يوميه'},
+      {t:'معاينة الخزنة',m:'من يوم ليوم: إجمالي ووارد ومنصرف',type:'preview',kw:'معاينه كشف تقرير فتره'},
+      {t:'وارد',m:'تسجيل حركة وارد جديدة',type:'mode',id:'in',kw:'اضافه وارد قبض استلم'},
+      {t:'منصرف',m:'تسجيل حركة منصرف جديدة',type:'mode',id:'out',kw:'اضافه منصرف صرف دفع'},
+      {t:'تحويل',m:'تحويل بين خزنتين',type:'mode',id:'tr',kw:'نقل تحويل بين الخزن'},
+      {t:'الأمر الصوتي',m:'مناداة وأوامر بالصوت',type:'el',id:'voiceCard',kw:'صوت مايك مناداه مريم سيري'},
+      {t:'نقل من صورة',m:'تصوير شاشة أو كشكول ونقل الحركات',type:'el',id:'camCard',kw:'كاميرا صوره كشكول نقل'},
+      {t:'الآلة الحاسبة',m:'حاسبة عادية وعلمية وفلوس ونسب',type:'calc',kw:'حاسبه اله حاسبه حساب'},
+      {t:'الذكاء الاصطناعي',m:'مساعد البرنامج',type:'ai',kw:'ذكاء مساعد ai'},
+      {t:'طباعة كشف اليوم',m:'زرار الطباعة فوق',type:'el',id:'btnPrint',kw:'طباعه برنت'},
+      {t:'تثبيت الخزنة الشغالة',m:'تثبيت خزنة على الشاشة',type:'el',id:'btnPin',kw:'تثبيت خزنه شغاله'},
+      {t:'مسافة الصفوف',m:'تضييق وتوسيع صفوف الجدول',type:'el',id:'rowPadBar',kw:'مسافه صفوف تضييق توسيع'},
+      {t:'الإعدادات',m:'كل إعدادات البرنامج',type:'settings',kw:'اعدادات ضبط'}
+    ].filter(function(x){
+      if(x.id==='voiceCard'&&!perm('useVoice')) return false;
+      if(x.id==='camCard'&&!perm('camImport')) return false;
+      if(x.type==='mode'&&!perm(x.id==='in'?'addIn':x.id==='out'?'addOut':'addTransfer')) return false;
+      if(x.type==='calc'&&!perm('useCalc')) return false;
+      if(x.type==='ai'&&!perm('useAI')) return false;
+      if(x.type==='settings'&&!perm('openSettings')) return false;
+      return gsMatch(q,x.t+' '+x.m+' '+(x.kw||''));
+    });
+    group('أقسام وشاشات',main,14);
+    if(q){
+      /* الإعدادات: عناوين وخانات وأزرار من شاشة الإعدادات نفسها */
+      if(perm('openSettings')){
+        var seen={}, setItems=[];
+        $('setModal').querySelectorAll('.sub-h,label,button').forEach(function(el){
+          if(gsHidden(el)||el.closest('#permList')) return;
+          var txt=(el.textContent||'').replace(/\s+/g,' ').trim();
+          if(!txt||txt==='✕'||txt.length>70) return;
+          var target=el;
+          if(el.tagName==='LABEL'&&el.htmlFor&&$(el.htmlFor)) target=$(el.htmlFor);
+          var key=norm(txt)+'|'+(target.id||'');
+          if(seen[key]) return; seen[key]=1;
+          if(gsMatch(q,txt)) setItems.push({t:txt,m:'في الإعدادات',type:'el',el:target});
+        });
+        group('إعدادات',setItems,14);
+        /* الصلاحيات بالاسم */
+        if(isAdmin||perm('manageUsers')||perm('editUser')||perm('viewUsers')){
+          group('صلاحيات',PERMS.filter(function(p){ return gsMatch(q,p[1]+' صلاحيه صلاحيات'); })
+            .map(function(p){ return {t:p[1],m:'صلاحية في قسم المستخدمين',type:'perm',name:p[1]}; }),14);
+        }
+      }
+      /* الخزن */
+      group('خزن',visibleBoxes().filter(function(b){ return gsMatch(q,b.name+' خزنه'); })
+        .map(function(b){ return {t:b.name,m:'خزنة'+(perm('viewBalances')?' · رصيدها '+fmt(gsBoxBalance(b.id)):''),type:'box',id:b.id}; }));
+      /* الحسابات والبنود: المحفوظة واللي ظهرت في الحركات */
+      if(perm('searchAccounts')){
+        var accNames={}, itemNames={};
+        S.accounts.forEach(function(a){ if(a.name) accNames[norm(a.name)]=a.name; });
+        S.items.forEach(function(a){ if(a.name) itemNames[norm(a.name)]=a.name; });
+        S.moves.forEach(function(m){
+          if(!canUseBox(m.boxId)) return;
+          if(accOf(m)) accNames[norm(accOf(m))]=accOf(m);
+          if(m.item&&!m.settlement) itemNames[norm(m.item)]=m.item;
+        });
+        function nameItems(map,kind,label){
+          return Object.keys(map).map(function(k){ return map[k]; })
+            .filter(function(n){ return gsMatch(q,n+' '+label); })
+            .map(function(n){
+              var list=S.moves.filter(function(m){ return canUseBox(m.boxId)&&norm(kind==='acc'?accOf(m):(m.item||''))===norm(n); });
+              var tin=0,tout=0;
+              list.forEach(function(m){ if(m.settlement)return; if(m.type==='in')tin+=+m.amount; else tout+=+m.amount; });
+              return {t:n,m:label+' · '+list.length+' حركة'+(perm('viewAccountTotals')?' · الصافي '+fmt(tin-tout):''),type:kind,name:n};
+            });
+        }
+        group('حسابات',nameItems(accNames,'acc','حساب'));
+        group('بنود',nameItems(itemNames,'item','بند'));
+      }
+      /* المستخدمين */
+      if(isAdmin||perm('viewUsers')||perm('manageUsers')){
+        group('مستخدمين',S.users.filter(function(u){ return gsMatch(q,u.name+' مستخدم'); })
+          .map(function(u){ return {t:u.name,m:'مستخدم · '+(u.active===false?'موقوف':'شغال'),type:'user',id:u.id,name:u.name}; }));
+      }
+      /* الحركات */
+      if(perm('searchMoves')){
+        var mv=S.moves.filter(function(m){
+          if(!canUseBox(m.boxId)) return false;
+          if(m.settlement&&!perm('viewSettlement')) return false;
+          var txt=(accOf(m)||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '
+            +(m.type==='in'?'وارد':'منصرف')+' '+m.amount+' '+fmt(m.amount)+' '+dayKey(m.ts)+' '+(m.createdByName||'');
+          return gsMatch(q,txt);
+        }).sort(function(a,b){ return b.ts-a.ts; });
+        group('حركات',mv.map(function(m){
+          return {t:(m.type==='in'?'وارد ':'منصرف ')+fmt(m.amount)+' · '+([accOf(m),m.item||''].filter(Boolean).join(' · ')||boxName(m.boxId)),
+            m:dayKey(m.ts)+' '+timeStr(m.ts)+' · '+boxName(m.boxId)+(m.note?' · '+m.note:''),
+            type:'move',id:m.id};
+        }),20);
+      }
+    }
+    gsItems=[];
+    var html=groups.map(function(g){
+      return '<div class="gs-group">'+esc(g.title)+'</div>'+g.items.map(function(it){
+        var i=gsItems.length; gsItems.push(it);
+        return '<button type="button" class="gs-row" data-gs="'+i+'"><b>'+esc(it.t)+'</b><span>'+esc(it.m||'')+'</span></button>';
+      }).join('');
+    }).join('');
+    $('gsResults').innerHTML=html||'<div class="gs-empty">ما لقيتش حاجة بالكلمة دي. جرّب كلمة أقصر، أو اسم حساب، أو مبلغ.</div>';
+    gsLastHTML=$('gsResults').innerHTML;
+  }
+  function gsClose(){ $('gsModal').classList.remove('open'); }
+  function gsOpen(){
+    if(!perm('globalSearch')) return say('ما عندكش صلاحية البحث العام',false);
+    $('gsModal').classList.add('open');
+    gsRender();
+    setTimeout(function(){ try{ $('gsIn').focus({preventScroll:true}); }catch(e){} },80);
+  }
+  $('btnGlobalSearch').addEventListener('click',gsOpen);
+  $('gsClose').addEventListener('click',gsClose);
+  $('gsModal').addEventListener('click',function(e){ if(e.target===$('gsModal')) gsClose(); });
+  $('gsIn').addEventListener('input',gsRender);
+  $('gsResults').addEventListener('click',function(e){
+    if(e.target.closest('[data-gsback]')){ $('gsResults').innerHTML=gsLastHTML; return; }
+    var b=e.target.closest('[data-gs]'); if(!b) return;
+    var it=gsItems[+b.getAttribute('data-gs')]; if(!it) return;
+    if(it.type==='acc'||it.type==='item'){
+      $('gsResults').innerHTML='<button type="button" class="ghost small" data-gsback="1">‹ رجوع للنتائج</button>'
+        +'<div class="gs-group">كشف '+(it.type==='acc'?'حساب':'بند')+': '+esc(it.name)+'</div>'
+        +historyHTML(it.type,it.name);
+      $('gsResults').scrollIntoView({block:'start'});
+      return;
+    }
+    if(it.type==='move'){
+      var m=S.moves.find(function(x){ return x.id===it.id; }); if(!m) return;
+      var k=dayKey(m.ts);
+      if(k!==todayKey()&&!perm('viewOldDays')){
+        $('gsResults').innerHTML='<div class="gs-empty">الحركة دي يوم '+esc(k)+'، وما عندكش صلاحية تشوف أيام قديمة.</div>'
+          +'<button type="button" class="ghost small" data-gsback="1">‹ رجوع للنتائج</button>';
+        return;
+      }
+      gsClose();
+      $('dayPick').value=k; $('dayTo').value=k;
+      if(perm('switchBox')&&canUseBox(m.boxId)) $('boxFilter').value=m.boxId;
+      $('searchIn').value='';
+      render();
+      setTimeout(function(){
+        var row=document.querySelector('tr[data-moveid="'+m.id+'"]');
+        gsFlash(row||$('dayCard'));
+      },90);
+      return;
+    }
+    gsClose();
+    if(it.type==='calc'){ $('btnCalc').click(); return; }
+    if(it.type==='ai'){ if($('btnAI')) $('btnAI').click(); return; }
+    if(it.type==='preview'){ $('btnPrevAll').click(); return; }
+    if(it.type==='mode'){
+      var mb=document.querySelector('.big [data-mode="'+it.id+'"]');
+      if(mb) mb.click();
+      return;
+    }
+    if(it.type==='settings'){ gsGoSettings($('secColors')); return; }
+    if(it.type==='box'){
+      if(perm('switchBox')){ $('boxFilter').value=it.id; renderDay(); }
+      setTimeout(function(){ gsFlash($('dayCard')); },60);
+      return;
+    }
+    if(it.type==='user'){
+      gsGoSettings($('usersList'));
+      setTimeout(function(){
+        var ub=document.querySelector('[data-uedit="'+it.id+'"]');
+        if(ub&&ub.closest('.userrow')) gsFlash(ub.closest('.userrow'));
+      },220);
+      return;
+    }
+    if(it.type==='perm'){
+      gsGoSettings($('permList'));
+      setTimeout(function(){
+        var labs=$('permList').querySelectorAll('label');
+        for(var i=0;i<labs.length;i++){
+          if(norm(labs[i].textContent).indexOf(norm(it.name))>=0){ gsFlash(labs[i]); break; }
+        }
+      },220);
+      return;
+    }
+    if(it.type==='el'){
+      var el=it.el||$(it.id);
+      if(el&&$('setModal').contains(el)) gsGoSettings(el);
+      else setTimeout(function(){ gsFlash(el); },60);
+    }
+  });
 
   /* ---------- معاينة الخزنة ---------- */
   function pvRow(m){
@@ -2454,6 +2728,53 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     removeDocs('moves',ids).then(function(){ say('اتحذفت',true); });
   }
 
+
+  function renderSelBar(){
+    var ids=Object.keys(selMoves).filter(function(id){ return S.moves.some(function(m){return m.id===id;}); });
+    var bar=$('selBar'); if(!bar) return;
+    bar.style.display=ids.length&&perm('selectMoves')?'flex':'none';
+    $('selInfo').textContent='محدد '+ids.length+' حركة';
+    $('btnDelSel').textContent=pendingSelDel?'تأكيد حذف '+ids.length+' حركة':'حذف المحدد';
+  }
+  document.addEventListener('change',function(e){
+    var all=e.target.closest?e.target.closest('[data-selall]'):null;
+    if(all){
+      document.querySelectorAll('#dayRows [data-sel]').forEach(function(cb){
+        cb.checked=all.checked;
+        if(all.checked) selMoves[cb.getAttribute('data-sel')]=1;
+        else delete selMoves[cb.getAttribute('data-sel')];
+      });
+      pendingSelDel=false; renderSelBar(); return;
+    }
+    var cb=e.target.closest?e.target.closest('[data-sel]'):null;
+    if(cb){
+      if(cb.checked) selMoves[cb.getAttribute('data-sel')]=1;
+      else delete selMoves[cb.getAttribute('data-sel')];
+      pendingSelDel=false; renderSelBar();
+    }
+  });
+  $('btnClearSel').addEventListener('click',function(){
+    selMoves={}; pendingSelDel=false; renderDay();
+  });
+  $('btnDelSel').addEventListener('click',function(){
+    var sel=Object.keys(selMoves).map(function(id){ return S.moves.find(function(m){return m.id===id;}); }).filter(Boolean);
+    if(!sel.length) return;
+    var ok=sel.filter(function(m){ return canDelete(m); });
+    if(!ok.length) return say('ما عندكش صلاحية حذف الحركات المحددة',false);
+    if(!pendingSelDel){
+      pendingSelDel=true; renderSelBar();
+      setTimeout(function(){ if(pendingSelDel){ pendingSelDel=false; renderSelBar(); } },5000);
+      return say('اضغط تأكيد الحذف عشان تحذف '+ok.length+' حركة'+(ok.length<sel.length?' (و'+(sel.length-ok.length)+' ما تقدرش تحذفهم)':''),false);
+    }
+    pendingSelDel=false;
+    var ids={};
+    ok.forEach(function(m){
+      if(m.transferId) S.moves.filter(function(x){return x.transferId===m.transferId;}).forEach(function(x){ ids[x.id]=1; });
+      else ids[m.id]=1;
+    });
+    selMoves={};
+    removeDocs('moves',Object.keys(ids)).then(function(){ say('اتحذف '+ok.length+' حركة',true); });
+  });
 
   /* ---------- نقل بالكاميرا من صورة ---------- */
   var camRows=[], camScreenTotals=null;
@@ -4767,8 +5088,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=24#join='+setup.code
-      : base+'?v=24#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=26#join='+setup.code
+      : base+'?v=26#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
