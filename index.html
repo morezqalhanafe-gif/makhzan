@@ -1,30 +1,11 @@
-<html lang="ar" dir="rtl" data-scheme="dark" style="--bg: #0b1020; --ink: #f2f5ff; --rowPad: 4px; --in: #e07ea5; --out: #9a9cda; --tr: #ffd21f; --in-tx: #ecafc7; --out-tx: #c0c2e8;"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الخزينة الجديدة</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="metaThemeColor" content="#0b1020">
+<meta name="theme-color" id="metaThemeColor" content="#f5f6fa">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -622,8 +603,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 .dupbadge{font-size:10px!important;padding:1px 7px!important}
 
 .chat-badge{background:#e11d48;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;font-weight:900}
-#ringModal,#chatModal,#ringInModal{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:14px}
+#ringModal,#chatModal,#ringInModal,#chatMsgMenu{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:14px}
 #ringInModal{z-index:1300}
+#chatMsgMenu{z-index:1350}
+.chat-msg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rc-card{background:var(--sheet);color:var(--ink);border-radius:16px;padding:14px;width:100%;max-width:430px;max-height:88vh;display:flex;flex-direction:column;gap:8px}
 .ring-user{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer}
 .ring-user input{width:20px;height:20px;flex:0 0 auto}
@@ -634,6 +617,15 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 .chat-msg .tm{font-size:10px;opacity:.7}
 @keyframes ringShake{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
 .ringin-bell{font-size:64px;animation:ringShake .5s infinite;display:inline-block}
+.chat-acts{display:flex;gap:6px}
+.chat-acts button{flex:1;padding:8px 2px;font-size:13px}
+.chat-msg img.chat-img{max-width:220px;width:100%;border-radius:10px;display:block;cursor:pointer}
+.chat-msg video.chat-vid{max-width:240px;width:100%;border-radius:10px;display:block}
+.chat-file{display:block;font-weight:900;text-decoration:underline;color:inherit}
+#callModal{position:fixed;inset:0;z-index:1400;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:14px}
+.call-videos{position:relative;background:#000;border-radius:14px;overflow:hidden;min-height:180px}
+#remoteVideos video{width:100%;max-height:38vh;display:block;background:#000;border-radius:8px}
+#localVideo{position:absolute;bottom:8px;left:8px;width:88px;border-radius:10px;border:2px solid #fff;background:#222}
 .boxact-row{flex-wrap:nowrap!important;gap:6px!important;align-items:stretch!important}
 .boxact-row>button{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:14px}
 .boxcolor-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;min-height:44px;border-radius:14px;cursor:pointer;font-size:22px;line-height:1;flex:0 0 48px}
@@ -720,20 +712,20 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="lock-sub">أدخل رمز الدخول السري للمتابعة</div>
 
     <div id="lockLogin">
-      <div class="lock-tabs" id="lockTabs" style="display: none;">
+      <div class="lock-tabs" id="lockTabs">
         <button type="button" data-who="admin" class="active">🛡 المسؤول</button>
         <button type="button" data-who="user">👤 مستخدم</button>
       </div>
-      <div id="lockUserWrap" style="display:none"><select id="lockUser" aria-label="الاسم"><option value="">ما فيش مستخدمين لسه</option></select></div>
-      <div class="pin-box" id="pinDots"><span class="key-ico">🔑</span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-      <div class="pin-hint" id="pinHint">أول مرة: اختار رقم سري للمسؤول من 4 إلى 6 أرقام</div>
+      <div id="lockUserWrap" style="display:none"><select id="lockUser" aria-label="الاسم"></select></div>
+      <div class="pin-box" id="pinDots"><span class="key-ico">🔑</span></div>
+      <div class="pin-hint" id="pinHint">اكتب الرقم السري</div>
       <div class="keypad" id="keypad">
         <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
         <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
         <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
         <button type="button" class="clear" data-key="clear">C</button><button type="button" data-key="0">0</button><button type="button" class="clear" data-key="back">⌫</button>
       </div>
-      <button type="button" class="lock-enter" id="btnEnter">🔓 حفظ الرقم السري</button>
+      <button type="button" class="lock-enter" id="btnEnter">🔓 فتح النظام وتسجيل الدخول</button>
       <div class="bio-row">
         <button type="button" class="bio-btn" id="btnFace">👤 بصمة الوجه</button>
         <button type="button" class="bio-btn" id="btnFinger">👆 بصمة الإصبع</button>
@@ -760,51 +752,50 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="top">
     <h1>الخزينة</h1>
     <div class="row" style="align-items:center">
-      <div class="sub"><span id="today">2026-12-30</span> · <span id="sync" style="display: none;"></span></div>
+      <div class="sub"><span id="today"></span> · <span id="sync"></span></div>
       <span class="userchip" id="userChip"></span>
-      <button type="button" class="ghost" id="btnGlobalSearch" style="display: none;">🔎 بحث</button>
-      <button type="button" class="ghost" id="btnCalc" style="display: none;">🧮 حاسبة</button>
-      <button type="button" class="ghost" id="btnSettings" style="display: none;">⚙ الإعدادات</button>
-      <button type="button" class="ghost" id="btnLock" style="display: none;">🔒 قفل</button>
-      <button type="button" class="ghost" id="btnRing" title="رن على مستخدم" style="display: none;">🔔 رن</button>
-      <button type="button" class="ghost" id="btnChat" title="دردشة مع المستخدمين" style="display: none;">💬 دردشة <span class="chat-badge" id="chatBadge" style="display:none">0</span></button>
+      <button type="button" class="ghost" id="btnGlobalSearch">🔎 بحث</button>
+      <button type="button" class="ghost" id="btnCalc">🧮 حاسبة</button>
+      <button type="button" class="ghost" id="btnSettings">⚙ الإعدادات</button>
+      <button type="button" class="ghost" id="btnLock">🔒 قفل</button>
+      <button type="button" class="ghost" id="btnChat" title="دردشة مع المستخدمين">💬 دردشة <span class="chat-badge" id="chatBadge" style="display:none"></span></button>
     </div>
   </div>
   <div id="notice"></div>
 
   <section class="card">
     <div class="daybar">
-      <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">12:59 ص</div></div>
-      <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my9b6fkujuk8kz&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my9b6fkujuk8kz">الخزينة</option></select></div>
-      <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
-      <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
+      <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick"></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo"></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">--:--</div></div>
+      <button type="button" class="ghost" id="btnToday">اليوم</button>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter"></select></div>
+      <button type="button" class="ghost" id="btnPin">📌 تثبيت</button>
+      <button type="button" class="ghost" id="btnPrint">🖨 طباعة</button>
     </div>
     <div class="muted" id="pinInfo" style="margin-top:8px"></div>
-    <div class="muted" id="dayInfo" style="margin-top:4px">يوم النهارده · كل الخزن · 0 حركة</div>
-    <div class="row" style="margin-top:10px"><span class="pill open" id="dayState" style="display: none;">مفتوحة · التسوية والترحيل 12 بالليل</span></div>
-    <div class="stat" id="dayStats" style="display: none;">
+    <div class="muted" id="dayInfo" style="margin-top:4px"></div>
+    <div class="row" style="margin-top:10px"><span class="pill state" id="dayState"></span></div>
+    <div class="stat" id="dayStats">
       <span>وارد <b class="in-t num" id="dayIn">0.00</b></span>
       <span>منصرف <b class="out-t num" id="dayOut">0.00</b></span>
     </div>
   </section>
 
-  <section class="card" id="boxesCard" style="display: none;">
-    <div class="daybar"><h2>أرصدة الخزن</h2><div><span class="muted">الإجمالي </span><b class="num" id="grandTotal">—</b></div></div>
-    <div class="boxes" id="boxes" style="display: none;"><div class="box" style="background:#e07ea5;color:#111318"><div class="n" title="الخزينة">الخزينة</div><div class="b">0.00</div></div></div>
+  <section class="card" id="boxesCard">
+    <div class="daybar"><h2>أرصدة الخزن</h2><div><span class="muted">الإجمالي </span><b class="num" id="grandTotal">0.00</b></div></div>
+    <div class="boxes" id="boxes"></div>
   </section>
 
   <div class="big">
-    <button type="button" class="b-in" data-mode="in" style="display: none;"><span>⬇</span>وارد</button>
-    <button type="button" class="b-out" data-mode="out" style="display: none;"><span>⬆</span>منصرف</button>
-    <button type="button" class="b-tr" data-mode="tr" style="display: none;"><span>⇄</span>تحويل</button>
+    <button type="button" class="b-in" data-mode="in"><span>⬇</span>وارد</button>
+    <button type="button" class="b-out" data-mode="out"><span>⬆</span>منصرف</button>
+    <button type="button" class="b-tr" data-mode="tr"><span>⇄</span>تحويل</button>
   </div>
 
   <section class="card" id="dayCard">
-    <div class="daybar"><h2>حركات اليوم</h2><button type="button" class="ghost small prev-btn" id="btnPrevAll" style="display: none;">👁 معاينة الخزنة</button></div>
+    <div class="daybar"><h2>حركات اليوم</h2><button type="button" class="ghost small prev-btn" id="btnPrevAll">👁 معاينة الخزنة</button></div>
     <input id="searchIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="🔎 دور باسم أو بند أو مبلغ" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;min-height:34px;font-size:13px;padding:4px 10px;margin:4px 0 8px;border-radius:10px">
-    <div id="rowPadBar" class="rowpadbar" style="display: none;">
+    <div id="rowPadBar" class="rowpadbar">
       <span>مسافة الصفوف</span>
       <button type="button" id="rowPadMinus" class="ghost small" title="أضيق">−</button>
       <input id="rowPadRange" type="range" min="2" max="20" step="1" value="4" aria-label="مسافة الصفوف">
@@ -812,39 +803,39 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <span id="rowPadVal" class="muted">4</span>
     </div>
     <div class="table-wrap">
-      <table id="dayTable" style="width: 1067px;">
-        <colgroup id="colGroup"><col style="width:64px"><col style="width:88px"><col style="width:152px"><col style="width:80px"><col style="width:85px"><col style="width:85px"><col style="width:95px"><col style="width:95px"><col style="width:85px"><col style="width:120px"><col style="width:118px"></colgroup>
-        <thead><tr id="colHead"><th draggable="true" data-col="seq">م</th><th draggable="true" data-col="kind">الحركة</th><th draggable="true" data-col="date">التاريخ</th><th draggable="true" data-col="time">الوقت</th><th draggable="true" data-col="in">وارد</th><th draggable="true" data-col="out">منصرف</th><th draggable="true" data-col="box">الخزنة</th><th draggable="true" data-col="acc">الحساب</th><th draggable="true" data-col="item">البند</th><th draggable="true" data-col="note">الملاحظة</th><th>إجراء</th></tr></thead>
-        <tbody id="dayRows"><tr><td colspan="11" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr></tbody>
+      <table id="dayTable">
+        <colgroup id="colGroup"></colgroup>
+        <thead><tr id="colHead"></tr></thead>
+        <tbody id="dayRows"></tbody>
         <tfoot id="dayFoot"></tfoot>
       </table>
     </div>
   </section>
 
-  <section class="card voice-card" id="voiceCard" style="display: none;">
+  <section class="card voice-card" id="voiceCard">
     <div class="voice-head"><span class="voice-ico">🎤</span><div><div class="voice-title">الأمر الصوتي</div><div class="voice-sub">زي سيري: اكتب اسم المناداة، دوس ناديني، قول الاسم هيرد نعم، وبعدين قول الأمر</div></div></div>
     <div class="vrow">
-      <input id="wakeName" type="text" lang="ar" dir="rtl" value="مريم" placeholder="اسم المناداة: مريم" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اسم المناداة" disabled="" style="display: none;">
-      <button type="button" id="wakeToggle" style="display: none;">👂 ناديني</button>
+      <input id="wakeName" type="text" lang="ar" dir="rtl" value="مريم" placeholder="اسم المناداة: مريم" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اسم المناداة">
+      <button type="button" id="wakeToggle">👂 ناديني</button>
     </div>
-    <div class="msg" id="wakeMsg">اكتب اسم المناداة ودوس ناديني، وبعدين قول الاسم زي سيري</div>
+    <div class="msg" id="wakeMsg"></div>
     <div class="vrow" style="margin-top:8px">
       <button type="button" id="vMic" aria-label="قول الأمر">🎤</button>
-      <input id="vText" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="أو اكتب الأمر: اصرف تلتمية باسم ياسر" autocomplete="off" autocapitalize="off" spellcheck="false" style="display: none;">
-      <button type="button" id="vGo" style="display: none;">نفّذ</button>
+      <input id="vText" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="أو اكتب الأمر: اصرف تلتمية باسم ياسر" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" id="vGo">نفّذ</button>
     </div>
     <div class="msg" id="vMsg"></div>
-    <button type="button" id="vDictate" style="width: 100%; margin-top: 8px; display: none;">🎙 أو املِ الأمر بمايك الكيبورد (أثبت على الآيفون)</button>
+    <button type="button" id="vDictate" style="width:100%;margin-top:8px">🎙 أو املِ الأمر بمايك الكيبورد (أثبت على الآيفون)</button>
   </section>
 
-  <section class="card" id="camCard" style="display: none;">
+  <section class="card" id="camCard">
     <div class="voice-head"><span class="voice-ico">📷</span><div><div class="voice-title">نقل من صورة</div><div class="voice-sub">صوّر شاشة حركة الخزينة، واختار الحركات اللي تتنقل هنا</div></div></div>
     <div class="row" style="margin-top:10px">
       <button type="button" id="btnCam" style="flex:1">📷 صوّر الشاشة</button>
-      <button type="button" id="btnCamGallery" style="flex: 1 1 0%; display: none;">🖼 اختار صورة أو أكتر</button>
+      <button type="button" id="btnCamGallery" style="flex:1">🖼 اختار صورة أو أكتر</button>
     </div>
     <input type="file" id="camFileCam" accept="image/*" capture="environment" style="display:none">
-    <input type="file" id="camFileGal" accept="image/*" multiple="" style="display:none">
+    <input type="file" id="camFileGal" accept="image/*" multiple style="display:none">
     <div class="msg" id="camMsg"></div>
     <details id="camRawWrap" style="display:none;margin-top:6px"><summary style="font-size:12px;font-weight:800;cursor:pointer">النص اللي اتقرأ من الصورة</summary><pre id="camRaw" dir="rtl" style="white-space:pre-wrap;font-family:inherit;font-size:12px;line-height:1.7;text-align:right;max-height:180px;overflow:auto;margin:6px 0 0"></pre></details>
   </section>
@@ -862,10 +853,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <input type="time" id="mTime" style="flex:1;min-width:0">
     </div>
     <div class="grid">
-      <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my9b6fkujuk8kz&quot;&gt;الخزينة&lt;/option&gt;"><option value="my9b6fkujuk8kz">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my9b6fkujuk8kz&quot;&gt;الخزينة&lt;/option&gt;"><option value="my9b6fkujuk8kz">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my9b6fkujuk8kz&quot;&gt;الخزينة&lt;/option&gt;"><option value="my9b6fkujuk8kz">الخزينة</option></select></div>
+      <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة">🧮</button></div></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox"></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom"></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo"></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -886,11 +877,11 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="head"><h2 id="prevTitle">معاينة الخزنة</h2><button type="button" class="ghost small" id="prevClose">✕</button></div>
     <div class="pv-dates">
       <div class="field"><label for="prevFrom">من يوم</label><input type="date" id="prevFrom"></div>
-      <div class="field" style="display: none;"><label for="prevTo">إلى يوم</label><input type="date" id="prevTo"></div>
+      <div class="field"><label for="prevTo">إلى يوم</label><input type="date" id="prevTo"></div>
       <button type="button" id="prevOk">أوكي</button>
     </div>
     <div class="when" id="prevSub"></div>
-    <div class="prev-totals" id="prevTotals" style="display: none;"></div>
+    <div class="prev-totals" id="prevTotals"></div>
     <div id="prevBody"></div>
     <div class="actions">
       <button type="button" class="ghost" id="prevClose2">إغلاق</button>
@@ -904,8 +895,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="head"><h2>🧮 آلة حاسبة</h2><button type="button" class="ghost small" id="calcClose">✕</button></div>
     <div class="calc-tabs">
       <button type="button" class="calc-tab on" data-calctab="calc">حاسبة</button>
-      <button type="button" class="calc-tab" data-calctab="sci" style="display: none;">علمية</button>
-      <button type="button" class="calc-tab" data-calctab="money" style="display: none;">فلوس ونسب</button>
+      <button type="button" class="calc-tab" data-calctab="sci">علمية</button>
+      <button type="button" class="calc-tab" data-calctab="money">فلوس ونسب</button>
     </div>
     <div class="calc-display">
       <div class="calc-expr" id="calcExpr"></div>
@@ -961,9 +952,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <div class="calc-outs" id="calcMoneyOuts"></div>
       <div class="muted" style="margin-top:6px">دوس أي نتيجة تخليها نتيجة الحاسبة وتقدر تنقلها لحركة.</div>
     </div>
-    <div class="calc-hist" id="calcHist" style="display: none;"></div>
+    <div class="calc-hist" id="calcHist"></div>
     <div class="actions" style="flex-wrap:wrap">
-      <button type="button" class="ghost" id="calcCopy" style="display: none;">نسخ النتيجة</button>
+      <button type="button" class="ghost" id="calcCopy">نسخ النتيجة</button>
       <button type="button" class="ghost" id="calcToAmt" style="display:none">حط في المبلغ</button>
       <button type="button" id="calcIn" style="background:var(--in);color:#fff">وارد بالنتيجة</button>
       <button type="button" id="calcOutBtn" style="background:var(--out);color:#fff">منصرف بالنتيجة</button>
@@ -976,12 +967,12 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="head"><h2>📷 حركات الصورة</h2><button type="button" class="ghost small" id="camClose">✕</button></div>
   <div class="muted" style="margin-bottom:10px">علّم على اللي يتنقل وشيل العلامة من اللي ما يتنقلش، وعدّل أي مبلغ أو اسم قبل النقل. اللي مكتوب عليها «موجودة» غالبًا اتنقلت قبل كده فمش متعلم عليها.</div>
   <div class="row" style="align-items:center">
-    <div class="field" style="flex:1;min-width:150px"><label for="camBox">تنزل في خزنة</label><select id="camBox" disabled=""></select></div>
-    <button type="button" class="ghost small" id="camAll" style="display: none;">علّم الكل</button>
-    <button type="button" class="ghost small" id="camNone" style="display: none;">شيل الكل</button>
-    <button type="button" class="ghost small" id="camInOnly" style="display: none;">الوارد بس</button>
-    <button type="button" class="ghost small" id="camOutOnly" style="display: none;">المنصرف بس</button>
-    <button type="button" class="ghost small" id="camMore" style="display: none;">📷 صورة كمان</button>
+    <div class="field" style="flex:1;min-width:150px"><label for="camBox">تنزل في خزنة</label><select id="camBox"></select></div>
+    <button type="button" class="ghost small" id="camAll">علّم الكل</button>
+    <button type="button" class="ghost small" id="camNone">شيل الكل</button>
+    <button type="button" class="ghost small" id="camInOnly">الوارد بس</button>
+    <button type="button" class="ghost small" id="camOutOnly">المنصرف بس</button>
+    <button type="button" class="ghost small" id="camMore">📷 صورة كمان</button>
   </div>
   <div class="msg" id="camSummary"></div>
   <div id="camRows"></div>
@@ -1003,88 +994,88 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 <div class="overlay" id="setModal"><div class="sheet">
   <div class="head"><h2>الإعدادات</h2><button type="button" class="ghost small" id="setClose">✕</button></div>
 
-  <div id="secColors" style="display: none;">
+  <div id="secColors">
     <div class="sub-h">خلفية النهار والليل</div>
     <div class="row">
       <div class="field"><label for="themeMode">الوضع على الجهاز ده</label>
-        <select id="themeMode" disabled="">
+        <select id="themeMode">
           <option value="auto">🌗 مع نظام الجهاز</option>
           <option value="day">☀️ نهاري دايمًا</option>
           <option value="night">🌙 ليلي دايمًا</option>
         </select>
       </div>
     </div>
-    <div class="muted" id="themeModeNow" style="margin:6px 0 10px">الجهاز دلوقتي في الوضع الليلي 🌙، والبرنامج ماشي معاه وبيتبدل لوحده.</div>
+    <div class="muted" id="themeModeNow" style="margin:6px 0 10px"></div>
     <div class="colors">
-      <label>وارد<input type="color" id="thIn" disabled=""></label>
-      <label>منصرف<input type="color" id="thOut" disabled=""></label>
-      <label>تحويل<input type="color" id="thTr" disabled=""></label>
-      <label>☀️ خلفية النهار<input type="color" id="thDayBg" disabled=""></label>
-      <label>☀️ كتابة النهار<input type="color" id="thDayInk" disabled=""></label>
-      <label>🌙 خلفية الليل<input type="color" id="thNightBg" disabled=""></label>
-      <label>🌙 كتابة الليل<input type="color" id="thNightInk" disabled=""></label>
+      <label>وارد<input type="color" id="thIn"></label>
+      <label>منصرف<input type="color" id="thOut"></label>
+      <label>تحويل<input type="color" id="thTr"></label>
+      <label>☀️ خلفية النهار<input type="color" id="thDayBg"></label>
+      <label>☀️ كتابة النهار<input type="color" id="thDayInk"></label>
+      <label>🌙 خلفية الليل<input type="color" id="thNightBg"></label>
+      <label>🌙 كتابة الليل<input type="color" id="thNightInk"></label>
     </div>
-    <label class="checkline"><input type="checkbox" id="thTextFix" checked="" disabled=""> تفتيح لون الخط لو صعب في القراءة</label>
+    <label class="checkline"><input type="checkbox" id="thTextFix" checked> تفتيح لون الخط لو صعب في القراءة</label>
     <div class="muted" style="margin-top:4px">لون كتابة أرقام الوارد والمنصرف مربوط بلون الزرار وبيتغير معاه على طول. والتفتيح شغال يعني الأرقام أفتح سنة من الزرار في الليلي عشان القراءة، ومقفول يعني نفس لون الزرار بالظبط.</div>
     <div class="bgimg-grid">
       <div class="bgimg-box">
         <div class="t">☀️ صورة خلفية النهار</div>
-        <img class="bgimg-prev" id="thDayImgPrev" alt="" style="display: none;">
+        <img class="bgimg-prev" id="thDayImgPrev" alt="">
         <label class="pick" for="thDayImg">اختيار صورة</label>
-        <input type="file" id="thDayImg" accept="image/*" disabled="">
-        <button type="button" class="ghost" id="thDayImgDel" disabled="">حذف الصورة</button>
+        <input type="file" id="thDayImg" accept="image/*">
+        <button type="button" class="ghost" id="thDayImgDel">حذف الصورة</button>
       </div>
       <div class="bgimg-box">
         <div class="t">🌙 صورة خلفية الليل</div>
-        <img class="bgimg-prev" id="thNightImgPrev" alt="" style="display: none;">
+        <img class="bgimg-prev" id="thNightImgPrev" alt="">
         <label class="pick" for="thNightImg">اختيار صورة</label>
-        <input type="file" id="thNightImg" accept="image/*" disabled="">
-        <button type="button" class="ghost" id="thNightImgDel" disabled="">حذف الصورة</button>
+        <input type="file" id="thNightImg" accept="image/*">
+        <button type="button" class="ghost" id="thNightImgDel">حذف الصورة</button>
       </div>
     </div>
     <div class="muted" style="margin-top:6px">صور الخلفية بتتحفظ على الجهاز ده بس، وألوان الخلفية بتتزامن مع باقي الأجهزة.</div>
     <div class="row" style="margin-top:10px">
-      <button type="button" id="btnTheme" disabled="">حفظ الألوان</button>
-      <button type="button" class="ghost" id="btnThemeReset" disabled="">رجّع الألوان الأصلية</button>
+      <button type="button" id="btnTheme">حفظ الألوان</button>
+      <button type="button" class="ghost" id="btnThemeReset">رجّع الألوان الأصلية</button>
     </div>
     <div class="msg" id="themeMsg"></div>
   </div>
 
-  <div id="secBoxes" style="display: none;">
+  <div id="secBoxes">
     <div class="sub-h">الخزن</div>
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
-    <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
+    <div class="row" id="addBoxRow"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my9b6fkujuk8kz&quot;&gt;الخزينة&lt;/option&gt;"><option value="my9b6fkujuk8kz">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick"></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row boxact-row" style="margin-top:10px">
-      <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
-      <button type="button" class="danger" id="btnDelBox" style="display: none;">حذف الخزنة</button>
-      <label class="boxcolor-btn" id="boxColorBtn" title="لون الخزنة في الرئيسية" aria-label="لون الخزنة في الرئيسية" style="background: rgb(224, 126, 165);">🎨<input type="color" id="boxColorPick" value="#c99a00" disabled=""></label>
+      <button type="button" class="ghost" id="btnSetBoxPin">📌 تثبيت الخزنة دي</button>
+      <button type="button" class="danger" id="btnDelBox">حذف الخزنة</button>
+      <label class="boxcolor-btn" id="boxColorBtn" title="لون الخزنة في الرئيسية" aria-label="لون الخزنة في الرئيسية">🎨<input type="color" id="boxColorPick" value="#c99a00"></label>
     </div>
   </div>
 
-  <div id="secAccounts" style="display: none;">
+  <div id="secAccounts">
     <div class="sub-h">الحسابات والعملاء</div>
-    <div class="row" id="addAccRow" style="display: none;"><div class="field"><label for="accIn">اسم حساب جديد</label><div class="ac-wrap"><input id="accIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAccIn" style="display:none"></div></div></div><button type="button" id="btnAcc">إضافة</button></div>
+    <div class="row" id="addAccRow"><div class="field"><label for="accIn">اسم حساب جديد</label><div class="ac-wrap"><input id="accIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAccIn" style="display:none"></div></div></div><button type="button" id="btnAcc">إضافة</button></div>
     <div class="msg" id="accMsg"></div>
-    <div class="field" style="display: none;"><label for="accPick">افتح السهم واختار اسم عشان تشوف كل حركاته</label><select id="accPick" data-html="&lt;option value=&quot;&quot;&gt;اختار حساب...&lt;/option&gt;"><option value="">اختار حساب...</option></select></div>
+    <div class="field"><label for="accPick">افتح السهم واختار اسم عشان تشوف كل حركاته</label><select id="accPick"></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="accRenameIn">الاسم الجديد للعميل المختار</label><input id="accRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameAcc">تعديل الاسم</button></div>
-    <div id="accHist"><div class="muted" style="margin-top:8px">اختار اسم من السهم وهتظهر كل حركاته هنا.</div></div>
-    <div class="row" style="margin-top:10px"><button type="button" class="danger" id="btnDelAcc" style="display: none;">حذف الاسم المختار</button></div>
+    <div id="accHist"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="danger" id="btnDelAcc">حذف الاسم المختار</button></div>
   </div>
 
-  <div id="secItems" style="display: none;">
+  <div id="secItems">
     <div class="sub-h">البنود</div>
-    <div class="row" id="addItemRow" style="display: none;"><div class="field"><label for="itemIn">بند جديد</label><div class="ac-wrap"><input id="itemIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItemIn" style="display:none"></div></div></div><button type="button" id="btnItem">إضافة</button></div>
+    <div class="row" id="addItemRow"><div class="field"><label for="itemIn">بند جديد</label><div class="ac-wrap"><input id="itemIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItemIn" style="display:none"></div></div></div><button type="button" id="btnItem">إضافة</button></div>
     <div class="msg" id="itemMsg"></div>
-    <div class="field" style="display: none;"><label for="itemPick">افتح السهم واختار بند عشان تشوف كل حركاته</label><select id="itemPick" data-html="&lt;option value=&quot;&quot;&gt;اختار بند...&lt;/option&gt;"><option value="">اختار بند...</option></select></div>
+    <div class="field"><label for="itemPick">افتح السهم واختار بند عشان تشوف كل حركاته</label><select id="itemPick"></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="itemRenameIn">الاسم الجديد للبند المختار</label><input id="itemRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameItem">تعديل الاسم</button></div>
-    <div id="itemHist"><div class="muted" style="margin-top:8px">اختار اسم من السهم وهتظهر كل حركاته هنا.</div></div>
-    <div class="row" style="margin-top:10px"><button type="button" class="danger" id="btnDelItem" style="display: none;">حذف البند المختار</button></div>
+    <div id="itemHist"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="danger" id="btnDelItem">حذف البند المختار</button></div>
   </div>
 
-  <div id="secUsers" style="display: none;">
+  <div id="secUsers">
     <div class="sub-h">المستخدمين</div>
     <div class="muted" style="margin-bottom:8px">كل اسم له رقم سري يدخل بيه من شاشة القفل، وانت كمسؤول تحدد يقدر يعمل إيه وما يقدرش يعمل إيه.</div>
     <div class="row">
@@ -1092,20 +1083,20 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <div class="field"><label for="userPin">الرقم السري</label><input id="userPin" name="khazinaUserPin" class="pinmask" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="4 إلى 6 أرقام"></div>
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الصلاحيات</div>
-    <div class="permgrid" id="permList"><label><input type="checkbox" data-perm="addIn" checked="">إضافة وارد</label><label><input type="checkbox" data-perm="addOut" checked="">إضافة منصرف</label><label><input type="checkbox" data-perm="addTransfer">عمل تحويل</label><label><input type="checkbox" data-perm="editOwn" checked="">تعديل حركاته هو</label><label><input type="checkbox" data-perm="editOthers">تعديل حركات غيره</label><label><input type="checkbox" data-perm="editAfter24">تعديل بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteOwn">حذف حركاته هو</label><label><input type="checkbox" data-perm="deleteOthers">حذف حركات غيره</label><label><input type="checkbox" data-perm="deleteAfter24">حذف بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteTransfer">حذف تحويل</label><label><input type="checkbox" data-perm="viewBalances" checked="">شوف أرصدة الخزن</label><label><input type="checkbox" data-perm="viewOldDays">شوف أيام قديمة</label><label><input type="checkbox" data-perm="viewHistory" checked="">كشف حساب وبند</label><label><input type="checkbox" data-perm="addBox">إضافة خزنة</label><label><input type="checkbox" data-perm="renameBox">تعديل اسم خزنة</label><label><input type="checkbox" data-perm="deleteBox">حذف خزنة</label><label><input type="checkbox" data-perm="addAccount" checked="">إضافة حساب</label><label><input type="checkbox" data-perm="renameAccount">تعديل اسم عميل</label><label><input type="checkbox" data-perm="deleteAccount">حذف اسم حساب</label><label><input type="checkbox" data-perm="addItem" checked="">إضافة بند</label><label><input type="checkbox" data-perm="renameItem">تعديل اسم بند</label><label><input type="checkbox" data-perm="deleteItem">حذف بند</label><label><input type="checkbox" data-perm="openSettings" checked="">فتح الإعدادات</label><label><input type="checkbox" data-perm="changeColors">تغيير الألوان</label><label><input type="checkbox" data-perm="editColumns">ترتيب الأعمدة</label><label><input type="checkbox" data-perm="manageUsers">إدارة المستخدمين</label><label><input type="checkbox" data-perm="useVoice" checked="">الأوامر الصوتية والمكتوبة</label><label><input type="checkbox" data-perm="pinBox" checked="">تثبيت الخزنة الشغالة</label><label><input type="checkbox" data-perm="viewTotals" checked="">شوف إجمالي اليوم</label><label><input type="checkbox" data-perm="viewAllBoxes" checked="">شوف كل الخزن</label><label><input type="checkbox" data-perm="searchMoves" checked="">بحث في الحركات</label><label><input type="checkbox" data-perm="globalSearch" checked="">البحث العام في البرنامج</label><label><input type="checkbox" data-perm="selectMoves" checked="">تحديد حركات من الجدول</label><label><input type="checkbox" data-perm="editAmount">تعديل مبلغ حركة</label><label><input type="checkbox" data-perm="editDate">تعديل تاريخ حركة</label><label><input type="checkbox" data-perm="changeDateTime">تغيير التاريخ والوقت في الوارد والمنصرف والتحويل</label><label><input type="checkbox" data-perm="editMoveBox">نقل حركة لخزنة تانية</label><label><input type="checkbox" data-perm="makeBackup">عمل نسخة احتياطية</label><label><input type="checkbox" data-perm="restoreBackup">استعادة نسخة احتياطية</label><label><input type="checkbox" data-perm="encryptedBackup">نسخة مشفرة بكلمة سر</label><label><input type="checkbox" data-perm="cloudBackup">نسخة على جوجل والكلاود</label><label><input type="checkbox" data-perm="exportTables">تصدير Excel وCSV وSQL</label><label><input type="checkbox" data-perm="downloadIndex">تحميل إندكس البرنامج</label><label><input type="checkbox" data-perm="linkFolder">ربط مجلد حفظ</label><label><input type="checkbox" data-perm="compareBackup">مقارنة النسخ</label><label><input type="checkbox" data-perm="autoBackup">تشغيل النسخة الأوتوماتيك وأماكن حفظها</label><label><input type="checkbox" data-perm="restoreDay">استرجاع يوم قديم</label><label><input type="checkbox" data-perm="deleteSnapshot">حذف نسخة تلقائية</label><label><input type="checkbox" data-perm="addUser">إضافة مستخدم</label><label><input type="checkbox" data-perm="editUser">تعديل مستخدم وصلاحياته</label><label><input type="checkbox" data-perm="deleteUser">حذف مستخدم</label><label><input type="checkbox" data-perm="stopUser">إيقاف وتفعيل مستخدم</label><label><input type="checkbox" data-perm="viewUsers">شوف المستخدمين</label><label><input type="checkbox" data-perm="changeAdminPin">تغيير رقم المسؤول</label><label><input type="checkbox" data-perm="factoryReset">ضبط المصنع</label><label><input type="checkbox" data-perm="printReport" checked="">طباعة كشف</label><label><input type="checkbox" data-perm="useAI" checked="">استخدام الذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiViewData" checked="">الذكاء يشوف الأرصدة والحسابات</label><label><input type="checkbox" data-perm="aiCreateMoves" checked="">تنفيذ حركات بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiReports" checked="">تقارير وتحليل بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiExternal">ذكاء اصطناعي خارجي Gemini</label><label><input type="checkbox" data-perm="aiWhatsApp">رسائل واتساب بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="viewGrandTotal" checked="">شوف إجمالي كل الخزن</label><label><input type="checkbox" data-perm="viewNotes" checked="">شوف ملاحظات الحركات</label><label><input type="checkbox" data-perm="viewCreatedBy" checked="">شوف مين عمل الحركة</label><label><input type="checkbox" data-perm="viewEditedMark" checked="">شوف علامة المعدّلة</label><label><input type="checkbox" data-perm="viewSettlement" checked="">شوف بند الرصيد السابق</label><label><input type="checkbox" data-perm="editSettlement">تعديل بند الرصيد السابق</label><label><input type="checkbox" data-perm="deleteSettlement">حذف بند الرصيد السابق</label><label><input type="checkbox" data-perm="syncSettings">إعداد المزامنة</label><label><input type="checkbox" data-perm="viewSyncStatus" checked="">شوف حالة المزامنة</label><label><input type="checkbox" data-perm="bioSettings">تفعيل البصمة</label><label><input type="checkbox" data-perm="lockProgram" checked="">قفل البرنامج</label><label><input type="checkbox" data-perm="searchAccounts" checked="">بحث في الحسابات والبنود</label><label><input type="checkbox" data-perm="viewAccountTotals" checked="">شوف صافي الحسابات</label><label><input type="checkbox" data-perm="exportDay">تصدير حركات اليوم</label><label><input type="checkbox" data-perm="shareReport">مشاركة كشف أو تقرير</label><label><input type="checkbox" data-perm="requireAccount">لازم حساب في كل حركة</label><label><input type="checkbox" data-perm="requireItem">لازم بند في كل حركة</label><label><input type="checkbox" data-perm="requireNote">لازم ملاحظة في كل حركة</label><label><input type="checkbox" data-perm="allowBackDate" checked="">تسجيل بتاريخ قديم</label><label><input type="checkbox" data-perm="allowFutureDate">تسجيل بتاريخ جاي</label><label><input type="checkbox" data-perm="autoBkTime">ضبط وقت النسخة الأوتوماتيك</label><label><input type="checkbox" data-perm="appearanceMode" checked="">المظهر نهاري وليلي</label><label><input type="checkbox" data-perm="bgImage">صورة خلفية البرنامج</label><label><input type="checkbox" data-perm="colWidth">تكبير وتصغير خانات الجدول</label><label><input type="checkbox" data-perm="rowSpacing" checked="">تضييق وتوسيع مسافة الصفوف</label><label><input type="checkbox" data-perm="viewDateRange">عرض من يوم ليوم</label><label><input type="checkbox" data-perm="switchBox" checked="">التبديل بين الخزن</label><label><input type="checkbox" data-perm="editMoveFields" checked="">تعديل حساب وبند وملاحظة الحركة</label><label><input type="checkbox" data-perm="syncLink">نسخ رابط ربط الأجهزة</label><label><input type="checkbox" data-perm="syncQR">إظهار QR ربط الأجهزة</label><label><input type="checkbox" data-perm="syncOff">إيقاف المزامنة</label><label><input type="checkbox" data-perm="syncRules">نسخ قواعد المزامنة</label><label><input type="checkbox" data-perm="aiKeySettings">إعداد مفتاح الذكاء الخارجي</label><label><input type="checkbox" data-perm="voiceQuery" checked="">أسئلة واستفسارات صوتية</label><label><input type="checkbox" data-perm="voiceCreate" checked="">تنفيذ حركات بالصوت</label><label><input type="checkbox" data-perm="voiceDelete">حذف بالصوت</label><label><input type="checkbox" data-perm="voiceNav" checked="">تنقل وفتح شاشات بالصوت</label><label><input type="checkbox" data-perm="backupOnClose" checked="">نسخة عند قفل البرنامج</label><label><input type="checkbox" data-perm="restoreSnapshot">استعادة نسخة تلقائية</label><label><input type="checkbox" data-perm="exportZipWord">تصدير ZIP وWord</label><label><input type="checkbox" data-perm="aiVoice" checked="">الكلام مع الذكاء بالمايك</label><label><input type="checkbox" data-perm="aiSpeak" checked="">الذكاء يرد بصوت</label><label><input type="checkbox" data-perm="camImport">نقل بالكاميرا من صورة</label><label><input type="checkbox" data-perm="camAI" checked="">قراءة الصورة بالذكاء Gemini</label><label><input type="checkbox" data-perm="previewItems" checked="">معاينة يوم الحركة</label><label><input type="checkbox" data-perm="previewAllItems" checked="">معاينة الخزنة</label><label><input type="checkbox" data-perm="nameSuggest" checked="">اقتراحات الأسماء والبنود من أول حرف</label><label><input type="checkbox" data-perm="saveAndNew" checked="">حفظ وجديد في الحركة</label><label><input type="checkbox" data-perm="useCalc" checked="">استخدام الآلة الحاسبة</label><label><input type="checkbox" data-perm="calcToMove" checked="">نقل نتيجة الحاسبة لحركة أو مبلغ</label><label><input type="checkbox" data-perm="wakeWord" checked="">المناداة بالاسم (ناديني)</label><label><input type="checkbox" data-perm="wakeName">تغيير اسم المناداة</label><label><input type="checkbox" data-perm="typedCommand" checked="">كتابة أمر وتنفيذه</label><label><input type="checkbox" data-perm="dictateKeyboard" checked="">الإملاء بمايك الكيبورد</label><label><input type="checkbox" data-perm="voiceReply" checked="">الرد الصوتي على الأوامر</label><label><input type="checkbox" data-perm="camGallery" checked="">اختيار صورة من المعرض للنقل</label><label><input type="checkbox" data-perm="camSelect" checked="">تعليم واختيار حركات الصورة</label><label><input type="checkbox" data-perm="camMorePic" checked="">إضافة صورة كمان في النقل</label><label><input type="checkbox" data-perm="camBoxPick" checked="">اختيار خزنة نزول حركات الصورة</label><label><input type="checkbox" data-perm="calcSci" checked="">الحاسبة العلمية</label><label><input type="checkbox" data-perm="calcMoney" checked="">حاسبة الفلوس والنسب والتقسيم</label><label><input type="checkbox" data-perm="calcCopy" checked="">نسخ نتيجة الحاسبة</label><label><input type="checkbox" data-perm="calcHistory" checked="">شوف تاريخ الحاسبة</label><label><input type="checkbox" data-perm="aiTyped" checked="">الكتابة للذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiChips" checked="">أزرار الذكاء السريعة</label><label><input type="checkbox" data-perm="viewDayInOut" checked="">شوف وارد ومنصرف اليوم فوق</label><label><input type="checkbox" data-perm="viewDayState" checked="">شوف حالة اليوم والتسوية</label><label><input type="checkbox" data-perm="previewRange" checked="">معاينة من يوم ليوم</label><label><input type="checkbox" data-perm="previewTotals" checked="">شوف إجماليات المعاينة</label><label><input type="checkbox" data-perm="resetColors">رجوع الألوان الأصلية</label><label><input type="checkbox" data-perm="deleteBgImage">حذف صورة الخلفية</label><label><input type="checkbox" data-perm="syncGenCode">توليد كود مزامنة قوي</label><label><input type="checkbox" data-perm="syncActivate">تفعيل المزامنة على الجهاز</label><label><input type="checkbox" data-perm="syncDeviceName">تغيير اسم الجهاز في المزامنة</label><label><input type="checkbox" data-perm="syncCfgEdit">تعديل بيانات Firebase وكود المزامنة</label><label><input type="checkbox" data-perm="autoCloudSend">إرسال النسخة الأوتوماتيك للكلاود</label><label><input type="checkbox" data-perm="snapNow">عمل نسخة تلقائية دلوقتي</label><label><input type="checkbox" data-perm="backupToDate">استرجاع البيانات لتاريخ محدد</label><label><input type="checkbox" data-perm="closeRestoredDay">قفل اليوم المستعاد</label><label><input type="checkbox" data-perm="factoryPinSet">ضبط رقم ضبط المصنع</label><label><input type="checkbox" data-perm="editLimits">تعديل حدود المبالغ وساعات الشغل</label><label><input type="checkbox" data-perm="editAllowedBoxes">تعديل الخزن المسموحة للمستخدم</label><label><input type="checkbox" data-perm="viewTransfers" checked="">شوف حركات التحويل في الجدول</label><label><input type="checkbox" data-perm="viewBoxEach" checked="">شوف رصيد كل خزنة لوحدها</label><label><input type="checkbox" data-perm="ringUsers" checked="">يرن على المستخدمين</label><label><input type="checkbox" data-perm="chatUsers" checked="">الدردشة مع المستخدمين</label></div>
+    <div class="permgrid" id="permList"></div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">حدود المبالغ وساعات الشغل</div>
     <div class="muted">سيب الخانة فاضية لو مفيش حد. الحدود دي بتتطبق على الحركات الجديدة بس.</div>
     <div class="row">
-      <div class="field"><label for="limIn">أقصى وارد</label><input id="limIn" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
-      <div class="field"><label for="limOut">أقصى منصرف</label><input id="limOut" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
-      <div class="field"><label for="limTr">أقصى تحويل</label><input id="limTr" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
-      <div class="field"><label for="limDailyOut">أقصى منصرف في اليوم</label><input id="limDailyOut" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
-      <div class="field"><label for="limFrom">الشغل من ساعة</label><input id="limFrom" type="time" disabled=""></div>
-      <div class="field"><label for="limTo">الشغل إلى ساعة</label><input id="limTo" type="time" disabled=""></div>
+      <div class="field"><label for="limIn">أقصى وارد</label><input id="limIn" inputmode="decimal" placeholder="بدون حد"></div>
+      <div class="field"><label for="limOut">أقصى منصرف</label><input id="limOut" inputmode="decimal" placeholder="بدون حد"></div>
+      <div class="field"><label for="limTr">أقصى تحويل</label><input id="limTr" inputmode="decimal" placeholder="بدون حد"></div>
+      <div class="field"><label for="limDailyOut">أقصى منصرف في اليوم</label><input id="limDailyOut" inputmode="decimal" placeholder="بدون حد"></div>
+      <div class="field"><label for="limFrom">الشغل من ساعة</label><input id="limFrom" type="time"></div>
+      <div class="field"><label for="limTo">الشغل إلى ساعة</label><input id="limTo" type="time"></div>
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my9b6fkujuk8kz" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my9b6fkujuk8kz" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes"></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1114,108 +1105,108 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div id="usersList"></div>
   </div>
 
-  <div id="secAdmin" style="display: none;">
+  <div id="secAdmin">
     <div class="sub-h">المسؤول</div>
-    <div id="adminOut"><div class="muted">ادخل من شاشة القفل الأول.</div></div>
+    <div id="adminOut"></div>
   </div>
 
-  <div id="secBackup" style="display: none;">
+  <div id="secBackup">
     <div class="sub-h">💾 النسخ الاحتياطي والاستعادة</div>
     <div class="bk-auto">
       <b>⏰ نسخة أوتوماتيك بوقت تظبطه أنت</b>
       <div class="bk-time-row">
         <span>الوقت الأول</span>
-        <input type="time" id="autoBkT1" value="00:00" disabled="">
-        <label><input type="checkbox" id="autoBkT1On" disabled=""> تشغيل</label>
-        <label><input type="checkbox" id="autoBkT1Daily" disabled=""> كل يوم</label>
+        <input type="time" id="autoBkT1" value="00:00">
+        <label><input type="checkbox" id="autoBkT1On"> تشغيل</label>
+        <label><input type="checkbox" id="autoBkT1Daily"> كل يوم</label>
       </div>
       <div class="bk-time-row">
         <span>الوقت الثاني</span>
-        <input type="time" id="autoBkT2" value="12:00" disabled="">
-        <label><input type="checkbox" id="autoBkT2On" disabled=""> تشغيل</label>
-        <label><input type="checkbox" id="autoBkT2Daily" disabled=""> كل يوم</label>
+        <input type="time" id="autoBkT2" value="12:00">
+        <label><input type="checkbox" id="autoBkT2On"> تشغيل</label>
+        <label><input type="checkbox" id="autoBkT2Daily"> كل يوم</label>
       </div>
       <div class="bk-checks">
-        <label><input type="checkbox" id="autoBkDevice" disabled=""> على الجهاز</label>
-        <label><input type="checkbox" id="autoBkFolder" disabled=""> المجلد المربوط</label>
-        <label><input type="checkbox" id="autoBkCloud" disabled=""> جوجل وكل المواقع</label>
+        <label><input type="checkbox" id="autoBkDevice"> على الجهاز</label>
+        <label><input type="checkbox" id="autoBkFolder"> المجلد المربوط</label>
+        <label><input type="checkbox" id="autoBkCloud"> جوجل وكل المواقع</label>
       </div>
       <div class="bk-checks bk-net">
         <span>النسخة تتعمل على:</span>
-        <label><input type="checkbox" id="autoBkWifi" disabled=""> 📶 واي فاي</label>
-        <label><input type="checkbox" id="autoBkData" disabled=""> 📱 داتا التليفون</label>
+        <label><input type="checkbox" id="autoBkWifi"> 📶 واي فاي</label>
+        <label><input type="checkbox" id="autoBkData"> 📱 داتا التليفون</label>
       </div>
-      <div class="muted" id="autoBkNetNow">الشبكة دلوقتي: المتصفح مش عارف يحددها · النسخة هتتعمل على الاتنين</div>
+      <div class="muted" id="autoBkNetNow"></div>
       <div class="muted">شغّل وقت واحد أو الاتنين براحتك. «كل يوم» يعني تتكرر كل يوم، ولو شلت العلامة هتتعمل مرة واحدة في الوقت ده وبعدها تقف لوحدها.</div>
-      <div class="muted" id="autoBkStatus">شغالة: 12:00 صباحاً كل يوم + 12:00 مساءً كل يوم. اللي جاية: ٣٠‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;م · آخر نسخة أوتوماتيك: ٣٠‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;ص</div>
+      <div class="muted" id="autoBkStatus"></div>
       <div class="muted">النسخة بتتعمل لوحدها جوه البرنامج، وفي الفولدر المربوط على الكمبيوتر. عشان تطلع ملف على التليفون أو الإيميل أو جوجل، أمان التليفون بيطلب دوسة منك، فالبرنامج هيجهزها ويطلع لك زرار «حفظ / إرسال» تختار منه المكان.</div>
     </div>
     <div class="bk-grid bk-main">
-      <button type="button" data-bk="phone" style="display: none;">📱 نسخة كاملة على التليفون / فولدر أختاره</button>
-      <button type="button" data-bk="emailFull" style="display: none;">📧 نسخة كاملة على الإيميل</button>
+      <button type="button" data-bk="phone">📱 نسخة كاملة على التليفون / فولدر أختاره</button>
+      <button type="button" data-bk="emailFull">📧 نسخة كاملة على الإيميل</button>
     </div>
     <div class="muted" style="margin:6px 0">دول أهم اتنين. على الآيفون هيفتح قائمة الحفظ: للتليفون اختار «حفظ في الملفات» وبعدين الفولدر اللي يعجبك (على الآيفون أو iCloud أو Dropbox)، وللإيميل اختار Mail أو Gmail وهتلاقي النسخة مرفقة جاهزة، اكتب إيميلك وابعت.</div>
     <div class="bk-ready" id="bkReady" style="display:none"><span id="bkReadyTxt"></span><button type="button" id="btnBkReady">💾 حفظ / إرسال</button></div>
     <div class="muted" style="margin-bottom:6px">وكل الصيغ دي موجودة برضه، وكل واحدة نسخة كاملة تقدر تستعيد منها. الاستعادة بتعرض ملخص وبتطلب تأكيد قبل ما تتطبق.</div>
     <div class="bk-grid">
-      <button type="button" data-bk="sahl" style="display: none;">📦 نسخة خزينة (.khazinaBackup3)</button>
-      <button type="button" data-bk="xlsxAll" style="display: none;">📊 نسخة Excel أصلية (.xlsx)</button>
-      <button type="button" data-bk="bak" style="display: none;">🗄️ نسخة احتياطية (.bak)</button>
-      <button type="button" data-bk="json" style="display: none;">📄 نسخة كاملة (.json)</button>
-      <button type="button" data-bk="enc" style="display: none;">🔐 نسخة مشفرة بكلمة سر</button>
-      <button type="button" data-bk="restoreEnc" style="display: none;">🔓 استعادة نسخة مشفرة</button>
-      <button type="button" data-bk="linkFolder" style="display: none;">📁 ربط مجلد حفظ (كمبيوتر / فلاشة)</button>
-      <button type="button" data-bk="saveFolder" style="display: none;">💾 حفظ في فولدر أختاره</button>
-      <button type="button" data-bk="zip" style="display: none;">📦 كل الملفات (.zip)</button>
-      <button type="button" data-bk="docx" style="display: none;">📝 نسخة Word (.docx)</button>
-      <button type="button" data-bk="compare" style="display: none;">🔍 مقارنة بنسخة</button>
-      <button type="button" data-bk="html" style="display: none;">⬇️ تحميل إندكس (.html)</button>
+      <button type="button" data-bk="sahl">📦 نسخة خزينة (.khazinaBackup3)</button>
+      <button type="button" data-bk="xlsxAll">📊 نسخة Excel أصلية (.xlsx)</button>
+      <button type="button" data-bk="bak">🗄️ نسخة احتياطية (.bak)</button>
+      <button type="button" data-bk="json">📄 نسخة كاملة (.json)</button>
+      <button type="button" data-bk="enc">🔐 نسخة مشفرة بكلمة سر</button>
+      <button type="button" data-bk="restoreEnc">🔓 استعادة نسخة مشفرة</button>
+      <button type="button" data-bk="linkFolder">📁 ربط مجلد حفظ (كمبيوتر / فلاشة)</button>
+      <button type="button" data-bk="saveFolder">💾 حفظ في فولدر أختاره</button>
+      <button type="button" data-bk="zip">📦 كل الملفات (.zip)</button>
+      <button type="button" data-bk="docx">📝 نسخة Word (.docx)</button>
+      <button type="button" data-bk="compare">🔍 مقارنة بنسخة</button>
+      <button type="button" data-bk="html">⬇️ تحميل إندكس (.html)</button>
     </div>
-    <div class="muted" id="bkFolderStatus" style="margin-top:6px">على الآيفون مفيش ربط فولدر ثابت، «حفظ في فولدر أختاره» هيفتح الملفات وتختار الفولدر كل مرة، والآيفون بيفتكر آخر فولدر</div>
+    <div class="muted" id="bkFolderStatus" style="margin-top:6px"></div>
     <div class="sub-h" style="margin-top:10px">تصدير الجداول التفصيلية (Excel / CSV / SQL)</div>
     <div class="bk-grid">
-      <button type="button" data-bk="xlsxItem" style="display: none;">البنود (.xlsx)</button>
-      <button type="button" data-bk="xlsxAcc" style="display: none;">الحسابات (.xlsx)</button>
-      <button type="button" data-bk="xlsxAll" style="display: none;">الحركات (.xlsx)</button>
-      <button type="button" data-bk="csvItem" style="display: none;">البنود (.csv)</button>
-      <button type="button" data-bk="csvAcc" style="display: none;">الحسابات (.csv)</button>
-      <button type="button" data-bk="csv" style="display: none;">الحركات (.csv)</button>
-      <button type="button" data-bk="sql" style="display: none;">نسخة (.sql)</button>
+      <button type="button" data-bk="xlsxItem">البنود (.xlsx)</button>
+      <button type="button" data-bk="xlsxAcc">الحسابات (.xlsx)</button>
+      <button type="button" data-bk="xlsxAll">الحركات (.xlsx)</button>
+      <button type="button" data-bk="csvItem">البنود (.csv)</button>
+      <button type="button" data-bk="csvAcc">الحسابات (.csv)</button>
+      <button type="button" data-bk="csv">الحركات (.csv)</button>
+      <button type="button" data-bk="sql">نسخة (.sql)</button>
     </div>
     <div class="sub-h" style="margin-top:10px">☁️ جوجل والإيميل والكلاود وكل برامج النت</div>
     <div class="muted" style="margin-bottom:6px">كل زرار بيجهز نسخة كاملة وبيفتح قائمة المشاركة، اختار منها البرنامج. لو البرنامج مش ظاهر في القائمة اختار «حفظ في الملفات» واحفظها في فولدره. على الكمبيوتر النسخة هتنزل ويفتح موقع الخدمة عشان ترفعها.</div>
     <div class="bk-grid">
-      <button type="button" data-bk="cloud:drive" style="display: none;">🟢 Google Drive</button>
-      <button type="button" data-bk="cloud:gmail" style="display: none;">✉️ Gmail</button>
-      <button type="button" data-bk="cloud:email" style="display: none;">📧 إيميل</button>
-      <button type="button" data-bk="cloud:icloud" style="display: none;">☁️ iCloud</button>
-      <button type="button" data-bk="cloud:dropbox" style="display: none;">📦 Dropbox</button>
-      <button type="button" data-bk="cloud:onedrive" style="display: none;">🔵 OneDrive</button>
-      <button type="button" data-bk="cloud:mega" style="display: none;">🔴 MEGA</button>
-      <button type="button" data-bk="cloud:box" style="display: none;">🗃️ Box</button>
-      <button type="button" data-bk="cloud:whatsapp" style="display: none;">🟩 واتساب</button>
-      <button type="button" data-bk="cloud:telegram" style="display: none;">✈️ تليجرام</button>
-      <button type="button" data-bk="cloud:share" style="display: none;">🌐 كل برامج النت</button>
+      <button type="button" data-bk="cloud:drive">🟢 Google Drive</button>
+      <button type="button" data-bk="cloud:gmail">✉️ Gmail</button>
+      <button type="button" data-bk="cloud:email">📧 إيميل</button>
+      <button type="button" data-bk="cloud:icloud">☁️ iCloud</button>
+      <button type="button" data-bk="cloud:dropbox">📦 Dropbox</button>
+      <button type="button" data-bk="cloud:onedrive">🔵 OneDrive</button>
+      <button type="button" data-bk="cloud:mega">🔴 MEGA</button>
+      <button type="button" data-bk="cloud:box">🗃️ Box</button>
+      <button type="button" data-bk="cloud:whatsapp">🟩 واتساب</button>
+      <button type="button" data-bk="cloud:telegram">✈️ تليجرام</button>
+      <button type="button" data-bk="cloud:share">🌐 كل برامج النت</button>
     </div>
     <div class="bk-restore">
       <div><b>استعادة نسخة احتياطية</b> (.json / .xlsx / .docx / .csv / .bak / .khazinaBackup3 / .zip / .sql / مشفرة)</div>
-      <button type="button" data-bk="restore" style="display: none;">اختيار ملف</button>
+      <button type="button" data-bk="restore">اختيار ملف</button>
       <input type="file" id="bkFile" style="display:none">
       <input type="file" id="bkCompareFile" style="display:none">
     </div>
     <div class="sub-h" style="margin-top:10px">⏪ استرجاع البيانات لتاريخ محدد</div>
     <div class="muted" style="margin-bottom:6px">البرنامج بيحفظ نسخة تلقائية كل يوم. اختار اليوم ويرجع البيانات زي ما كانت فيه. الاسترجاع والحذف بيطلبوا الرقم السري للتأكيد.</div>
     <div class="row">
-      <div class="field"><label for="bkDate">التاريخ</label><input type="date" id="bkDate" disabled=""></div>
-      <button type="button" id="btnBkDate" style="display: none;">⏪ استرجاع لهذا التاريخ</button>
-      <button type="button" class="ghost" data-bk="snapNow" style="display: none;">نسخة دلوقتي</button>
+      <div class="field"><label for="bkDate">التاريخ</label><input type="date" id="bkDate"></div>
+      <button type="button" id="btnBkDate">⏪ استرجاع لهذا التاريخ</button>
+      <button type="button" class="ghost" data-bk="snapNow">نسخة دلوقتي</button>
     </div>
     <div class="muted" style="margin:8px 0 4px">النسخ التلقائية المتاحة</div>
-    <div id="bkSnaps"><div class="bk-snap"><span>2026-12-30</span><button type="button" data-snap="2026-12-30">استرجاع</button></div></div>
+    <div id="bkSnaps"></div>
     <div class="msg" id="bkMsg"></div>
   </div>
 
-  <div id="secDanger" style="display: none;">
+  <div id="secDanger">
     <div class="sub-h">استعادة يوم وضبط مصنع</div>
     <div class="muted" style="margin-bottom:8px">استعادة اليوم بتفتح يوم قديم تاني: تقدر تزود وتعدل وتحذف حركاته، والحركات الجديدة بتتسجل بتاريخ اليوم ده.</div>
     <div class="row">
@@ -1225,7 +1216,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="msg" id="restoreMsg"></div>
     <div class="muted" style="margin:12px 0 8px">ضبط المصنع بيصفر البرنامج خالص: الحركات والخزن والحسابات والبنود والمستخدمين والألوان والرقم السري، ويرجع زي أول مرة. ما يقدرش يعمله غير المسؤول الأساسي، وبرقمين: رقم خاص بضبط المصنع وبعده رقم المسؤول. النسخ الأوتوماتيك الداخلية ما بتتمسحش معاه، بتفضل موجودة تقدر ترجع منها بعده.</div>
-    <div class="row"><div class="field"><label for="factoryPinSet" id="factoryPinSetLabel">اعمل رقم خاص بضبط المصنع</label><input id="factoryPinSet" type="password" inputmode="numeric" autocomplete="off" placeholder="4 إلى 6 أرقام" disabled=""></div><button type="button" id="btnFactoryPinSet" style="display: none;">حفظ رقم ضبط المصنع</button></div>
+    <div class="row"><div class="field"><label for="factoryPinSet" id="factoryPinSetLabel">رقم ضبط المصنع الخاص</label><input id="factoryPinSet" type="password" inputmode="numeric" autocomplete="off" placeholder="4 إلى 6 أرقام"></div><button type="button" id="btnFactoryPinSet">حفظ رقم ضبط المصنع</button></div>
     <div class="msg" id="factoryPinMsg"></div>
     <button type="button" class="danger" id="btnFactory" style="margin-top:10px">ضبط مصنع</button>
     <div id="factoryStep1" style="display:none;margin-top:10px">
@@ -1237,21 +1228,21 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="msg" id="factoryMsg"></div>
   </div>
 
-  <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 43)</span></div>
+  <div id="secSync">
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 47)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
-      <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
-      <div class="field"><label for="syncCode">كود المزامنة السري</label><input id="syncCode" placeholder="12 حرف على الأقل" autocomplete="off" disabled=""></div>
-      <button type="button" class="ghost" id="btnSyncGen" style="display: none;">توليد كود قوي</button>
+      <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
+      <div class="field"><label for="syncCode">كود المزامنة السري</label><input id="syncCode" placeholder="12 حرف على الأقل" autocomplete="off"></div>
+      <button type="button" class="ghost" id="btnSyncGen">توليد كود قوي</button>
     </div>
-    <div class="row"><textarea id="fbCfg" rows="3" placeholder="الصق بيانات Firebase هنا (firebaseConfig)" style="flex:1" disabled=""></textarea></div>
+    <div class="row"><textarea id="fbCfg" rows="3" placeholder="الصق بيانات Firebase هنا (firebaseConfig)" style="flex:1"></textarea></div>
     <div class="row">
-      <button type="button" id="btnSyncOn" style="display: none;">☁️ تفعيل المزامنة على الجهاز ده</button>
-      <button type="button" id="btnSyncLink" style="display: none;">🔗 نسخ رابط ربط باقي الأجهزة</button>
-      <button type="button" id="btnSyncQR" style="display: none;">📷 إظهار QR لربط جهاز تاني</button>
-      <button type="button" class="ghost" id="btnSyncRules" style="display: none;">نسخ قواعد Firestore</button>
-      <button type="button" class="ghost" id="btnSyncOff" style="display: none;">إيقاف على الجهاز ده</button>
+      <button type="button" id="btnSyncOn">☁️ تفعيل المزامنة على الجهاز ده</button>
+      <button type="button" id="btnSyncLink">🔗 نسخ رابط ربط باقي الأجهزة</button>
+      <button type="button" id="btnSyncQR">📷 إظهار QR لربط جهاز تاني</button>
+      <button type="button" class="ghost" id="btnSyncRules">نسخ قواعد Firestore</button>
+      <button type="button" class="ghost" id="btnSyncOff">إيقاف على الجهاز ده</button>
     </div>
     <div id="syncQrBox" style="display:none;text-align:center;margin-top:10px">
       <div id="syncQr" style="display:inline-block;background:#fff;padding:14px;border-radius:14px;line-height:0"></div>
@@ -1261,22 +1252,22 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" id="syncPresence" style="margin-top:6px"></div>
     <div class="msg" id="syncMsg"></div>
   </div>
-  <div id="secBio" style="display: none;">
+  <div id="secBio">
     <div class="sub-h">بصمة الوجه والإصبع</div>
     <div class="muted" style="margin-bottom:6px">فعّلها مرة واحدة من هنا، وبعد كده افتح من شاشة القفل بالبصمة. لازم البرنامج يكون مفتوح في سفاري من رابط https (زي GitHub Pages)، البصمة ما بتشتغلش من ملف ولا من جوه معاينة.</div>
     <button type="button" class="ghost" id="btnBioEnroll">👆 تفعيل البصمة على الجهاز ده</button>
     <div class="msg" id="bioMsg"></div>
   </div>
-  <div id="secCols" style="display: none;">
+  <div id="secCols">
     <div class="sub-h">ترتيب أعمدة الجدول</div>
     <div class="muted" style="margin-bottom:6px">الأسهم لترتيب العمود، و − و + لتصغير أو تكبير الخانة.</div>
-    <div id="colList"><div class="colbox"><span>م</span><button type="button" class="iconbtn" data-colw="seq" data-dir="-1" title="تصغير">−</button><span class="colw">64</span><button type="button" class="iconbtn" data-colw="seq" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="seq" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="seq" data-dir="1">▼</button></div><div class="colbox"><span>الحركة</span><button type="button" class="iconbtn" data-colw="kind" data-dir="-1" title="تصغير">−</button><span class="colw">88</span><button type="button" class="iconbtn" data-colw="kind" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="kind" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="kind" data-dir="1">▼</button></div><div class="colbox"><span>التاريخ</span><button type="button" class="iconbtn" data-colw="date" data-dir="-1" title="تصغير">−</button><span class="colw">152</span><button type="button" class="iconbtn" data-colw="date" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="date" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="date" data-dir="1">▼</button></div><div class="colbox"><span>الوقت</span><button type="button" class="iconbtn" data-colw="time" data-dir="-1" title="تصغير">−</button><span class="colw">80</span><button type="button" class="iconbtn" data-colw="time" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="time" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="time" data-dir="1">▼</button></div><div class="colbox"><span>وارد</span><button type="button" class="iconbtn" data-colw="in" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="in" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="in" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="in" data-dir="1">▼</button></div><div class="colbox"><span>منصرف</span><button type="button" class="iconbtn" data-colw="out" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="out" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="out" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="out" data-dir="1">▼</button></div><div class="colbox"><span>الرصيد المتبقي</span><button type="button" class="iconbtn" data-colw="bal" data-dir="-1" title="تصغير">−</button><span class="colw">105</span><button type="button" class="iconbtn" data-colw="bal" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="bal" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="bal" data-dir="1">▼</button></div><div class="colbox"><span>الخزنة</span><button type="button" class="iconbtn" data-colw="box" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="box" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="box" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="box" data-dir="1">▼</button></div><div class="colbox"><span>الحساب</span><button type="button" class="iconbtn" data-colw="acc" data-dir="-1" title="تصغير">−</button><span class="colw">95</span><button type="button" class="iconbtn" data-colw="acc" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="acc" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="acc" data-dir="1">▼</button></div><div class="colbox"><span>البند</span><button type="button" class="iconbtn" data-colw="item" data-dir="-1" title="تصغير">−</button><span class="colw">85</span><button type="button" class="iconbtn" data-colw="item" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="item" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="item" data-dir="1">▼</button></div><div class="colbox"><span>الملاحظة</span><button type="button" class="iconbtn" data-colw="note" data-dir="-1" title="تصغير">−</button><span class="colw">120</span><button type="button" class="iconbtn" data-colw="note" data-dir="1" title="تكبير">+</button><button type="button" class="iconbtn" data-colmove="note" data-dir="-1">▲</button><button type="button" class="iconbtn" data-colmove="note" data-dir="1">▼</button></div></div>
+    <div id="colList"></div>
   </div>
 </div></div>
 
 <div id="autoBkBanner" style="display:none">
   <span id="autoBkTxt">⏰ اتعملت النسخة الأوتوماتيك</span>
-  <button type="button" id="btnAutoCloud" style="display: none;">💾 حفظ / إرسال النسخة</button>
+  <button type="button" id="btnAutoCloud">💾 حفظ / إرسال النسخة</button>
   <button type="button" class="ghost" id="btnAutoHide">إخفاء</button>
 </div>
 <div id="pinConfirmModal" style="display:none">
@@ -1323,12 +1314,28 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="rc-card">
     <div class="row" style="align-items:center;gap:8px"><b style="flex:1;font-size:16px">💬 دردشة</b><button type="button" class="ghost" id="btnChatClose">✖ قفل</button></div>
     <select id="chatToSel"></select>
+    <div class="chat-acts">
+      <button type="button" class="ghost" id="btnChatFocus">👀 تركيز</button>
+      <button type="button" class="ghost" id="btnChatRing">🔔 رن</button>
+      <button type="button" class="ghost" id="btnCallAudio">📞 مكالمة</button>
+      <button type="button" class="ghost" id="btnCallVideo">🎥 فيديو</button>
+    </div>
     <div id="chatList"></div>
     <div class="row" style="gap:8px;flex-wrap:nowrap">
+      <button type="button" class="ghost" id="btnChatAttach" title="ابعت صورة أو فيديو أو ملف">📎</button>
       <input id="chatIn" type="text" lang="ar" dir="rtl" placeholder="اكتب رسالة..." autocomplete="off" style="flex:1;min-width:0">
       <button type="button" id="btnChatSend">إرسال</button>
+      <input type="file" id="chatFile" style="display:none">
     </div>
     <div class="msg" id="chatMsg"></div>
+  </div>
+</div>
+<div id="chatMsgMenu" style="display:none">
+  <div class="rc-card" style="max-width:340px;text-align:center">
+    <div id="chatMenuTxt" class="muted" style="word-break:break-word"></div>
+    <button type="button" id="btnMsgEdit" style="width:100%">✏️ تعديل الكلام</button>
+    <button type="button" class="danger" id="btnMsgDelete" style="width:100%">🗑️ حذف الرسالة</button>
+    <button type="button" class="ghost" id="btnMsgCancel" style="width:100%">إلغاء</button>
   </div>
 </div>
 <div id="ringInModal" style="display:none">
@@ -1342,6 +1349,22 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
   </div>
 </div>
+<div id="callModal" style="display:none">
+  <div class="rc-card" style="text-align:center">
+    <div id="callIcon" style="font-size:52px">📞</div>
+    <div id="callTitle" style="font-size:18px;font-weight:900"></div>
+    <div id="callStatus" class="muted"></div>
+    <div class="call-videos" id="callVideos" style="display:none">
+      <div id="remoteVideos" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>
+      <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+    <div class="row" style="gap:8px">
+      <button type="button" id="btnCallAccept" style="flex:1;display:none">✅ قبول</button>
+      <button type="button" class="danger" id="btnCallReject" style="flex:1;display:none">❌ رفض</button>
+      <button type="button" class="danger" id="btnCallEnd" style="flex:1;display:none">📴 إنهاء</button>
+    </div>
+  </div>
+</div>
 <datalist id="dlAcc"></datalist>
 <datalist id="dlItem"></datalist>
 
@@ -1350,29 +1373,29 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="row" style="align-items:center"><b style="flex:1">🤖 مساعد الذكاء الاصطناعي</b><button type="button" class="chip" id="aiClose">✖</button></div>
   <div id="aiOut">اسألني أو اديني أمر: رصيد، تحليل النهاردة، تحليل الأسبوع، أكتر حساب، تنبيهات، مقارنة بامبارح، مين عليه فلوس، أحمد دفع 500 احفظ.</div>
   <div class="row">
-    <button type="button" class="chip" data-ai="رصيد" style="display: none;">الرصيد</button>
-    <button type="button" class="chip" data-ai="إجمالي النهاردة" style="display: none;">إجمالي النهاردة</button>
-    <button type="button" class="chip" data-ai="آخر حركة" style="display: none;">آخر حركة</button>
-    <button type="button" class="chip" data-ai="الأوامر" style="display: none;">الأوامر</button>
-    <button type="button" class="chip" data-ai="نسخة احتياطية" style="display: none;">نسخة احتياطية</button>
-    <button type="button" class="chip" data-ai="تحليل النهاردة" style="display: none;">تحليل النهاردة</button>
-    <button type="button" class="chip" data-ai="تحليل الأسبوع" style="display: none;">تحليل الأسبوع</button>
-    <button type="button" class="chip" data-ai="أكتر حساب" style="display: none;">أكتر حساب</button>
-    <button type="button" class="chip" data-ai="أكبر حركة" style="display: none;">أكبر حركة</button>
-    <button type="button" class="chip" data-ai="تنبيهات" style="display: none;">تنبيهات</button>
-    <button type="button" class="chip" data-ai="قارن النهاردة بامبارح" style="display: none;">مقارنة بامبارح</button>
-    <button type="button" class="chip" data-ai="مين عليه فلوس" style="display: none;">مين عليه فلوس</button>
-    <button type="button" class="chip" data-ai="صلاحياتي" style="display: none;">صلاحياتي</button>
+    <button type="button" class="chip" data-ai="رصيد">الرصيد</button>
+    <button type="button" class="chip" data-ai="إجمالي النهاردة">إجمالي النهاردة</button>
+    <button type="button" class="chip" data-ai="آخر حركة">آخر حركة</button>
+    <button type="button" class="chip" data-ai="الأوامر">الأوامر</button>
+    <button type="button" class="chip" data-ai="نسخة احتياطية">نسخة احتياطية</button>
+    <button type="button" class="chip" data-ai="تحليل النهاردة">تحليل النهاردة</button>
+    <button type="button" class="chip" data-ai="تحليل الأسبوع">تحليل الأسبوع</button>
+    <button type="button" class="chip" data-ai="أكتر حساب">أكتر حساب</button>
+    <button type="button" class="chip" data-ai="أكبر حركة">أكبر حركة</button>
+    <button type="button" class="chip" data-ai="تنبيهات">تنبيهات</button>
+    <button type="button" class="chip" data-ai="قارن النهاردة بامبارح">مقارنة بامبارح</button>
+    <button type="button" class="chip" data-ai="مين عليه فلوس">مين عليه فلوس</button>
+    <button type="button" class="chip" data-ai="صلاحياتي">صلاحياتي</button>
   </div>
   <div class="row">
-    <input id="aiIn" placeholder="اكتب سؤالك أو أمرك هنا" style="display: none;">
-    <button type="button" id="aiMic" title="اتكلم مع المساعد" style="display: none;">🎤</button>
-    <button type="button" id="aiSpeakBtn" title="الرد بصوت" style="display: none;">🔊</button>
-    <button type="button" id="aiSend" style="display: none;">إرسال</button>
+    <input id="aiIn" placeholder="اكتب سؤالك أو أمرك هنا">
+    <button type="button" id="aiMic" title="اتكلم مع المساعد">🎤</button>
+    <button type="button" id="aiSpeakBtn" title="الرد بصوت">🔊</button>
+    <button type="button" id="aiSend">إرسال</button>
   </div>
   <div class="row">
-    <input id="aiKey" placeholder="مفتاح Gemini المجاني (اختياري لأسئلة عامة)" autocomplete="off" style="display: none;">
-    <button type="button" class="chip" id="aiKeySave" style="display: none;">حفظ المفتاح</button>
+    <input id="aiKey" placeholder="مفتاح Gemini المجاني (اختياري لأسئلة عامة)" autocomplete="off">
+    <button type="button" class="chip" id="aiKeySave">حفظ المفتاح</button>
   </div>
 </div>
 <script>
@@ -1446,9 +1469,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     ['factoryPinSet','ضبط رقم ضبط المصنع',0],
     ['editLimits','تعديل حدود المبالغ وساعات الشغل',0],['editAllowedBoxes','تعديل الخزن المسموحة للمستخدم',0],
     ['viewTransfers','شوف حركات التحويل في الجدول',1],['viewBoxEach','شوف رصيد كل خزنة لوحدها',1],
-    ['ringUsers','يرن على المستخدمين',1],['chatUsers','الدردشة مع المستخدمين',1]
+    ['ringUsers','يرن على المستخدمين',1],['chatUsers','الدردشة مع المستخدمين',1],['callUsers','مكالمة صوت وفيديو مع المستخدمين',1]
   ];
-  var S={boxes:[],accounts:[],items:[],moves:[],users:[],chats:[],alerts:[]}, theme=Object.assign({},DEFAULT_THEME);
+  var S={boxes:[],accounts:[],items:[],moves:[],users:[],chats:[],alerts:[],calls:[],chunks:[]}, theme=Object.assign({},DEFAULT_THEME);
   var db=null, useDb=false, adminHash=null, factoryHash=null, isAdmin=false, currentUser=null;
   var pendingDel=null, selMoves={}, mode='in', editId=null, lastToday=null, rec=null, listening=false;
   var pinnedBoxId=null, lockPin='', lockWho='admin', setupStep=0, setupFirst='', editingUserId=null, creatingDefaultBox=false, reopenedDay=null, factoryArmed=false;
@@ -1572,10 +1595,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function saveLocal(c){ try{ localStorage.setItem(LSK+c,JSON.stringify(S[c])); }catch(e){} }
   function withId(d){ var o=Object.assign({},d.data()); o.id=o.id||d.id; return o; }
   function subscribe(){
-    ['boxes','accounts','items','moves','users','chats','alerts'].forEach(function(c){
+    ['boxes','accounts','items','moves','users','chats','alerts','calls','chunks'].forEach(function(c){
       db.collection(c).onSnapshot(function(s){
         S[c]=(s.docs||[]).map(withId);
-        saveLocal(c);
+        if(c!=='calls'&&c!=='chunks') saveLocal(c);
         if(c==='boxes') migrateBoxes();
         if(c==='users') renderLockUsers();
         render();
@@ -2273,7 +2296,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function showRingIn(a){
     ringFromId=a.from;
     $('ringInTitle').textContent=(a.fromName||'حد')+' بيرن عليك 🔔';
-    $('ringInTxt').textContent=(a.kind==='reply'?'عايزك ترد عليه ↩️':'عايزك تركز 👀')+' · '+timeStr(a.ts);
+    $('ringInTxt').textContent=(a.kind==='reply'?'عايزك ترد عليه ↩️':a.kind==='focus'?'عايزك تركز 👀':'بيرن عليك، افتح الدردشة')+' · '+timeStr(a.ts);
     $('ringInModal').style.display='flex';
     stopRingSound(); beepRing();
     var n=0;
@@ -2306,16 +2329,35 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return (m.from===me&&m.to===chatTo)||(m.from===chatTo&&m.to===me);
     }).sort(function(x,y){return x.ts-y.ts;}).slice(-200);
   }
+  var chatSig='';
+  function fileDataUrl(m){
+    var parts=S.chunks.filter(function(c){return c.msg===m.id;}).sort(function(a,b){return a.i-b.i;});
+    if(parts.length<(m.chunks||0)) return null;
+    return parts.map(function(c){return c.data;}).join('');
+  }
+  function chatBody(m){
+    if(!m.kind||m.kind==='text') return '<div>'+esc(m.text||'')+'</div>';
+    var url=fileDataUrl(m);
+    if(!url) return '<div>⏳ بيتحمل '+esc(m.name||'ملف')+'…</div>';
+    if(m.kind==='image') return '<img class="chat-img" src="'+url+'" alt="'+esc(m.name||'صورة')+'" onclick="window.open(this.src)">';
+    if(m.kind==='video') return '<video class="chat-vid" controls playsinline src="'+url+'"></video>';
+    return '<a class="chat-file" href="'+url+'" download="'+esc(m.name||'file')+'">📎 '+esc(m.name||'ملف')+'</a>';
+  }
   function renderChatList(forceScroll){
     var list=$('chatList'); if(!list) return;
-    var nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;
     var me=myId(), today=dayKey(Date.now());
     var msgs=chatMsgs();
+    var sig=chatTo+'|'+msgs.map(function(m){
+      return m.id+':'+(m.text||'')+':'+(m.edited?1:0)+':'+(m.chunks?S.chunks.filter(function(c){return c.msg===m.id;}).length:0);
+    }).join(',');
+    if(sig===chatSig&&!forceScroll) return;
+    chatSig=sig;
+    var nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;
     list.innerHTML=msgs.length?msgs.map(function(m){
       var mine=m.from===me;
       var when=(dayKey(m.ts)===today?'':fmtDateAr(m.ts)+' · ')+timeStr(m.ts);
-      return '<div class="chat-msg'+(mine?' me':'')+'">'+(mine?'':'<div class="who">'+esc(m.fromName||'')+'</div>')+
-        '<div>'+esc(m.text)+'</div><div class="tm">'+esc(when)+'</div></div>';
+      return '<div class="chat-msg'+(mine?' me':'')+'" data-mid="'+esc(m.id)+'">'+(mine?'':'<div class="who">'+esc(m.fromName||'')+'</div>')+
+        chatBody(m)+'<div class="tm">'+(m.edited?'معدلة · ':'')+esc(when)+'</div></div>';
     }).join(''):'<div class="muted" style="text-align:center">ما فيش رسايل لسه، ابعت أول رسالة.</div>';
     if(forceScroll||nearBottom) list.scrollTop=list.scrollHeight;
   }
@@ -2336,17 +2378,350 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     renderChat(); renderChatList(true); markChatRead();
     setTimeout(function(){ $('chatIn').focus(); },60);
   }
+  var editingId='', menuMsgId='';
+  function setEditing(id,text){
+    editingId=id;
+    $('chatIn').value=text||'';
+    $('btnChatSend').textContent=id?'حفظ التعديل':'إرسال';
+    $('btnChatAttach').textContent=id?'✖':'📎';
+    if(id){ setMsg('chatMsg','بتعدل رسالة، دوس حفظ التعديل أو ✖ للإلغاء',true); $('chatIn').focus(); }
+  }
   function sendChat(){
     var t=$('chatIn').value.trim(); if(!t) return;
+    if(editingId){
+      var m=S.chats.filter(function(x){return x.id===editingId;})[0];
+      setEditing('','');
+      if(!m) return;
+      m.text=t; m.edited=true;
+      put('chats',m).then(function(){ chatSig=''; renderChatList(false);
+        setMsg('chatMsg',useDb?'اتعدلت ✅':'المزامنة مش شغالة، التعديل على الجهاز ده بس',useDb);
+      }).catch(function(){ setMsg('chatMsg','التعديل ما اتبعتش، اتأكد من النت',false); });
+      return;
+    }
     $('chatIn').value='';
     put('chats',{id:genId(),from:myId(),fromName:myName(),to:chatTo,text:t,ts:Date.now()}).then(function(){
       renderChatList(true); markChatRead();
       if(!useDb) setMsg('chatMsg','المزامنة مش شغالة، الرسالة على الجهاز ده بس',false);
     }).catch(function(){ setMsg('chatMsg','الرسالة ما اتبعتتش، اتأكد من النت والمزامنة',false); });
   }
+
+  /* تنبيه صوت وهز للرسايل الجديدة */
+  var chatNotifyInit=false, lastNotifyTs=0;
+  function dingMsg(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      if(!ringAudio) ringAudio=new AC();
+      if(ringAudio.state==='suspended') ringAudio.resume();
+      [880,1320].forEach(function(f,i){
+        var o=ringAudio.createOscillator(), g=ringAudio.createGain();
+        o.type='sine'; o.frequency.value=f;
+        var t=ringAudio.currentTime+i*.16;
+        g.gain.setValueAtTime(.22,t); g.gain.exponentialRampToValueAtTime(.001,t+.22);
+        o.connect(g); g.connect(ringAudio.destination); o.start(t); o.stop(t+.24);
+      });
+    }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){}
+  }
+  function checkChatNotify(){
+    if(!loggedIn()) return;
+    var me=myId();
+    var incoming=S.chats.filter(function(m){return m.from!==me&&(m.to==='all'||m.to===me);});
+    var maxTs=incoming.reduce(function(a,m){return Math.max(a,m.ts||0);},0);
+    if(!chatNotifyInit){ chatNotifyInit=true; lastNotifyTs=maxTs; return; }
+    if(maxTs<=lastNotifyTs) return;
+    var fresh=incoming.filter(function(m){return m.ts>lastNotifyTs;});
+    lastNotifyTs=maxTs;
+    var viewing=$('chatModal').style.display==='flex'&&fresh.every(function(m){
+      return chatTo===m.from||(m.to==='all'&&chatTo==='all');
+    });
+    if(!viewing) dingMsg();
+  }
+  /* تركيز ورن من جوه الدردشة */
+  function sendAlertKind(kind){
+    if(!perm('ringUsers')) return setMsg('chatMsg','ما عندكش صلاحية الرن',false);
+    var ids=chatTo==='all'?peopleList().map(function(x){return x.id;}):[chatTo];
+    if(!ids.length) return setMsg('chatMsg','ما فيش مستخدمين مضافين',false);
+    put('alerts',{id:genId(),from:myId(),fromName:myName(),to:ids,kind:kind,ts:Date.now()}).then(function(){
+      setMsg('chatMsg',useDb?(kind==='focus'?'بعت تنبيه تركيز 👀':'بيرن عنده 🔔'):'المزامنة مش شغالة، مش هيوصل',useDb);
+    }).catch(function(){ setMsg('chatMsg','ما اتبعتش، اتأكد من النت',false); });
+  }
+  /* إرسال صور وفيديوهات وملفات (مقسمة حتت صغيرة للمزامنة) */
+  function compressImage(dataUrl,cb){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1280, w=img.width, h=img.height;
+        if(w>max||h>max){ var r=max/Math.max(w,h); w=Math.round(w*r); h=Math.round(h*r); }
+        var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        cb(cv.toDataURL('image/jpeg',.72));
+      }catch(e){ cb(dataUrl); }
+    };
+    img.onerror=function(){ cb(dataUrl); };
+    img.src=dataUrl;
+  }
+  function sendChatFile(file){
+    if(!file) return;
+    if(file.size>8*1024*1024) return setMsg('chatMsg','الملف كبير، أقصى حجم 8 ميجا',false);
+    var kind=file.type.indexOf('image/')===0?'image':file.type.indexOf('video/')===0?'video':'file';
+    setMsg('chatMsg','جاري تجهيز '+file.name+'…',true);
+    var rd=new FileReader();
+    rd.onload=function(){
+      var done=function(dataUrl){
+        var id=genId(), size=600000, parts=[];
+        for(var i=0;i<dataUrl.length;i+=size) parts.push(dataUrl.slice(i,i+size));
+        var jobs=parts.map(function(p,i){
+          var c={id:id+'_'+i,msg:id,i:i,data:p};
+          S.chunks.push(c);
+          return useDb?db.doc('chunks/'+c.id).set(c):Promise.resolve();
+        });
+        setMsg('chatMsg','جاري إرسال '+file.name+'…',true);
+        Promise.all(jobs).then(function(){
+          return put('chats',{id:id,from:myId(),fromName:myName(),to:chatTo,kind:kind,
+            name:file.name,mime:file.type,chunks:parts.length,ts:Date.now()});
+        }).then(function(){
+          chatSig=''; renderChatList(true); markChatRead();
+          setMsg('chatMsg',useDb?'اترسل ✅':'المزامنة مش شغالة، على الجهاز ده بس',useDb);
+        }).catch(function(){ setMsg('chatMsg','الإرسال فشل، اتأكد من النت وجرب تاني',false); });
+      };
+      if(kind==='image') compressImage(rd.result,done); else done(rd.result);
+    };
+    rd.readAsDataURL(file);
+  }
+  /* مكالمة صوت وفيديو: لمستخدم مختار أو للكل */
+  var localStream=null, incomingCall=null;
+  var curGroup='', curKind='audio', participants=[], partNames={}, peers={};
+  function waitIce(p){
+    return new Promise(function(res){
+      if(p.iceGatheringState==='complete') return res();
+      var t=setTimeout(res,3000);
+      p.addEventListener('icegatheringstatechange',function(){
+        if(p.iceGatheringState==='complete'){ clearTimeout(t); res(); }
+      });
+    });
+  }
+  function setupLocal(kind){
+    if(localStream) return Promise.resolve();
+    return navigator.mediaDevices.getUserMedia({audio:true,video:kind==='video'?{facingMode:'user'}:false})
+      .then(function(st){
+        localStream=st;
+        $('localVideo').srcObject=st;
+        $('callVideos').style.display='';
+        $('remoteVideos').style.display=kind==='video'?'grid':'none';
+        $('localVideo').style.display=kind==='video'?'':'none';
+      });
+  }
+  function createPeer(otherId){
+    var p=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+    if(localStream) localStream.getTracks().forEach(function(tr){ p.addTrack(tr,localStream); });
+    p.ontrack=function(e){
+      var v=document.getElementById('rv-'+otherId);
+      if(!v){
+        v=document.createElement('video');
+        v.id='rv-'+otherId; v.autoplay=true; v.playsInline=true;
+        $('remoteVideos').appendChild(v);
+      }
+      v.srcObject=e.streams[0];
+      var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+    };
+    peers[otherId]={pc:p,callId:'',remoteSet:false};
+    return p;
+  }
+  function removePeer(otherId){
+    var pr=peers[otherId]; if(!pr) return;
+    try{pr.pc.close();}catch(e){}
+    delete peers[otherId];
+    var v=document.getElementById('rv-'+otherId); if(v) v.remove();
+  }
+  function callUI(title,status,icon,mode){
+    $('callTitle').textContent=title; $('callStatus').textContent=status; $('callIcon').textContent=icon;
+    $('btnCallAccept').style.display=mode==='in'?'':'none';
+    $('btnCallReject').style.display=mode==='in'?'':'none';
+    $('btnCallEnd').style.display=mode==='out'?'':'none';
+    $('callModal').style.display='flex';
+  }
+  function cleanupCall(){
+    stopRingSound();
+    Object.keys(peers).forEach(removePeer);
+    if(localStream){ localStream.getTracks().forEach(function(t){t.stop();}); localStream=null; }
+    curGroup=''; participants=[]; partNames={}; incomingCall=null;
+    $('remoteVideos').innerHTML='';
+    $('localVideo').srcObject=null;
+    $('callModal').style.display='none';
+  }
+  function updateCall(c){ return put('calls',c); }
+  function initiateTo(otherId,status){
+    var p=createPeer(otherId);
+    return p.createOffer()
+      .then(function(o){ return p.setLocalDescription(o); })
+      .then(function(){ return waitIce(p); })
+      .then(function(){
+        var id=genId();
+        if(peers[otherId]) peers[otherId].callId=id;
+        return put('calls',{id:id,group:curGroup,from:myId(),fromName:myName(),to:otherId,
+          kind:curKind,status:status,offer:JSON.stringify(p.localDescription),
+          participants:participants,partNames:partNames,ts:Date.now()});
+      });
+  }
+  function startCall(kind){
+    if(!perm('callUsers')) return setMsg('chatMsg','ما عندكش صلاحية المكالمات',false);
+    if(!useDb) return setMsg('chatMsg','المكالمة محتاجة نت ومزامنة شغالة',false);
+    var targets=chatTo==='all'?peopleList():peopleList().filter(function(x){return x.id===chatTo;});
+    if(!targets.length) return setMsg('chatMsg','ما فيش مستخدمين مضافين عشان تكلمهم',false);
+    curKind=kind; curGroup=genId();
+    participants=[myId()].concat(targets.map(function(x){return x.id;}));
+    partNames={}; partNames[myId()]=myName();
+    targets.forEach(function(x){ partNames[x.id]=x.name; });
+    var title=targets.length===1?targets[0].name:'مكالمة جماعية 👥 '+targets.length;
+    callUI(title,'بيتصل…',kind==='video'?'🎥':'📞','out');
+    setupLocal(kind)
+      .then(function(){
+        return Promise.all(targets.map(function(x){ return initiateTo(x.id,'ringing'); }));
+      })
+      .then(function(){
+        $('callStatus').textContent=targets.length===1?'بيرن عند '+targets[0].name+'…':'بيرن عند الكل…';
+        setTimeout(function(){
+          var any=false;
+          Object.keys(peers).forEach(function(uid){
+            var c=S.calls.filter(function(x){return x.id===peers[uid].callId;})[0];
+            if(c&&c.status==='ringing'){ c.status='ended'; updateCall(c); removePeer(uid); }
+            else any=true;
+          });
+          if(curGroup&&!any&&!Object.keys(peers).length){ cleanupCall(); setMsg('chatMsg','ما حدش رد',false); }
+        },45000);
+      })
+      .catch(function(){ cleanupCall(); setMsg('chatMsg','المكالمة ما بدأتش، اتأكد من إذن المايك والكاميرا',false); });
+  }
+  function answerDoc(c){
+    var p=createPeer(c.from);
+    peers[c.from].callId=c.id; peers[c.from].remoteSet=true;
+    return p.setRemoteDescription(JSON.parse(c.offer))
+      .then(function(){ return p.createAnswer(); })
+      .then(function(a){ return p.setLocalDescription(a); })
+      .then(function(){ return waitIce(p); })
+      .then(function(){
+        c.status='accepted'; c.answer=JSON.stringify(p.localDescription);
+        return updateCall(c);
+      });
+  }
+  function acceptCall(){
+    var c=incomingCall; if(!c) return;
+    stopRingSound();
+    curKind=c.kind; curGroup=c.group||c.id;
+    participants=c.participants||[c.from,myId()];
+    partNames=c.partNames||{};
+    var others=participants.length-1;
+    callUI(others>1?'مكالمة جماعية 👥 '+others:(c.fromName||''),'بيوصل…',c.kind==='video'?'🎥':'📞','out');
+    setupLocal(c.kind)
+      .then(function(){ return answerDoc(c); })
+      .then(function(){ incomingCall=null; $('callStatus').textContent='متصل ✅'; maybeMesh(); })
+      .catch(function(){ cleanupCall(); setMsg('chatMsg','المكالمة فشلت، اتأكد من إذن المايك والكاميرا',false); });
+  }
+  /* توصيل كل اتنين قبلوا ببعض في المكالمة الجماعية */
+  function maybeMesh(){
+    if(!curGroup) return;
+    var me=myId();
+    participants.forEach(function(uid){
+      if(uid===me||peers[uid]||me>uid) return;
+      var joined=S.calls.some(function(c){
+        return c.group===curGroup&&c.from===uid&&(c.status==='ringing'||c.status==='accepted'||c.status==='mesh');
+      });
+      if(joined) initiateTo(uid,'mesh').catch(function(){ removePeer(uid); });
+    });
+  }
+  function endCallAll(){
+    S.calls.forEach(function(c){
+      if(c.group===curGroup&&(c.from===myId()||c.to===myId())&&
+         (c.status==='ringing'||c.status==='accepted'||c.status==='mesh')){
+        c.status='ended'; updateCall(c);
+      }
+    });
+    cleanupCall();
+  }
+  function checkCalls(){
+    if(!loggedIn()) return;
+    var me=myId(), now=Date.now();
+    if(curGroup){
+      Object.keys(peers).forEach(function(uid){
+        var pr=peers[uid]; if(!pr) return;
+        var c=S.calls.filter(function(x){return x.id===pr.callId;})[0];
+        if(!c) return;
+        if(c.from===me&&c.status==='accepted'&&c.answer&&!pr.remoteSet){
+          pr.remoteSet=true;
+          pr.pc.setRemoteDescription(JSON.parse(c.answer)).then(function(){
+            $('callStatus').textContent='متصل ✅';
+          }).catch(function(){});
+        }
+        if(c.status==='rejected'||c.status==='ended'){
+          removePeer(uid);
+          if(!Object.keys(peers).length){ cleanupCall(); setMsg('chatMsg','المكالمة خلصت',true); }
+        }
+      });
+      if(!curGroup) return;
+      /* طلبات توصيل من باقي اللي قبلوا */
+      S.calls.filter(function(c){
+        return c.group===curGroup&&c.to===me&&c.status==='mesh'&&!peers[c.from]&&c.ts>now-180000;
+      }).forEach(function(c){ answerDoc(c).catch(function(){ removePeer(c.from); }); });
+      maybeMesh();
+      return;
+    }
+    if(incomingCall){
+      var inc=S.calls.filter(function(x){return x.id===incomingCall.id;})[0];
+      if(!inc||inc.status!=='ringing'){ cleanupCall(); return; }
+      return;
+    }
+    if(!perm('callUsers')) return;
+    var fresh=S.calls.filter(function(c){
+      return c.to===me&&c.from!==me&&c.status==='ringing'&&c.ts>now-60000;
+    }).sort(function(a,b){return b.ts-a.ts;})[0];
+    if(fresh){
+      incomingCall=fresh;
+      var group=(fresh.participants||[]).length>2;
+      callUI(fresh.fromName,(fresh.kind==='video'?'مكالمة فيديو':'مكالمة صوت')+(group?' جماعية':'')+' جاية…',
+        fresh.kind==='video'?'🎥':'📞','in');
+      stopRingSound(); beepRing();
+      ringTimer=setInterval(beepRing,1100);
+    }
+  }
+
+  /* تعديل وحذف الرسايل بدوسة طويلة */
+  function openMsgMenu(id){
+    var m=S.chats.filter(function(x){return x.id===id;})[0]; if(!m) return;
+    var mine=m.from===myId();
+    if(!mine&&!isAdmin) return;
+    menuMsgId=id;
+    $('btnMsgDelete').textContent='🗑️ حذف الرسالة';
+    $('chatMenuTxt').textContent=m.kind&&m.kind!=='text'?('📎 '+(m.name||'ملف')):(m.text||'');
+    $('btnMsgEdit').style.display=(mine&&(!m.kind||m.kind==='text'))?'':'none';
+    $('chatMsgMenu').style.display='flex';
+    try{ if(navigator.vibrate) navigator.vibrate(40); }catch(e){}
+  }
+  (function(){
+    var timer=null;
+    function clear(){ if(timer){ clearTimeout(timer); timer=null; } }
+    document.addEventListener('pointerdown',function(e){
+      var el=e.target.closest?e.target.closest('.chat-msg'):null;
+      if(!el) return;
+      clear();
+      timer=setTimeout(function(){ openMsgMenu(el.getAttribute('data-mid')); },550);
+    });
+    ['pointerup','pointercancel','pointermove'].forEach(function(ev){
+      document.addEventListener(ev,clear);
+    });
+    document.addEventListener('contextmenu',function(e){
+      var el=e.target.closest?e.target.closest('.chat-msg'):null;
+      if(el){ e.preventDefault(); openMsgMenu(el.getAttribute('data-mid')); }
+    });
+  })();
   function renderRingChat(){
     renderChatBadge();
     checkAlerts();
+    checkChatNotify();
+    checkCalls();
+    if($('btnChatFocus')) $('btnChatFocus').style.display=perm('ringUsers')?'':'none';
+    if($('btnChatRing')) $('btnChatRing').style.display=perm('ringUsers')?'':'none';
+    if($('btnCallAudio')) $('btnCallAudio').style.display=perm('callUsers')?'':'none';
+    if($('btnCallVideo')) $('btnCallVideo').style.display=perm('callUsers')?'':'none';
     if($('chatModal')&&$('chatModal').style.display==='flex'){ renderChat(); markChatRead(); }
   }
   document.addEventListener('pointerdown',function(){
@@ -2356,7 +2731,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       if(ringAudio&&ringAudio.state==='suspended') ringAudio.resume();
     }catch(e){}
   });
-  $('btnRing').addEventListener('click',openRing);
+  /* زرار الرن اتنقل جوه صفحة الدردشة */
   $('btnRingClose').addEventListener('click',function(){ $('ringModal').style.display='none'; });
   $('btnRingFocus').addEventListener('click',function(){ ringKind='focus'; renderRingKind(); });
   $('btnRingReply').addEventListener('click',function(){ ringKind='reply'; renderRingKind(); });
@@ -2365,6 +2740,42 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   });
   $('btnRingSend').addEventListener('click',sendRing);
   $('btnChat').addEventListener('click',function(){ openChat(); });
+  $('btnChatFocus').addEventListener('click',function(){ sendAlertKind('focus'); });
+  $('btnChatRing').addEventListener('click',function(){ sendAlertKind('ring'); });
+  $('btnCallAudio').addEventListener('click',function(){ startCall('audio'); });
+  $('btnCallVideo').addEventListener('click',function(){ startCall('video'); });
+  $('btnChatAttach').addEventListener('click',function(){
+    if(editingId){ setEditing('',''); setMsg('chatMsg','',true); return; }
+    $('chatFile').click();
+  });
+  $('btnMsgCancel').addEventListener('click',function(){ $('chatMsgMenu').style.display='none'; });
+  $('btnMsgEdit').addEventListener('click',function(){
+    $('chatMsgMenu').style.display='none';
+    var m=S.chats.filter(function(x){return x.id===menuMsgId;})[0];
+    if(m) setEditing(m.id,m.text||'');
+  });
+  $('btnMsgDelete').addEventListener('click',function(){
+    var id=menuMsgId; if(!id) return;
+    if(this.textContent.indexOf('متأكد')<0){
+      this.textContent='⚠️ متأكد؟ دوس تاني للحذف عند الكل';
+      return;
+    }
+    $('chatMsgMenu').style.display='none';
+    if(editingId===id) setEditing('','');
+    var chunkIds=S.chunks.filter(function(c){return c.msg===id;}).map(function(c){return c.id;});
+    removeDocs('chats',[id]).then(function(){
+      if(chunkIds.length) return removeDocs('chunks',chunkIds);
+    }).then(function(){ chatSig=''; renderChatList(false);
+      setMsg('chatMsg',useDb?'اتحذفت ✅':'المزامنة مش شغالة، اتحذفت من الجهاز ده بس',useDb);
+    }).catch(function(){ setMsg('chatMsg','الحذف ما اتبعتش، اتأكد من النت',false); });
+  });
+  $('chatFile').addEventListener('change',function(){ sendChatFile(this.files[0]); this.value=''; });
+  $('btnCallAccept').addEventListener('click',acceptCall);
+  $('btnCallReject').addEventListener('click',function(){
+    if(incomingCall){ incomingCall.status='rejected'; updateCall(incomingCall); }
+    cleanupCall();
+  });
+  $('btnCallEnd').addEventListener('click',endCallAll);
   $('btnChatClose').addEventListener('click',function(){ $('chatModal').style.display='none'; });
   $('chatToSel').addEventListener('change',function(){ chatTo=this.value; renderChat(); renderChatList(true); });
   $('btnChatSend').addEventListener('click',sendChat);
@@ -6064,6 +6475,5 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   }catch(e){}
 })();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-
-</body></html>
+</body>
+</html>
