@@ -621,6 +621,40 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 #prevModal .actions{margin-top:8px!important;gap:6px!important}
 #prevModal .actions button{min-height:36px!important;font-size:13px!important}
 #prevModal #prevBody,#prevModal #prevTotals{max-width:100%;overflow-x:hidden}
+#prevModal .pv-acc{border-top:1px solid var(--line)}
+#prevModal .pv-acc:last-child{border-bottom:1px solid var(--line)}
+#prevModal .pv-head{display:flex;align-items:center;gap:6px;width:100%;background:transparent;color:var(--ink);border:0;padding:7px 2px;min-height:34px;font-size:13px;font-weight:900;text-align:right;cursor:pointer;line-height:1.3}
+#prevModal .pv-arrow{font-size:17px;font-weight:900;color:var(--muted);line-height:1;transition:transform .15s}
+#prevModal .pv-acc.open .pv-arrow{transform:rotate(-90deg);color:var(--ink)}
+#prevModal .pv-head .cnt{color:var(--muted);font-size:11px;font-weight:800}
+#prevModal .pv-head .tot{margin-inline-start:auto;font-size:12px;font-weight:900;white-space:nowrap;letter-spacing:-.3px}
+#prevModal .pv-list{padding:0 2px 4px}
+#prevModal .pv-list[hidden]{display:none!important}
+/* ضغط الفراغات: الرئيسية والمعاينة */
+*{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+.wrap{padding:6px 8px 40px!important}
+.card{padding:8px!important;margin-bottom:7px!important;height:auto!important;min-height:0!important}
+.card h2{font-size:13px!important;margin:0!important;line-height:1.25}
+#boxesCard .daybar,#dayCard .daybar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between;gap:6px!important;height:auto!important;min-height:0!important;margin:0 0 5px!important}
+#boxesCard{padding:7px 8px!important}
+#boxesCard .daybar{margin:0 0 5px!important}
+#boxesCard .boxes{margin:0!important;height:auto!important;min-height:0!important;align-content:start!important}
+#boxesCard .box{height:auto!important;min-height:0!important}
+.big{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:0 0 7px!important;height:auto!important}
+.big button{min-height:56px!important;height:56px!important;font-size:15px!important;gap:2px!important;padding:4px 2px!important;border-radius:14px!important;line-height:1.15}
+.big button span{font-size:18px!important;line-height:1!important}
+#dayCard .daybar{margin:0 0 5px!important}
+#searchIn{min-height:32px!important;height:32px!important;font-size:12.5px!important;margin:0 0 5px!important;padding:3px 9px!important}
+.rowpadbar{margin:0 0 5px!important;gap:6px!important}
+#prevModal .pv-dates{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;align-items:end!important;gap:5px!important;height:auto!important;min-height:0!important;margin:4px 0 6px!important}
+#prevModal .pv-dates .field{display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+#prevModal .pv-dates label{margin:0 0 2px!important;line-height:1.25!important}
+#prevModal .pv-dates input{width:100%!important;height:34px!important;min-height:34px!important;margin:0!important}
+#prevModal #prevOk{height:34px!important;min-height:34px!important;align-self:end!important}
+#prevModal .pv-head{flex-wrap:nowrap!important;white-space:nowrap!important;font-size:12.5px!important;padding:6px 2px!important;min-height:32px!important;height:auto!important}
+#prevModal .pv-head .cnt{white-space:nowrap!important}
+#prevModal .prev-totals{margin:4px 0!important}
+#prevModal .actions{margin-top:6px!important}
 </style>
 </head>
 <body>
@@ -680,9 +714,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">6:14 مساءً</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">6:34 مساءً</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8wp5v8a06f1h&quot;&gt;الخزينة&lt;/option&gt;" disabled=""><option value="">كل الخزن</option><option value="my8wp5v8a06f1h">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;" disabled=""><option value="">كل الخزن</option><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -768,9 +802,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8wp5v8a06f1h&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8wp5v8a06f1h">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8wp5v8a06f1h&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8wp5v8a06f1h">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8wp5v8a06f1h&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8wp5v8a06f1h">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -796,7 +830,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="when" id="prevSub">يوم 2026-12-29 · 0 حركة</div>
     <div class="prev-totals" id="prevTotals"><div class="prev-card"><div class="k">إجمالي الوارد</div><div class="v in-t">0.00</div></div><div class="prev-card"><div class="k">إجمالي المنصرف</div><div class="v out-t">0.00</div></div><div class="prev-card"><div class="k">الصافي</div><div class="v">0.00</div></div><div class="prev-card"><div class="k">حركات</div><div class="v">0</div></div></div>
-    <div id="prevBody"><div class="pv-sec">كل الحركات <span class="cnt">0 حركة</span></div><div class="pv-empty">ما فيش حركات</div><div class="pv-sec">الوارد لوحده <span class="cnt">0 حركة · الإجمالي <span class="in-t">0.00</span></span></div><div class="pv-empty">ما فيش حركات</div><div class="pv-sec">المنصرف لوحده <span class="cnt">0 حركة · الإجمالي <span class="out-t">0.00</span></span></div><div class="pv-empty">ما فيش حركات</div></div>
+    <div id="prevBody"><div class="pv-acc"><button type="button" class="pv-head" data-pv="all" aria-expanded="false"><span class="pv-arrow">‹</span><span>كل الحركات</span><span class="cnt">0 حركة</span></button><div class="pv-list" hidden=""><div class="pv-empty">ما فيش حركات</div></div></div><div class="pv-acc"><button type="button" class="pv-head" data-pv="in" aria-expanded="false"><span class="pv-arrow">‹</span><span>الحركات الواردة</span><span class="cnt">0 حركة</span><span class="tot in-t">0.00</span></button><div class="pv-list" hidden=""><div class="pv-empty">ما فيش حركات</div></div></div><div class="pv-acc open"><button type="button" class="pv-head" data-pv="out" aria-expanded="true"><span class="pv-arrow">‹</span><span>الحركات المنصرفة</span><span class="cnt">0 حركة</span><span class="tot out-t">0.00</span></button><div class="pv-list"><div class="pv-empty">ما فيش حركات</div></div></div></div>
     <div class="actions">
       <button type="button" class="ghost" id="prevClose2">إغلاق</button>
     </div>
@@ -950,7 +984,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8wp5v8a06f1h&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8wp5v8a06f1h">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -999,7 +1033,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my8wp5v8a06f1h"><label><input type="checkbox" data-userbox="my8wp5v8a06f1h" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my8xdnfx6n4u8f"><label><input type="checkbox" data-userbox="my8xdnfx6n4u8f" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1125,7 +1159,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 18)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 20)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -1891,10 +1925,18 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       +'<span class="prev-amt '+cls+'">'+typeTxt+' '+fmt(m.amount)+'</span></div>'
       +'<div class="prev-meta">'+esc(meta)+'</div></div>';
   }
-  function pvSection(title,list,total,cls){
-    var h='<div class="pv-sec">'+title+' <span class="cnt">'+list.length+' حركة'
-      +(total!=null?' · الإجمالي <span class="'+cls+'">'+fmt(total)+'</span>':'')+'</span></div>';
-    return h+(list.length?list.map(pvRow).join(''):'<div class="pv-empty">ما فيش حركات</div>');
+  var pvOpen='';
+  function pvSection(key,title,list,total,cls){
+    var open=pvOpen===key;
+    return '<div class="pv-acc'+(open?' open':'')+'">'
+      +'<button type="button" class="pv-head" data-pv="'+key+'" aria-expanded="'+(open?'true':'false')+'">'
+      +'<span class="pv-arrow">‹</span><span>'+title+'</span>'
+      +'<span class="cnt">'+list.length+' حركة</span>'
+      +(total!=null?'<span class="tot '+cls+'">'+fmt(total)+'</span>':'')
+      +'</button>'
+      +'<div class="pv-list"'+(open?'':' hidden')+'>'
+      +(list.length?list.map(pvRow).join(''):'<div class="pv-empty">ما فيش حركات</div>')
+      +'</div></div>';
   }
   function renderVaultPreview(){
     var from=$('prevFrom').value||todayKey(), to=$('prevTo').value||from;
@@ -1915,9 +1957,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       +'<div class="prev-card"><div class="k">إجمالي المنصرف</div><div class="v out-t">'+fmt(tout)+'</div></div>'
       +'<div class="prev-card"><div class="k">الصافي</div><div class="v">'+fmt(tin-tout)+'</div></div>'
       +'<div class="prev-card"><div class="k">حركات</div><div class="v">'+list.length+'</div></div>';
-    $('prevBody').innerHTML=pvSection('كل الحركات',list,null,'')
-      +pvSection('الوارد لوحده',ins,tin,'in-t')
-      +pvSection('المنصرف لوحده',outs,tout,'out-t');
+    $('prevBody').innerHTML=pvSection('all','كل الحركات',list,null,'')
+      +pvSection('in','الحركات الواردة',ins,tin,'in-t')
+      +pvSection('out','الحركات المنصرفة',outs,tout,'out-t');
   }
   function openVaultPreview(from,to){
     if(!perm('previewAllItems')&&!perm('previewItems')) return say('ما عندكش صلاحية معاينة الخزنة',false);
@@ -3476,6 +3518,13 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   $('prevModal').addEventListener('click',function(e){ if(e.target===$('prevModal')) closePreview(); });
   if($('btnPrevAll')) $('btnPrevAll').addEventListener('click',openAllItemsPreview);
   $('prevOk').addEventListener('click',renderVaultPreview);
+  $('prevBody').addEventListener('click',function(e){
+    var head=e.target.closest?e.target.closest('.pv-head'):null;
+    if(!head) return;
+    var key=head.getAttribute('data-pv');
+    pvOpen=(pvOpen===key?'':key);
+    renderVaultPreview();
+  });
   ['prevFrom','prevTo'].forEach(function(id){ $(id).addEventListener('keydown',function(e){ if(e.key==='Enter') renderVaultPreview(); }); });
   $('mCancel').addEventListener('click',closeModal);
   $('mClose').addEventListener('click',closeModal);
@@ -4608,8 +4657,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=18#join='+setup.code
-      : base+'?v=18#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=20#join='+setup.code
+      : base+'?v=20#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
