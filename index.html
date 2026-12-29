@@ -660,27 +660,27 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 <body>
 
 <!-- شاشة القفل -->
-<div id="lock" class="">
+<div id="lock">
   <div class="lock-card" id="lockCard">
     <div class="lock-badge">🔒</div>
     <h1>الخزينة</h1>
     <div class="lock-sub">أدخل رمز الدخول السري للمتابعة</div>
 
     <div id="lockLogin">
-      <div class="lock-tabs" id="lockTabs" style="">
+      <div class="lock-tabs" id="lockTabs" style="display: none;">
         <button type="button" data-who="admin" class="active">🛡 المسؤول</button>
         <button type="button" data-who="user">👤 مستخدم</button>
       </div>
       <div id="lockUserWrap" style="display:none"><select id="lockUser" aria-label="الاسم"><option value="">ما فيش مستخدمين لسه</option></select></div>
       <div class="pin-box" id="pinDots"><span class="key-ico">🔑</span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-      <div class="pin-hint" id="pinHint">اكتب الرقم السري</div>
+      <div class="pin-hint" id="pinHint">أول مرة: اختار رقم سري للمسؤول من 4 إلى 6 أرقام</div>
       <div class="keypad" id="keypad">
         <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
         <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
         <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
         <button type="button" class="clear" data-key="clear">C</button><button type="button" data-key="0">0</button><button type="button" class="clear" data-key="back">⌫</button>
       </div>
-      <button type="button" class="lock-enter" id="btnEnter">🔓 فتح النظام وتسجيل الدخول</button>
+      <button type="button" class="lock-enter" id="btnEnter">🔓 حفظ الرقم السري</button>
       <div class="bio-row">
         <button type="button" class="bio-btn" id="btnFace">👤 بصمة الوجه</button>
         <button type="button" class="bio-btn" id="btnFinger">👆 بصمة الإصبع</button>
@@ -714,15 +714,15 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">6:34 مساءً</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">7:11 مساءً</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;" disabled=""><option value="">كل الخزن</option><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
     <div class="muted" id="pinInfo" style="margin-top:8px"></div>
     <div class="muted" id="dayInfo" style="margin-top:4px">يوم النهارده · كل الخزن · 0 حركة</div>
-    <div class="row" style="margin-top:10px"><span class="pill open" id="dayState">مفتوحة · التسوية والترحيل 12 بالليل</span></div>
+    <div class="row" style="margin-top:10px"><span class="pill open" id="dayState" style="display: none;">مفتوحة · التسوية والترحيل 12 بالليل</span></div>
     <div class="stat" id="dayStats" style="display: none;">
       <span>وارد <b class="in-t num" id="dayIn">0.00</b></span>
       <span>منصرف <b class="out-t num" id="dayOut">0.00</b></span>
@@ -731,7 +731,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 
   <section class="card" id="boxesCard" style="display: none;">
     <div class="daybar"><h2>أرصدة الخزن</h2><div><span class="muted">الإجمالي </span><b class="num" id="grandTotal">—</b></div></div>
-    <div class="boxes" id="boxes"><div class="box"><div class="n" title="الخزينة">الخزينة</div><div class="b">0.00</div></div></div>
+    <div class="boxes" id="boxes" style="display: none;"><div class="box"><div class="n" title="الخزينة">الخزينة</div><div class="b">0.00</div></div></div>
   </section>
 
   <div class="big">
@@ -763,24 +763,24 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card voice-card" id="voiceCard" style="display: none;">
     <div class="voice-head"><span class="voice-ico">🎤</span><div><div class="voice-title">الأمر الصوتي</div><div class="voice-sub">زي سيري: اكتب اسم المناداة، دوس ناديني، قول الاسم هيرد نعم، وبعدين قول الأمر</div></div></div>
     <div class="vrow">
-      <input id="wakeName" type="text" lang="ar" dir="rtl" value="مريم" placeholder="اسم المناداة: مريم" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اسم المناداة">
-      <button type="button" id="wakeToggle">👂 ناديني</button>
+      <input id="wakeName" type="text" lang="ar" dir="rtl" value="مريم" placeholder="اسم المناداة: مريم" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اسم المناداة" disabled="" style="display: none;">
+      <button type="button" id="wakeToggle" style="display: none;">👂 ناديني</button>
     </div>
-    <div class="msg" id="wakeMsg"></div>
+    <div class="msg" id="wakeMsg">اكتب اسم المناداة ودوس ناديني، وبعدين قول الاسم زي سيري</div>
     <div class="vrow" style="margin-top:8px">
       <button type="button" id="vMic" aria-label="قول الأمر">🎤</button>
-      <input id="vText" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="أو اكتب الأمر: اصرف تلتمية باسم ياسر" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button type="button" id="vGo">نفّذ</button>
+      <input id="vText" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="أو اكتب الأمر: اصرف تلتمية باسم ياسر" autocomplete="off" autocapitalize="off" spellcheck="false" style="display: none;">
+      <button type="button" id="vGo" style="display: none;">نفّذ</button>
     </div>
-    <div class="msg ok" id="vMsg">أهلاً المسؤول</div>
-    <button type="button" id="vDictate" style="width:100%;margin-top:8px">🎙 أو املِ الأمر بمايك الكيبورد (أثبت على الآيفون)</button>
+    <div class="msg" id="vMsg"></div>
+    <button type="button" id="vDictate" style="width: 100%; margin-top: 8px; display: none;">🎙 أو املِ الأمر بمايك الكيبورد (أثبت على الآيفون)</button>
   </section>
 
   <section class="card" id="camCard" style="display: none;">
     <div class="voice-head"><span class="voice-ico">📷</span><div><div class="voice-title">نقل من صورة</div><div class="voice-sub">صوّر شاشة حركة الخزينة، واختار الحركات اللي تتنقل هنا</div></div></div>
     <div class="row" style="margin-top:10px">
       <button type="button" id="btnCam" style="flex:1">📷 صوّر الشاشة</button>
-      <button type="button" id="btnCamGallery" style="flex:1">🖼 اختار صورة أو أكتر</button>
+      <button type="button" id="btnCamGallery" style="flex: 1 1 0%; display: none;">🖼 اختار صورة أو أكتر</button>
     </div>
     <input type="file" id="camFileCam" accept="image/*" capture="environment" style="display:none">
     <input type="file" id="camFileGal" accept="image/*" multiple="" style="display:none">
@@ -802,9 +802,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -825,12 +825,12 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="head"><h2 id="prevTitle">معاينة الخزنة</h2><button type="button" class="ghost small" id="prevClose">✕</button></div>
     <div class="pv-dates">
       <div class="field"><label for="prevFrom">من يوم</label><input type="date" id="prevFrom"></div>
-      <div class="field"><label for="prevTo">إلى يوم</label><input type="date" id="prevTo"></div>
+      <div class="field" style="display: none;"><label for="prevTo">إلى يوم</label><input type="date" id="prevTo"></div>
       <button type="button" id="prevOk">أوكي</button>
     </div>
-    <div class="when" id="prevSub">يوم 2026-12-29 · 0 حركة</div>
-    <div class="prev-totals" id="prevTotals"><div class="prev-card"><div class="k">إجمالي الوارد</div><div class="v in-t">0.00</div></div><div class="prev-card"><div class="k">إجمالي المنصرف</div><div class="v out-t">0.00</div></div><div class="prev-card"><div class="k">الصافي</div><div class="v">0.00</div></div><div class="prev-card"><div class="k">حركات</div><div class="v">0</div></div></div>
-    <div id="prevBody"><div class="pv-acc"><button type="button" class="pv-head" data-pv="all" aria-expanded="false"><span class="pv-arrow">‹</span><span>كل الحركات</span><span class="cnt">0 حركة</span></button><div class="pv-list" hidden=""><div class="pv-empty">ما فيش حركات</div></div></div><div class="pv-acc"><button type="button" class="pv-head" data-pv="in" aria-expanded="false"><span class="pv-arrow">‹</span><span>الحركات الواردة</span><span class="cnt">0 حركة</span><span class="tot in-t">0.00</span></button><div class="pv-list" hidden=""><div class="pv-empty">ما فيش حركات</div></div></div><div class="pv-acc open"><button type="button" class="pv-head" data-pv="out" aria-expanded="true"><span class="pv-arrow">‹</span><span>الحركات المنصرفة</span><span class="cnt">0 حركة</span><span class="tot out-t">0.00</span></button><div class="pv-list"><div class="pv-empty">ما فيش حركات</div></div></div></div>
+    <div class="when" id="prevSub"></div>
+    <div class="prev-totals" id="prevTotals" style="display: none;"></div>
+    <div id="prevBody"></div>
     <div class="actions">
       <button type="button" class="ghost" id="prevClose2">إغلاق</button>
     </div>
@@ -843,8 +843,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="head"><h2>🧮 آلة حاسبة</h2><button type="button" class="ghost small" id="calcClose">✕</button></div>
     <div class="calc-tabs">
       <button type="button" class="calc-tab on" data-calctab="calc">حاسبة</button>
-      <button type="button" class="calc-tab" data-calctab="sci">علمية</button>
-      <button type="button" class="calc-tab" data-calctab="money">فلوس ونسب</button>
+      <button type="button" class="calc-tab" data-calctab="sci" style="display: none;">علمية</button>
+      <button type="button" class="calc-tab" data-calctab="money" style="display: none;">فلوس ونسب</button>
     </div>
     <div class="calc-display">
       <div class="calc-expr" id="calcExpr"></div>
@@ -900,9 +900,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <div class="calc-outs" id="calcMoneyOuts"></div>
       <div class="muted" style="margin-top:6px">دوس أي نتيجة تخليها نتيجة الحاسبة وتقدر تنقلها لحركة.</div>
     </div>
-    <div class="calc-hist" id="calcHist"></div>
+    <div class="calc-hist" id="calcHist" style="display: none;"></div>
     <div class="actions" style="flex-wrap:wrap">
-      <button type="button" class="ghost" id="calcCopy">نسخ النتيجة</button>
+      <button type="button" class="ghost" id="calcCopy" style="display: none;">نسخ النتيجة</button>
       <button type="button" class="ghost" id="calcToAmt" style="display:none">حط في المبلغ</button>
       <button type="button" id="calcIn" style="background:var(--in);color:#fff">وارد بالنتيجة</button>
       <button type="button" id="calcOutBtn" style="background:var(--out);color:#fff">منصرف بالنتيجة</button>
@@ -915,12 +915,12 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="head"><h2>📷 حركات الصورة</h2><button type="button" class="ghost small" id="camClose">✕</button></div>
   <div class="muted" style="margin-bottom:10px">علّم على اللي يتنقل وشيل العلامة من اللي ما يتنقلش، وعدّل أي مبلغ أو اسم قبل النقل. اللي مكتوب عليها «موجودة» غالبًا اتنقلت قبل كده فمش متعلم عليها.</div>
   <div class="row" style="align-items:center">
-    <div class="field" style="flex:1;min-width:150px"><label for="camBox">تنزل في خزنة</label><select id="camBox"></select></div>
-    <button type="button" class="ghost small" id="camAll">علّم الكل</button>
-    <button type="button" class="ghost small" id="camNone">شيل الكل</button>
-    <button type="button" class="ghost small" id="camInOnly">الوارد بس</button>
-    <button type="button" class="ghost small" id="camOutOnly">المنصرف بس</button>
-    <button type="button" class="ghost small" id="camMore">📷 صورة كمان</button>
+    <div class="field" style="flex:1;min-width:150px"><label for="camBox">تنزل في خزنة</label><select id="camBox" disabled=""></select></div>
+    <button type="button" class="ghost small" id="camAll" style="display: none;">علّم الكل</button>
+    <button type="button" class="ghost small" id="camNone" style="display: none;">شيل الكل</button>
+    <button type="button" class="ghost small" id="camInOnly" style="display: none;">الوارد بس</button>
+    <button type="button" class="ghost small" id="camOutOnly" style="display: none;">المنصرف بس</button>
+    <button type="button" class="ghost small" id="camMore" style="display: none;">📷 صورة كمان</button>
   </div>
   <div class="msg" id="camSummary"></div>
   <div id="camRows"></div>
@@ -984,7 +984,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8xdnfx6n4u8f&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8xdnfx6n4u8f">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -1020,26 +1020,26 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <div class="field"><label for="userPin">الرقم السري</label><input id="userPin" name="khazinaUserPin" class="pinmask" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="4 إلى 6 أرقام"></div>
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الصلاحيات</div>
-    <div class="permgrid" id="permList"><label><input type="checkbox" data-perm="addIn" checked="">إضافة وارد</label><label><input type="checkbox" data-perm="addOut" checked="">إضافة منصرف</label><label><input type="checkbox" data-perm="addTransfer">عمل تحويل</label><label><input type="checkbox" data-perm="editOwn" checked="">تعديل حركاته هو</label><label><input type="checkbox" data-perm="editOthers">تعديل حركات غيره</label><label><input type="checkbox" data-perm="editAfter24">تعديل بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteOwn">حذف حركاته هو</label><label><input type="checkbox" data-perm="deleteOthers">حذف حركات غيره</label><label><input type="checkbox" data-perm="deleteAfter24">حذف بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteTransfer">حذف تحويل</label><label><input type="checkbox" data-perm="viewBalances" checked="">شوف أرصدة الخزن</label><label><input type="checkbox" data-perm="viewOldDays">شوف أيام قديمة</label><label><input type="checkbox" data-perm="viewHistory" checked="">كشف حساب وبند</label><label><input type="checkbox" data-perm="addBox">إضافة خزنة</label><label><input type="checkbox" data-perm="renameBox">تعديل اسم خزنة</label><label><input type="checkbox" data-perm="deleteBox">حذف خزنة</label><label><input type="checkbox" data-perm="addAccount" checked="">إضافة حساب</label><label><input type="checkbox" data-perm="renameAccount">تعديل اسم عميل</label><label><input type="checkbox" data-perm="deleteAccount">حذف اسم حساب</label><label><input type="checkbox" data-perm="addItem" checked="">إضافة بند</label><label><input type="checkbox" data-perm="renameItem">تعديل اسم بند</label><label><input type="checkbox" data-perm="deleteItem">حذف بند</label><label><input type="checkbox" data-perm="openSettings" checked="">فتح الإعدادات</label><label><input type="checkbox" data-perm="changeColors">تغيير الألوان</label><label><input type="checkbox" data-perm="editColumns">ترتيب الأعمدة</label><label><input type="checkbox" data-perm="manageUsers">إدارة المستخدمين</label><label><input type="checkbox" data-perm="useVoice" checked="">الأوامر الصوتية والمكتوبة</label><label><input type="checkbox" data-perm="pinBox" checked="">تثبيت الخزنة الشغالة</label><label><input type="checkbox" data-perm="viewTotals" checked="">شوف إجمالي اليوم</label><label><input type="checkbox" data-perm="viewAllBoxes" checked="">شوف كل الخزن</label><label><input type="checkbox" data-perm="searchMoves" checked="">بحث في الحركات</label><label><input type="checkbox" data-perm="editAmount">تعديل مبلغ حركة</label><label><input type="checkbox" data-perm="editDate">تعديل تاريخ حركة</label><label><input type="checkbox" data-perm="changeDateTime">تغيير التاريخ والوقت في الوارد والمنصرف والتحويل</label><label><input type="checkbox" data-perm="editMoveBox">نقل حركة لخزنة تانية</label><label><input type="checkbox" data-perm="makeBackup">عمل نسخة احتياطية</label><label><input type="checkbox" data-perm="restoreBackup">استعادة نسخة احتياطية</label><label><input type="checkbox" data-perm="encryptedBackup">نسخة مشفرة بكلمة سر</label><label><input type="checkbox" data-perm="cloudBackup">نسخة على جوجل والكلاود</label><label><input type="checkbox" data-perm="exportTables">تصدير Excel وCSV وSQL</label><label><input type="checkbox" data-perm="downloadIndex">تحميل إندكس البرنامج</label><label><input type="checkbox" data-perm="linkFolder">ربط مجلد حفظ</label><label><input type="checkbox" data-perm="compareBackup">مقارنة النسخ</label><label><input type="checkbox" data-perm="autoBackup">تشغيل النسخة الأوتوماتيك وأماكن حفظها</label><label><input type="checkbox" data-perm="restoreDay">استرجاع يوم قديم</label><label><input type="checkbox" data-perm="deleteSnapshot">حذف نسخة تلقائية</label><label><input type="checkbox" data-perm="addUser">إضافة مستخدم</label><label><input type="checkbox" data-perm="editUser">تعديل مستخدم وصلاحياته</label><label><input type="checkbox" data-perm="deleteUser">حذف مستخدم</label><label><input type="checkbox" data-perm="stopUser">إيقاف وتفعيل مستخدم</label><label><input type="checkbox" data-perm="viewUsers">شوف المستخدمين</label><label><input type="checkbox" data-perm="changeAdminPin">تغيير رقم المسؤول</label><label><input type="checkbox" data-perm="factoryReset">ضبط المصنع</label><label><input type="checkbox" data-perm="printReport" checked="">طباعة كشف</label><label><input type="checkbox" data-perm="useAI" checked="">استخدام الذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiViewData" checked="">الذكاء يشوف الأرصدة والحسابات</label><label><input type="checkbox" data-perm="aiCreateMoves" checked="">تنفيذ حركات بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiReports" checked="">تقارير وتحليل بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiExternal">ذكاء اصطناعي خارجي Gemini</label><label><input type="checkbox" data-perm="aiWhatsApp">رسائل واتساب بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="viewGrandTotal" checked="">شوف إجمالي كل الخزن</label><label><input type="checkbox" data-perm="viewNotes" checked="">شوف ملاحظات الحركات</label><label><input type="checkbox" data-perm="viewCreatedBy" checked="">شوف مين عمل الحركة</label><label><input type="checkbox" data-perm="viewEditedMark" checked="">شوف علامة المعدّلة</label><label><input type="checkbox" data-perm="viewSettlement" checked="">شوف بند الرصيد السابق</label><label><input type="checkbox" data-perm="editSettlement">تعديل بند الرصيد السابق</label><label><input type="checkbox" data-perm="deleteSettlement">حذف بند الرصيد السابق</label><label><input type="checkbox" data-perm="duplicateMove">تكرار حركة</label><label><input type="checkbox" data-perm="reverseMove">عكس حركة</label><label><input type="checkbox" data-perm="syncSettings">إعداد المزامنة</label><label><input type="checkbox" data-perm="viewSyncStatus" checked="">شوف حالة المزامنة</label><label><input type="checkbox" data-perm="bioSettings">تفعيل البصمة</label><label><input type="checkbox" data-perm="lockProgram" checked="">قفل البرنامج</label><label><input type="checkbox" data-perm="searchAccounts" checked="">بحث في الحسابات والبنود</label><label><input type="checkbox" data-perm="viewAccountTotals" checked="">شوف صافي الحسابات</label><label><input type="checkbox" data-perm="exportDay">تصدير حركات اليوم</label><label><input type="checkbox" data-perm="shareReport">مشاركة كشف أو تقرير</label><label><input type="checkbox" data-perm="requireAccount">لازم حساب في كل حركة</label><label><input type="checkbox" data-perm="requireItem">لازم بند في كل حركة</label><label><input type="checkbox" data-perm="requireNote">لازم ملاحظة في كل حركة</label><label><input type="checkbox" data-perm="allowBackDate" checked="">تسجيل بتاريخ قديم</label><label><input type="checkbox" data-perm="allowFutureDate">تسجيل بتاريخ جاي</label><label><input type="checkbox" data-perm="autoBkTime">ضبط وقت النسخة الأوتوماتيك</label><label><input type="checkbox" data-perm="appearanceMode" checked="">المظهر نهاري وليلي</label><label><input type="checkbox" data-perm="bgImage">صورة خلفية البرنامج</label><label><input type="checkbox" data-perm="colWidth">تكبير وتصغير خانات الجدول</label><label><input type="checkbox" data-perm="rowSpacing" checked="">تضييق وتوسيع مسافة الصفوف</label><label><input type="checkbox" data-perm="viewDateRange">عرض من يوم ليوم</label><label><input type="checkbox" data-perm="switchBox" checked="">التبديل بين الخزن</label><label><input type="checkbox" data-perm="editMoveFields" checked="">تعديل حساب وبند وملاحظة الحركة</label><label><input type="checkbox" data-perm="syncLink">نسخ رابط ربط الأجهزة</label><label><input type="checkbox" data-perm="syncQR">إظهار QR ربط الأجهزة</label><label><input type="checkbox" data-perm="syncOff">إيقاف المزامنة</label><label><input type="checkbox" data-perm="syncRules">نسخ قواعد المزامنة</label><label><input type="checkbox" data-perm="aiKeySettings">إعداد مفتاح الذكاء الخارجي</label><label><input type="checkbox" data-perm="voiceQuery" checked="">أسئلة واستفسارات صوتية</label><label><input type="checkbox" data-perm="voiceCreate" checked="">تنفيذ حركات بالصوت</label><label><input type="checkbox" data-perm="voiceDelete">حذف بالصوت</label><label><input type="checkbox" data-perm="voiceNav" checked="">تنقل وفتح شاشات بالصوت</label><label><input type="checkbox" data-perm="backupOnClose" checked="">نسخة عند قفل البرنامج</label><label><input type="checkbox" data-perm="restoreSnapshot">استعادة نسخة تلقائية</label><label><input type="checkbox" data-perm="exportZipWord">تصدير ZIP وWord</label><label><input type="checkbox" data-perm="aiVoice" checked="">الكلام مع الذكاء بالمايك</label><label><input type="checkbox" data-perm="aiSpeak" checked="">الذكاء يرد بصوت</label><label><input type="checkbox" data-perm="camImport">نقل بالكاميرا من صورة</label><label><input type="checkbox" data-perm="camAI" checked="">قراءة الصورة بالذكاء Gemini</label><label><input type="checkbox" data-perm="previewItems" checked="">معاينة يوم الحركة</label><label><input type="checkbox" data-perm="previewAllItems" checked="">معاينة الخزنة</label><label><input type="checkbox" data-perm="nameSuggest" checked="">اقتراحات الأسماء والبنود من أول حرف</label><label><input type="checkbox" data-perm="saveAndNew" checked="">حفظ وجديد في الحركة</label><label><input type="checkbox" data-perm="useCalc" checked="">استخدام الآلة الحاسبة</label><label><input type="checkbox" data-perm="calcToMove" checked="">نقل نتيجة الحاسبة لحركة أو مبلغ</label></div>
+    <div class="permgrid" id="permList"><label><input type="checkbox" data-perm="addIn" checked="">إضافة وارد</label><label><input type="checkbox" data-perm="addOut" checked="">إضافة منصرف</label><label><input type="checkbox" data-perm="addTransfer">عمل تحويل</label><label><input type="checkbox" data-perm="editOwn" checked="">تعديل حركاته هو</label><label><input type="checkbox" data-perm="editOthers">تعديل حركات غيره</label><label><input type="checkbox" data-perm="editAfter24">تعديل بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteOwn">حذف حركاته هو</label><label><input type="checkbox" data-perm="deleteOthers">حذف حركات غيره</label><label><input type="checkbox" data-perm="deleteAfter24">حذف بعد 24 ساعة</label><label><input type="checkbox" data-perm="deleteTransfer">حذف تحويل</label><label><input type="checkbox" data-perm="viewBalances" checked="">شوف أرصدة الخزن</label><label><input type="checkbox" data-perm="viewOldDays">شوف أيام قديمة</label><label><input type="checkbox" data-perm="viewHistory" checked="">كشف حساب وبند</label><label><input type="checkbox" data-perm="addBox">إضافة خزنة</label><label><input type="checkbox" data-perm="renameBox">تعديل اسم خزنة</label><label><input type="checkbox" data-perm="deleteBox">حذف خزنة</label><label><input type="checkbox" data-perm="addAccount" checked="">إضافة حساب</label><label><input type="checkbox" data-perm="renameAccount">تعديل اسم عميل</label><label><input type="checkbox" data-perm="deleteAccount">حذف اسم حساب</label><label><input type="checkbox" data-perm="addItem" checked="">إضافة بند</label><label><input type="checkbox" data-perm="renameItem">تعديل اسم بند</label><label><input type="checkbox" data-perm="deleteItem">حذف بند</label><label><input type="checkbox" data-perm="openSettings" checked="">فتح الإعدادات</label><label><input type="checkbox" data-perm="changeColors">تغيير الألوان</label><label><input type="checkbox" data-perm="editColumns">ترتيب الأعمدة</label><label><input type="checkbox" data-perm="manageUsers">إدارة المستخدمين</label><label><input type="checkbox" data-perm="useVoice" checked="">الأوامر الصوتية والمكتوبة</label><label><input type="checkbox" data-perm="pinBox" checked="">تثبيت الخزنة الشغالة</label><label><input type="checkbox" data-perm="viewTotals" checked="">شوف إجمالي اليوم</label><label><input type="checkbox" data-perm="viewAllBoxes" checked="">شوف كل الخزن</label><label><input type="checkbox" data-perm="searchMoves" checked="">بحث في الحركات</label><label><input type="checkbox" data-perm="editAmount">تعديل مبلغ حركة</label><label><input type="checkbox" data-perm="editDate">تعديل تاريخ حركة</label><label><input type="checkbox" data-perm="changeDateTime">تغيير التاريخ والوقت في الوارد والمنصرف والتحويل</label><label><input type="checkbox" data-perm="editMoveBox">نقل حركة لخزنة تانية</label><label><input type="checkbox" data-perm="makeBackup">عمل نسخة احتياطية</label><label><input type="checkbox" data-perm="restoreBackup">استعادة نسخة احتياطية</label><label><input type="checkbox" data-perm="encryptedBackup">نسخة مشفرة بكلمة سر</label><label><input type="checkbox" data-perm="cloudBackup">نسخة على جوجل والكلاود</label><label><input type="checkbox" data-perm="exportTables">تصدير Excel وCSV وSQL</label><label><input type="checkbox" data-perm="downloadIndex">تحميل إندكس البرنامج</label><label><input type="checkbox" data-perm="linkFolder">ربط مجلد حفظ</label><label><input type="checkbox" data-perm="compareBackup">مقارنة النسخ</label><label><input type="checkbox" data-perm="autoBackup">تشغيل النسخة الأوتوماتيك وأماكن حفظها</label><label><input type="checkbox" data-perm="restoreDay">استرجاع يوم قديم</label><label><input type="checkbox" data-perm="deleteSnapshot">حذف نسخة تلقائية</label><label><input type="checkbox" data-perm="addUser">إضافة مستخدم</label><label><input type="checkbox" data-perm="editUser">تعديل مستخدم وصلاحياته</label><label><input type="checkbox" data-perm="deleteUser">حذف مستخدم</label><label><input type="checkbox" data-perm="stopUser">إيقاف وتفعيل مستخدم</label><label><input type="checkbox" data-perm="viewUsers">شوف المستخدمين</label><label><input type="checkbox" data-perm="changeAdminPin">تغيير رقم المسؤول</label><label><input type="checkbox" data-perm="factoryReset">ضبط المصنع</label><label><input type="checkbox" data-perm="printReport" checked="">طباعة كشف</label><label><input type="checkbox" data-perm="useAI" checked="">استخدام الذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiViewData" checked="">الذكاء يشوف الأرصدة والحسابات</label><label><input type="checkbox" data-perm="aiCreateMoves" checked="">تنفيذ حركات بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiReports" checked="">تقارير وتحليل بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiExternal">ذكاء اصطناعي خارجي Gemini</label><label><input type="checkbox" data-perm="aiWhatsApp">رسائل واتساب بالذكاء الاصطناعي</label><label><input type="checkbox" data-perm="viewGrandTotal" checked="">شوف إجمالي كل الخزن</label><label><input type="checkbox" data-perm="viewNotes" checked="">شوف ملاحظات الحركات</label><label><input type="checkbox" data-perm="viewCreatedBy" checked="">شوف مين عمل الحركة</label><label><input type="checkbox" data-perm="viewEditedMark" checked="">شوف علامة المعدّلة</label><label><input type="checkbox" data-perm="viewSettlement" checked="">شوف بند الرصيد السابق</label><label><input type="checkbox" data-perm="editSettlement">تعديل بند الرصيد السابق</label><label><input type="checkbox" data-perm="deleteSettlement">حذف بند الرصيد السابق</label><label><input type="checkbox" data-perm="syncSettings">إعداد المزامنة</label><label><input type="checkbox" data-perm="viewSyncStatus" checked="">شوف حالة المزامنة</label><label><input type="checkbox" data-perm="bioSettings">تفعيل البصمة</label><label><input type="checkbox" data-perm="lockProgram" checked="">قفل البرنامج</label><label><input type="checkbox" data-perm="searchAccounts" checked="">بحث في الحسابات والبنود</label><label><input type="checkbox" data-perm="viewAccountTotals" checked="">شوف صافي الحسابات</label><label><input type="checkbox" data-perm="exportDay">تصدير حركات اليوم</label><label><input type="checkbox" data-perm="shareReport">مشاركة كشف أو تقرير</label><label><input type="checkbox" data-perm="requireAccount">لازم حساب في كل حركة</label><label><input type="checkbox" data-perm="requireItem">لازم بند في كل حركة</label><label><input type="checkbox" data-perm="requireNote">لازم ملاحظة في كل حركة</label><label><input type="checkbox" data-perm="allowBackDate" checked="">تسجيل بتاريخ قديم</label><label><input type="checkbox" data-perm="allowFutureDate">تسجيل بتاريخ جاي</label><label><input type="checkbox" data-perm="autoBkTime">ضبط وقت النسخة الأوتوماتيك</label><label><input type="checkbox" data-perm="appearanceMode" checked="">المظهر نهاري وليلي</label><label><input type="checkbox" data-perm="bgImage">صورة خلفية البرنامج</label><label><input type="checkbox" data-perm="colWidth">تكبير وتصغير خانات الجدول</label><label><input type="checkbox" data-perm="rowSpacing" checked="">تضييق وتوسيع مسافة الصفوف</label><label><input type="checkbox" data-perm="viewDateRange">عرض من يوم ليوم</label><label><input type="checkbox" data-perm="switchBox" checked="">التبديل بين الخزن</label><label><input type="checkbox" data-perm="editMoveFields" checked="">تعديل حساب وبند وملاحظة الحركة</label><label><input type="checkbox" data-perm="syncLink">نسخ رابط ربط الأجهزة</label><label><input type="checkbox" data-perm="syncQR">إظهار QR ربط الأجهزة</label><label><input type="checkbox" data-perm="syncOff">إيقاف المزامنة</label><label><input type="checkbox" data-perm="syncRules">نسخ قواعد المزامنة</label><label><input type="checkbox" data-perm="aiKeySettings">إعداد مفتاح الذكاء الخارجي</label><label><input type="checkbox" data-perm="voiceQuery" checked="">أسئلة واستفسارات صوتية</label><label><input type="checkbox" data-perm="voiceCreate" checked="">تنفيذ حركات بالصوت</label><label><input type="checkbox" data-perm="voiceDelete">حذف بالصوت</label><label><input type="checkbox" data-perm="voiceNav" checked="">تنقل وفتح شاشات بالصوت</label><label><input type="checkbox" data-perm="backupOnClose" checked="">نسخة عند قفل البرنامج</label><label><input type="checkbox" data-perm="restoreSnapshot">استعادة نسخة تلقائية</label><label><input type="checkbox" data-perm="exportZipWord">تصدير ZIP وWord</label><label><input type="checkbox" data-perm="aiVoice" checked="">الكلام مع الذكاء بالمايك</label><label><input type="checkbox" data-perm="aiSpeak" checked="">الذكاء يرد بصوت</label><label><input type="checkbox" data-perm="camImport">نقل بالكاميرا من صورة</label><label><input type="checkbox" data-perm="camAI" checked="">قراءة الصورة بالذكاء Gemini</label><label><input type="checkbox" data-perm="previewItems" checked="">معاينة يوم الحركة</label><label><input type="checkbox" data-perm="previewAllItems" checked="">معاينة الخزنة</label><label><input type="checkbox" data-perm="nameSuggest" checked="">اقتراحات الأسماء والبنود من أول حرف</label><label><input type="checkbox" data-perm="saveAndNew" checked="">حفظ وجديد في الحركة</label><label><input type="checkbox" data-perm="useCalc" checked="">استخدام الآلة الحاسبة</label><label><input type="checkbox" data-perm="calcToMove" checked="">نقل نتيجة الحاسبة لحركة أو مبلغ</label><label><input type="checkbox" data-perm="wakeWord" checked="">المناداة بالاسم (ناديني)</label><label><input type="checkbox" data-perm="wakeName">تغيير اسم المناداة</label><label><input type="checkbox" data-perm="typedCommand" checked="">كتابة أمر وتنفيذه</label><label><input type="checkbox" data-perm="dictateKeyboard" checked="">الإملاء بمايك الكيبورد</label><label><input type="checkbox" data-perm="voiceReply" checked="">الرد الصوتي على الأوامر</label><label><input type="checkbox" data-perm="camGallery" checked="">اختيار صورة من المعرض للنقل</label><label><input type="checkbox" data-perm="camSelect" checked="">تعليم واختيار حركات الصورة</label><label><input type="checkbox" data-perm="camMorePic" checked="">إضافة صورة كمان في النقل</label><label><input type="checkbox" data-perm="camBoxPick" checked="">اختيار خزنة نزول حركات الصورة</label><label><input type="checkbox" data-perm="calcSci" checked="">الحاسبة العلمية</label><label><input type="checkbox" data-perm="calcMoney" checked="">حاسبة الفلوس والنسب والتقسيم</label><label><input type="checkbox" data-perm="calcCopy" checked="">نسخ نتيجة الحاسبة</label><label><input type="checkbox" data-perm="calcHistory" checked="">شوف تاريخ الحاسبة</label><label><input type="checkbox" data-perm="aiTyped" checked="">الكتابة للذكاء الاصطناعي</label><label><input type="checkbox" data-perm="aiChips" checked="">أزرار الذكاء السريعة</label><label><input type="checkbox" data-perm="viewDayInOut" checked="">شوف وارد ومنصرف اليوم فوق</label><label><input type="checkbox" data-perm="viewDayState" checked="">شوف حالة اليوم والتسوية</label><label><input type="checkbox" data-perm="previewRange" checked="">معاينة من يوم ليوم</label><label><input type="checkbox" data-perm="previewTotals" checked="">شوف إجماليات المعاينة</label><label><input type="checkbox" data-perm="resetColors">رجوع الألوان الأصلية</label><label><input type="checkbox" data-perm="deleteBgImage">حذف صورة الخلفية</label><label><input type="checkbox" data-perm="syncGenCode">توليد كود مزامنة قوي</label><label><input type="checkbox" data-perm="syncActivate">تفعيل المزامنة على الجهاز</label><label><input type="checkbox" data-perm="syncDeviceName">تغيير اسم الجهاز في المزامنة</label><label><input type="checkbox" data-perm="syncCfgEdit">تعديل بيانات Firebase وكود المزامنة</label><label><input type="checkbox" data-perm="autoCloudSend">إرسال النسخة الأوتوماتيك للكلاود</label><label><input type="checkbox" data-perm="snapNow">عمل نسخة تلقائية دلوقتي</label><label><input type="checkbox" data-perm="backupToDate">استرجاع البيانات لتاريخ محدد</label><label><input type="checkbox" data-perm="closeRestoredDay">قفل اليوم المستعاد</label><label><input type="checkbox" data-perm="factoryPinSet">ضبط رقم ضبط المصنع</label><label><input type="checkbox" data-perm="editLimits">تعديل حدود المبالغ وساعات الشغل</label><label><input type="checkbox" data-perm="editAllowedBoxes">تعديل الخزن المسموحة للمستخدم</label><label><input type="checkbox" data-perm="viewTransfers" checked="">شوف حركات التحويل في الجدول</label><label><input type="checkbox" data-perm="viewBoxEach" checked="">شوف رصيد كل خزنة لوحدها</label></div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">حدود المبالغ وساعات الشغل</div>
     <div class="muted">سيب الخانة فاضية لو مفيش حد. الحدود دي بتتطبق على الحركات الجديدة بس.</div>
     <div class="row">
-      <div class="field"><label for="limIn">أقصى وارد</label><input id="limIn" inputmode="decimal" placeholder="بدون حد"></div>
-      <div class="field"><label for="limOut">أقصى منصرف</label><input id="limOut" inputmode="decimal" placeholder="بدون حد"></div>
-      <div class="field"><label for="limTr">أقصى تحويل</label><input id="limTr" inputmode="decimal" placeholder="بدون حد"></div>
-      <div class="field"><label for="limDailyOut">أقصى منصرف في اليوم</label><input id="limDailyOut" inputmode="decimal" placeholder="بدون حد"></div>
-      <div class="field"><label for="limFrom">الشغل من ساعة</label><input id="limFrom" type="time"></div>
-      <div class="field"><label for="limTo">الشغل إلى ساعة</label><input id="limTo" type="time"></div>
+      <div class="field"><label for="limIn">أقصى وارد</label><input id="limIn" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
+      <div class="field"><label for="limOut">أقصى منصرف</label><input id="limOut" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
+      <div class="field"><label for="limTr">أقصى تحويل</label><input id="limTr" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
+      <div class="field"><label for="limDailyOut">أقصى منصرف في اليوم</label><input id="limDailyOut" inputmode="decimal" placeholder="بدون حد" disabled=""></div>
+      <div class="field"><label for="limFrom">الشغل من ساعة</label><input id="limFrom" type="time" disabled=""></div>
+      <div class="field"><label for="limTo">الشغل إلى ساعة</label><input id="limTo" type="time" disabled=""></div>
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my8xdnfx6n4u8f"><label><input type="checkbox" data-userbox="my8xdnfx6n4u8f" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my8yr0rdjxz40d" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my8yr0rdjxz40d" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
     </div>
     <div class="msg" id="userMsg"></div>
-    <div id="usersList"><div class="muted" style="margin-top:8px">ما فيش مستخدمين لسه</div></div>
+    <div id="usersList"></div>
   </div>
 
   <div id="secAdmin" style="display: none;">
@@ -1127,8 +1127,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="sub-h" style="margin-top:10px">⏪ استرجاع البيانات لتاريخ محدد</div>
     <div class="muted" style="margin-bottom:6px">البرنامج بيحفظ نسخة تلقائية كل يوم. اختار اليوم ويرجع البيانات زي ما كانت فيه.</div>
     <div class="row">
-      <div class="field"><label for="bkDate">التاريخ</label><input type="date" id="bkDate"></div>
-      <button type="button" id="btnBkDate">⏪ استرجاع لهذا التاريخ</button>
+      <div class="field"><label for="bkDate">التاريخ</label><input type="date" id="bkDate" disabled=""></div>
+      <button type="button" id="btnBkDate" style="display: none;">⏪ استرجاع لهذا التاريخ</button>
       <button type="button" class="ghost" data-bk="snapNow" style="display: none;">نسخة دلوقتي</button>
     </div>
     <div class="muted" style="margin:8px 0 4px">النسخ التلقائية المتاحة</div>
@@ -1146,7 +1146,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="msg" id="restoreMsg"></div>
     <div class="muted" style="margin:12px 0 8px">ضبط المصنع بيصفر البرنامج خالص: الحركات والخزن والحسابات والبنود والمستخدمين والألوان والرقم السري، ويرجع زي أول مرة. ما يقدرش يعمله غير المسؤول الأساسي، وبرقمين: رقم خاص بضبط المصنع وبعده رقم المسؤول.</div>
-    <div class="row"><div class="field"><label for="factoryPinSet" id="factoryPinSetLabel">اعمل رقم خاص بضبط المصنع</label><input id="factoryPinSet" type="password" inputmode="numeric" autocomplete="off" placeholder="4 إلى 6 أرقام"></div><button type="button" id="btnFactoryPinSet">حفظ رقم ضبط المصنع</button></div>
+    <div class="row"><div class="field"><label for="factoryPinSet" id="factoryPinSetLabel">اعمل رقم خاص بضبط المصنع</label><input id="factoryPinSet" type="password" inputmode="numeric" autocomplete="off" placeholder="4 إلى 6 أرقام" disabled=""></div><button type="button" id="btnFactoryPinSet" style="display: none;">حفظ رقم ضبط المصنع</button></div>
     <div class="msg" id="factoryPinMsg"></div>
     <button type="button" class="danger" id="btnFactory" style="margin-top:10px">ضبط مصنع</button>
     <div id="factoryStep1" style="display:none;margin-top:10px">
@@ -1159,16 +1159,16 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 20)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 22)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
-      <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
-      <div class="field"><label for="syncCode">كود المزامنة السري</label><input id="syncCode" placeholder="12 حرف على الأقل" autocomplete="off"></div>
-      <button type="button" class="ghost" id="btnSyncGen">توليد كود قوي</button>
+      <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
+      <div class="field"><label for="syncCode">كود المزامنة السري</label><input id="syncCode" placeholder="12 حرف على الأقل" autocomplete="off" disabled=""></div>
+      <button type="button" class="ghost" id="btnSyncGen" style="display: none;">توليد كود قوي</button>
     </div>
-    <div class="row"><textarea id="fbCfg" rows="3" placeholder="الصق بيانات Firebase هنا (firebaseConfig)" style="flex:1"></textarea></div>
+    <div class="row"><textarea id="fbCfg" rows="3" placeholder="الصق بيانات Firebase هنا (firebaseConfig)" style="flex:1" disabled=""></textarea></div>
     <div class="row">
-      <button type="button" id="btnSyncOn">☁️ تفعيل المزامنة على الجهاز ده</button>
+      <button type="button" id="btnSyncOn" style="display: none;">☁️ تفعيل المزامنة على الجهاز ده</button>
       <button type="button" id="btnSyncLink" style="display: none;">🔗 نسخ رابط ربط باقي الأجهزة</button>
       <button type="button" id="btnSyncQR" style="display: none;">📷 إظهار QR لربط جهاز تاني</button>
       <button type="button" class="ghost" id="btnSyncRules" style="display: none;">نسخ قواعد Firestore</button>
@@ -1197,10 +1197,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 
 <div id="autoBkBanner" style="display:none">
   <span>⏰ اتعملت النسخة الأوتوماتيك، ابعتها لجوجل وكل المواقع</span>
-  <button type="button" id="btnAutoCloud">☁️ إرسال لكل المواقع</button>
+  <button type="button" id="btnAutoCloud" style="display: none;">☁️ إرسال لكل المواقع</button>
   <button type="button" class="ghost" id="btnAutoHide">إخفاء</button>
 </div>
-<div id="closeBkModal" style="display: none;">
+<div id="closeBkModal" style="display:none">
   <div class="closebk-card">
     <div style="font-size:15px;font-weight:900;margin-bottom:6px">💾 حفظ نسخة احتياطية قبل القفل؟</div>
     <div class="muted" style="margin-bottom:12px">موافق: هيعمل نسخة كاملة ويقفل. رفض: هيقفل من غير نسخة.</div>
@@ -1219,25 +1219,25 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="row" style="align-items:center"><b style="flex:1">🤖 مساعد الذكاء الاصطناعي</b><button type="button" class="chip" id="aiClose">✖</button></div>
   <div id="aiOut">اسألني أو اديني أمر: رصيد، تحليل النهاردة، تحليل الأسبوع، أكتر حساب، تنبيهات، مقارنة بامبارح، مين عليه فلوس، أحمد دفع 500 احفظ.</div>
   <div class="row">
-    <button type="button" class="chip" data-ai="رصيد">الرصيد</button>
-    <button type="button" class="chip" data-ai="إجمالي النهاردة">إجمالي النهاردة</button>
-    <button type="button" class="chip" data-ai="آخر حركة">آخر حركة</button>
-    <button type="button" class="chip" data-ai="الأوامر">الأوامر</button>
-    <button type="button" class="chip" data-ai="نسخة احتياطية">نسخة احتياطية</button>
-    <button type="button" class="chip" data-ai="تحليل النهاردة">تحليل النهاردة</button>
-    <button type="button" class="chip" data-ai="تحليل الأسبوع">تحليل الأسبوع</button>
-    <button type="button" class="chip" data-ai="أكتر حساب">أكتر حساب</button>
-    <button type="button" class="chip" data-ai="أكبر حركة">أكبر حركة</button>
-    <button type="button" class="chip" data-ai="تنبيهات">تنبيهات</button>
-    <button type="button" class="chip" data-ai="قارن النهاردة بامبارح">مقارنة بامبارح</button>
-    <button type="button" class="chip" data-ai="مين عليه فلوس">مين عليه فلوس</button>
-    <button type="button" class="chip" data-ai="صلاحياتي">صلاحياتي</button>
+    <button type="button" class="chip" data-ai="رصيد" style="display: none;">الرصيد</button>
+    <button type="button" class="chip" data-ai="إجمالي النهاردة" style="display: none;">إجمالي النهاردة</button>
+    <button type="button" class="chip" data-ai="آخر حركة" style="display: none;">آخر حركة</button>
+    <button type="button" class="chip" data-ai="الأوامر" style="display: none;">الأوامر</button>
+    <button type="button" class="chip" data-ai="نسخة احتياطية" style="display: none;">نسخة احتياطية</button>
+    <button type="button" class="chip" data-ai="تحليل النهاردة" style="display: none;">تحليل النهاردة</button>
+    <button type="button" class="chip" data-ai="تحليل الأسبوع" style="display: none;">تحليل الأسبوع</button>
+    <button type="button" class="chip" data-ai="أكتر حساب" style="display: none;">أكتر حساب</button>
+    <button type="button" class="chip" data-ai="أكبر حركة" style="display: none;">أكبر حركة</button>
+    <button type="button" class="chip" data-ai="تنبيهات" style="display: none;">تنبيهات</button>
+    <button type="button" class="chip" data-ai="قارن النهاردة بامبارح" style="display: none;">مقارنة بامبارح</button>
+    <button type="button" class="chip" data-ai="مين عليه فلوس" style="display: none;">مين عليه فلوس</button>
+    <button type="button" class="chip" data-ai="صلاحياتي" style="display: none;">صلاحياتي</button>
   </div>
   <div class="row">
-    <input id="aiIn" placeholder="اكتب سؤالك أو أمرك هنا">
+    <input id="aiIn" placeholder="اكتب سؤالك أو أمرك هنا" style="display: none;">
     <button type="button" id="aiMic" title="اتكلم مع المساعد" style="display: none;">🎤</button>
     <button type="button" id="aiSpeakBtn" title="الرد بصوت" style="display: none;">🔊</button>
-    <button type="button" id="aiSend">إرسال</button>
+    <button type="button" id="aiSend" style="display: none;">إرسال</button>
   </div>
   <div class="row">
     <input id="aiKey" placeholder="مفتاح Gemini المجاني (اختياري لأسئلة عامة)" autocomplete="off" style="display: none;">
@@ -1276,8 +1276,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     ['viewGrandTotal','شوف إجمالي كل الخزن',1],['viewNotes','شوف ملاحظات الحركات',1],
     ['viewCreatedBy','شوف مين عمل الحركة',1],['viewEditedMark','شوف علامة المعدّلة',1],
     ['viewSettlement','شوف بند الرصيد السابق',1],['editSettlement','تعديل بند الرصيد السابق',0],
-    ['deleteSettlement','حذف بند الرصيد السابق',0],['duplicateMove','تكرار حركة',0],['reverseMove','عكس حركة',0],
-    ['syncSettings','إعداد المزامنة',0],['viewSyncStatus','شوف حالة المزامنة',1],
+    ['deleteSettlement','حذف بند الرصيد السابق',0],['syncSettings','إعداد المزامنة',0],['viewSyncStatus','شوف حالة المزامنة',1],
     ['bioSettings','تفعيل البصمة',0],['lockProgram','قفل البرنامج',1],
     ['searchAccounts','بحث في الحسابات والبنود',1],['viewAccountTotals','شوف صافي الحسابات',1],
     ['exportDay','تصدير حركات اليوم',0],['shareReport','مشاركة كشف أو تقرير',0],
@@ -1297,7 +1296,25 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     ['camImport','نقل بالكاميرا من صورة',0],['camAI','قراءة الصورة بالذكاء Gemini',1],
     ['previewItems','معاينة يوم الحركة',1],['previewAllItems','معاينة الخزنة',1],
     ['nameSuggest','اقتراحات الأسماء والبنود من أول حرف',1],['saveAndNew','حفظ وجديد في الحركة',1],
-    ['useCalc','استخدام الآلة الحاسبة',1],['calcToMove','نقل نتيجة الحاسبة لحركة أو مبلغ',1]
+    ['useCalc','استخدام الآلة الحاسبة',1],['calcToMove','نقل نتيجة الحاسبة لحركة أو مبلغ',1],
+    ['wakeWord','المناداة بالاسم (ناديني)',1],['wakeName','تغيير اسم المناداة',0],
+    ['typedCommand','كتابة أمر وتنفيذه',1],['dictateKeyboard','الإملاء بمايك الكيبورد',1],
+    ['voiceReply','الرد الصوتي على الأوامر',1],
+    ['camGallery','اختيار صورة من المعرض للنقل',1],['camSelect','تعليم واختيار حركات الصورة',1],
+    ['camMorePic','إضافة صورة كمان في النقل',1],['camBoxPick','اختيار خزنة نزول حركات الصورة',1],
+    ['calcSci','الحاسبة العلمية',1],['calcMoney','حاسبة الفلوس والنسب والتقسيم',1],
+    ['calcCopy','نسخ نتيجة الحاسبة',1],['calcHistory','شوف تاريخ الحاسبة',1],
+    ['aiTyped','الكتابة للذكاء الاصطناعي',1],['aiChips','أزرار الذكاء السريعة',1],
+    ['viewDayInOut','شوف وارد ومنصرف اليوم فوق',1],['viewDayState','شوف حالة اليوم والتسوية',1],
+    ['previewRange','معاينة من يوم ليوم',1],['previewTotals','شوف إجماليات المعاينة',1],
+    ['resetColors','رجوع الألوان الأصلية',0],['deleteBgImage','حذف صورة الخلفية',0],
+    ['syncGenCode','توليد كود مزامنة قوي',0],['syncActivate','تفعيل المزامنة على الجهاز',0],
+    ['syncDeviceName','تغيير اسم الجهاز في المزامنة',0],['syncCfgEdit','تعديل بيانات Firebase وكود المزامنة',0],
+    ['autoCloudSend','إرسال النسخة الأوتوماتيك للكلاود',0],['snapNow','عمل نسخة تلقائية دلوقتي',0],
+    ['backupToDate','استرجاع البيانات لتاريخ محدد',0],['closeRestoredDay','قفل اليوم المستعاد',0],
+    ['factoryPinSet','ضبط رقم ضبط المصنع',0],
+    ['editLimits','تعديل حدود المبالغ وساعات الشغل',0],['editAllowedBoxes','تعديل الخزن المسموحة للمستخدم',0],
+    ['viewTransfers','شوف حركات التحويل في الجدول',1],['viewBoxEach','شوف رصيد كل خزنة لوحدها',1]
   ];
   var S={boxes:[],accounts:[],items:[],moves:[],users:[]}, theme=Object.assign({},DEFAULT_THEME);
   var db=null, useDb=false, adminHash=null, factoryHash=null, isAdmin=false, currentUser=null;
@@ -1703,7 +1720,42 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       else ok=perm('makeBackup');
       b.style.display=ok?'':'none';
     });
-    $('btnCloseRestore').style.display=reopenedDay?'':'none';
+    if($('wakeToggle')) $('wakeToggle').style.display=perm('wakeWord')?'':'none';
+    if($('wakeName')){ $('wakeName').style.display=perm('wakeWord')?'':'none'; $('wakeName').disabled=!perm('wakeName'); }
+    if($('vText')) $('vText').style.display=perm('typedCommand')?'':'none';
+    if($('vGo')) $('vGo').style.display=perm('typedCommand')?'':'none';
+    if($('vDictate')) $('vDictate').style.display=perm('dictateKeyboard')?'':'none';
+    if($('btnCamGallery')) $('btnCamGallery').style.display=perm('camGallery')?'':'none';
+    ['camAll','camNone','camInOnly','camOutOnly'].forEach(function(id){ if($(id)) $(id).style.display=perm('camSelect')?'':'none'; });
+    if($('camMore')) $('camMore').style.display=perm('camMorePic')?'':'none';
+    if($('camBox')) $('camBox').disabled=!perm('camBoxPick');
+    document.querySelectorAll('[data-calctab="sci"]').forEach(function(b){ b.style.display=perm('calcSci')?'':'none'; });
+    document.querySelectorAll('[data-calctab="money"]').forEach(function(b){ b.style.display=perm('calcMoney')?'':'none'; });
+    if($('calcCopy')) $('calcCopy').style.display=perm('calcCopy')?'':'none';
+    if($('calcHist')) $('calcHist').style.display=perm('calcHistory')?'':'none';
+    if($('aiIn')) $('aiIn').style.display=perm('aiTyped')?'':'none';
+    if($('aiSend')) $('aiSend').style.display=perm('aiTyped')?'':'none';
+    document.querySelectorAll('[data-ai]').forEach(function(b){ b.style.display=perm('aiChips')?'':'none'; });
+    if($('dayStats')) $('dayStats').style.display=perm('viewDayInOut')?'':'none';
+    if($('dayState')) $('dayState').style.display=perm('viewDayState')?'':'none';
+    if($('prevTo')&&$('prevTo').closest('.field')) $('prevTo').closest('.field').style.display=perm('previewRange')?'':'none';
+    if($('prevTotals')) $('prevTotals').style.display=perm('previewTotals')?'':'none';
+    if($('btnThemeReset')) $('btnThemeReset').disabled=!perm('changeColors')&&!perm('resetColors');
+    ['thDayImgDel','thNightImgDel'].forEach(function(id){ if($(id)) $(id).disabled=!perm('bgImage')&&!perm('deleteBgImage'); });
+    if($('btnSyncGen')) $('btnSyncGen').style.display=perm('syncGenCode')?'':'none';
+    if($('btnSyncOn')) $('btnSyncOn').style.display=perm('syncActivate')?'':'none';
+    if($('syncDeviceName')) $('syncDeviceName').disabled=!perm('syncDeviceName');
+    ['syncCode','fbCfg'].forEach(function(id){ if($(id)) $(id).disabled=!perm('syncCfgEdit'); });
+    if($('btnAutoCloud')) $('btnAutoCloud').style.display=perm('autoCloudSend')?'':'none';
+    document.querySelectorAll('[data-bk="snapNow"]').forEach(function(b){ b.style.display=perm('snapNow')?'':'none'; });
+    if($('btnBkDate')) $('btnBkDate').style.display=perm('backupToDate')?'':'none';
+    if($('bkDate')) $('bkDate').disabled=!perm('backupToDate');
+    if($('btnFactoryPinSet')) $('btnFactoryPinSet').style.display=perm('factoryPinSet')?'':'none';
+    if($('factoryPinSet')) $('factoryPinSet').disabled=!perm('factoryPinSet');
+    ['limIn','limOut','limTr','limDailyOut','limFrom','limTo'].forEach(function(id){ if($(id)) $(id).disabled=!perm('editLimits'); });
+    if($('userBoxes')) $('userBoxes').style.pointerEvents=perm('editAllowedBoxes')?'':'none';
+    if($('boxes')) $('boxes').style.display=perm('viewBoxEach')?'':'none';
+    $('btnCloseRestore').style.display=(reopenedDay&&perm('closeRestoredDay'))?'':'none';
     if(reopenedDay&&document.activeElement!==$('restoreDate')) $('restoreDate').value=reopenedDay;
   }
 
@@ -1879,7 +1931,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       var ctl=(perm('editColumns')&&window.__selCol===k)?'<div class="colctl"><button type="button" data-colmove="'+k+'" data-dir="-1" title="نقل يمين">▶</button><button type="button" data-colw="'+k+'" data-dir="-1" title="تصغير الخانة">−</button><button type="button" data-colw="'+k+'" data-dir="1" title="تكبير الخانة">+</button><button type="button" data-colmove="'+k+'" data-dir="1" title="نقل شمال">◀</button></div>':'';
       return '<th draggable="true" data-col="'+k+'">'+COLS[k]+ctl+'</th>';
     }).join('')+'<th>إجراء</th>';
-    var q=norm(($('searchIn')||{}).value||''); var view=q?list.filter(function(m){ return norm((m.account||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '+m.amount).indexOf(q)>=0; }):list;
+    var q=norm(($('searchIn')||{}).value||''); var view=(perm('viewTransfers')?list:list.filter(function(m){return !m.transferId;})); view=q?view.filter(function(m){ return norm((m.account||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '+m.amount).indexOf(q)>=0; }):list;
     $('dayRows').innerHTML=view.map(function(m){
       var b=bal[m.id]||{after:0};
       var cells=cols.map(function(k){
@@ -2377,7 +2429,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var out={type:r.type==='in'?'in':'out',amount:Math.round(amt*100)/100,
       account:String(r.account||'').trim(),item:String(r.item||'').trim(),
       note:String(r.note||'').trim(),date:date,time:/^\d{1,2}:\d{2}$/.test(r.time||'')?r.time:'',
-      box:String(r.box||'').trim(),conf:r.confidence||'',checked:true,dup:false};
+      box:String(r.box||'').trim(),boxId:'',conf:r.confidence||'',checked:true,dup:false};
+    if(out.box){ var bx=visibleBoxes().find(function(b){ var bn=norm(b.name),on=norm(out.box); return bn===on||bn.indexOf(on)>=0||on.indexOf(bn)>=0; }); if(bx) out.boxId=bx.id; }
     if(!out.account&&!out.item) out.item=out.type==='in'?'وارد من صورة':'منصرف من صورة';
     out.dup=camIsDup(out);
     if(out.dup) out.checked=false;
@@ -2388,7 +2441,6 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var added=0, skipped=0;
     (list||[]).forEach(function(r){
       var n=camNormalize(r); if(!n){ skipped++; return; }
-      if(camRows.some(function(x){return camKey(x)===camKey(n);})) { skipped++; return; }
       camRows.push(n); added++;
     });
     return {added:added,skipped:skipped};
@@ -2415,16 +2467,22 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function camGemini(dataUrl){
     var key=''; try{ key=localStorage.getItem(LSK+'aiKey')||''; }catch(e){}
     if(!key||!perm('camAI')) return Promise.resolve(null);
-    var prompt='الصورة دي شاشة "حركة الخزينة" من برنامج حسابات، متصورة من شاشة كمبيوتر. '+
-      'اقرا كل صفوف الحركات اللي في الجدول بس. الأعمدة غالبًا: الخزينة، التاريخ، وارد، منصرف، الحساب، بند المصروف/الإيراد، ملاحظات، وأحيانًا الوقت والقيمة ورقم الحركة والرصيد. '+
-      'لو المبلغ في عمود وارد يبقى type=in، ولو في عمود منصرف يبقى type=out. '+
-      'تجاهل صفوف الإجمالي والصف الأخضر بتاع الرصيد السابق أو الإجمالي، وتجاهل عناوين الأعمدة وأزرار الشاشة. '+
-      'لو نفس الحركة مكررة في الصورة اكتبها مرة واحدة. الأرقام ممكن تكون عربي ١٢٣ أو إنجليزي، حولها لأرقام إنجليزية من غير فواصل. '+
-      'التاريخ حوله YYYY-MM-DD. لو مش شايف قيمة سيبها فاضية وما تخترعش. '+
-      'رجّع JSON بس بالشكل ده: {"date":"YYYY-MM-DD","totals":{"in":0,"out":0,"net":0,"balance":0},'+
-      '"rows":[{"type":"in","amount":0,"account":"","item":"","note":"","date":"YYYY-MM-DD","time":"HH:MM","box":"","confidence":"high"}]} '+
-      'totals من أعلى الشاشة لو باينة: صافي حركة الخزينة ورصيد الخزينة.';
-    return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),{
+    var knownBoxes=visibleBoxes().map(function(b){return b.name;}).join('، ');
+    var knownAcc=(S.accounts||[]).map(function(a){return a.name||a;}).slice(0,120).join('، ');
+    var knownItems=(S.items||[]).map(function(a){return a.name||a;}).slice(0,80).join('، ');
+    var prompt='الصورة دي يا إما شاشة برنامج حسابات، يا إما صفحة كشكول مكتوبة بخط اليد بالعربي. حدد النوع واقرا كل سطر حركة في الصفحة من فوق لتحت، سطر سطر، وما تسيبش أي سطر فيه مبلغ. '+
+      'في الكشكول الشكل غالبًا: على اليمين علامة صح (تجاهلها)، وبعدها عمود المبلغ، وبعده اسم الحساب أو البند، وعلى الشمال اسم الخزنة أو ملاحظة (زي شاهين، فودافون خالد، علي، علاء). حط اسم الخزنة المكتوب على الشمال في box، وأي كلام زيادة في note. '+
+      'التاريخ مكتوب فوق الصفحة غالبًا بأرقام عربية (٢٠٢٦/١٢/٢٩) وينطبق على كل السطور، حوله YYYY-MM-DD وحطه في date وفي كل سطر. تجاهل البسملة واسم اليوم وعناوين الأعمدة والإجماليات. '+
+      'الأرقام ممكن تكون عربية ١٢٣ أو إنجليزية، والنقطة أو الدايرة الصغيرة بعد الرقم في خط اليد معناها صفر (٥.. يعني 500). حول المبلغ لرقم إنجليزي من غير فواصل. '+
+      'النوع: لو مكتوب منصرف أو مصروف في السطر يبقى type=out، ولو وارد يبقى in، ولو مش مكتوب خليه in. في الشاشة: المبلغ في عمود وارد يبقى in وفي عمود منصرف يبقى out. '+
+      'لو نفس الاسم أو نفس المبلغ اتكرر في كذا سطر اكتب كل سطر لوحده زي ما هو، ما تجمعش وما تحذفش المكرر. السطر المشطوب عليه بخط اكتبه برضه بس confidence=low. '+
+      'قارن الأسماء اللي تقراها بالأسماء المعروفة دي ولو الاسم المكتوب قريب من اسم معروف اكتبه بصيغة الاسم المعروف: الخزن: '+knownBoxes+'. الحسابات: '+knownAcc+'. البنود: '+knownItems+'. '+
+      'لو كلمة مش واضحة اكتب أقرب قراءة وحط confidence=low، وما تخترعش مبلغ مش باين. '+
+      'رجّع JSON بس: {"date":"YYYY-MM-DD","totals":{"in":0,"out":0,"net":0,"balance":0},'+
+      '"rows":[{"type":"in","amount":0,"account":"","item":"","note":"","date":"YYYY-MM-DD","time":"","box":"","confidence":"high"}]}';
+    var models=['gemini-2.5-flash','gemini-2.0-flash'];
+    function tryModel(mi){
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+models[mi]+':generateContent?key='+encodeURIComponent(key),{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:dataUrl.split(',')[1]}}]}],
         generationConfig:{temperature:0,responseMimeType:'application/json'}})
@@ -2432,7 +2490,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       var txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts.map(function(x){return x.text||'';}).join('');
       if(!txt){ camLog('Gemini: '+JSON.stringify(j&&j.error&&j.error.message||'ما ردش').slice(0,200)); return null; }
       return JSON.parse(txt.replace(/^```json|^```|```$/g,'').trim());
-    });
+    }).catch(function(e){ if(mi+1<models.length) return tryModel(mi+1); throw e; });
+    }
+    return tryModel(0);
   }
 
   var camLastRaw='';
@@ -2574,7 +2634,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
         '</div><div class="grid2">'+
         '<input type="text" placeholder="الحساب" data-camf="account" data-i="'+i+'" value="'+esc(r.account)+'">'+
         '<input type="text" placeholder="البند" data-camf="item" data-i="'+i+'" value="'+esc(r.item)+'">'+
-        '<input class="full" type="text" placeholder="ملاحظة" data-camf="note" data-i="'+i+'" value="'+esc(r.note)+'">'+
+        '<input type="text" placeholder="ملاحظة" data-camf="note" data-i="'+i+'" value="'+esc(r.note)+'">'+
+        '<select data-camf="boxId" data-i="'+i+'"><option value="">الخزنة: '+(r.box?esc(r.box):'المختارة فوق')+'</option>'+
+        visibleBoxes().map(function(b){return '<option value="'+esc(b.id)+'"'+(r.boxId===b.id?' selected':'')+'>'+esc(b.name)+'</option>';}).join('')+'</select>'+
         '</div></div>';
     }).join('')||'<div class="muted" style="margin-top:10px">ما لقيتش حركات في الصورة. قرّب الكاميرا من الجدول وصوّر تاني.</div>';
     camSummary();
@@ -2597,7 +2659,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     camMsg('بقرأ الصورة… استنى ثواني',true);
     var chain=Promise.resolve(), total={added:0,skipped:0};
     Array.prototype.forEach.call(files,function(f){
-      chain=chain.then(function(){ return camResize(f); }).then(function(dataUrl){
+      chain=chain.then(function(){ return camResize(f,3000,0.92); }).then(function(dataUrl){
         return camGemini(dataUrl).catch(function(){ return null; }).then(function(res){
           if(res&&res.rows&&res.rows.length) return res;
           camMsg('بقرأ الصورة بمحرك قراءة الجداول…',true);
@@ -2653,7 +2715,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
         var dp=r.date.split('-'), tp=(r.time||'').split(':');
         var ts=new Date(+dp[0],+dp[1]-1,+dp[2],tp[0]?+tp[0]:12,tp[1]?+tp[1]:0,idx).getTime();
         if(!r.time) ts=dayStart(r.date)+(idx+1)*60000;
-        return put('moves',{id:genId(),boxId:boxId,type:r.type,amount:r.amount,account:r.account,item:r.item,
+        return put('moves',{id:genId(),boxId:(r.boxId&&canUseBox(r.boxId))?r.boxId:boxId,type:r.type,amount:r.amount,account:r.account,item:r.item,
           note:r.note,ts:ts,date:r.date,time:timeStr(ts),source:'photo',
           createdById:currentUser.id,createdByName:currentUser.name}).then(function(){ done++; });
       });
@@ -3178,7 +3240,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function speakShort(txt){
     try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){}
     try{
-      if(typeof speechSynthesis!=='undefined'&&perm('aiSpeak')){
+      if(typeof speechSynthesis!=='undefined'&&perm('voiceReply')){
         speechSynthesis.cancel();
         var u=new SpeechSynthesisUtterance(txt); u.lang='ar-EG'; u.rate=1.05;
         var vs=speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang);});
@@ -3646,7 +3708,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     setMsg('themeMsg','اتحفظت ألوان النهار والليل',true);
   });
   $('btnThemeReset').addEventListener('click',function(){
-    if(!perm('changeColors')) return setMsg('themeMsg','ما عندكش صلاحية تغيير الألوان',false);
+    if(!perm('changeColors')&&!perm('resetColors')) return setMsg('themeMsg','ما عندكش صلاحية تغيير الألوان',false);
     storeTheme(Object.assign({},DEFAULT_THEME)); setMsg('themeMsg','رجعت ألوان النهار والليل الأصلية',true);
   });
   $('btnBox').addEventListener('click',function(){
@@ -4612,7 +4674,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   }
   window.addEventListener('online',function(){ if(syncRoom) syncTouch(null); });
   window.addEventListener('offline',function(){ syncStatus('📴 مفيش نت، شغال على الجهاز وهيتزامن لوحده لما النت يرجع',false); });
-  if($('btnSyncGen')) $('btnSyncGen').addEventListener('click',function(){
+  if($('btnSyncGen')) $('btnSyncGen').addEventListener('click',function(){ if(!perm('syncGenCode')) return syncStatus('ما عندكش صلاحية توليد كود المزامنة',false);
     var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', code='khazina-';
     var arr=new Uint32Array(20);
     if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(arr);
@@ -4621,7 +4683,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     syncStatus('اتعمل كود مزامنة قوي. فعّل المزامنة وبعدين انسخ رابط الربط لباقي الأجهزة');
   });
   if($('btnSyncOn')) $('btnSyncOn').addEventListener('click',function(){
-    if(!isAdmin) return syncStatus('تفعيل المزامنة للمسؤول بس',false);
+    if(!perm('syncActivate')) return syncStatus('ما عندكش صلاحية تفعيل المزامنة',false);
     var setup=currentSyncSetup(), code=setup.code, cfg=setup.cfg;
     if(code.length<12) return syncStatus('كود المزامنة لازم 12 حرف على الأقل، دوس "توليد كود قوي" وخليه هو نفسه على كل الأجهزة',false);
     if(!cfg) return syncStatus('الصق بيانات Firebase كاملة (firebaseConfig) زي ما هي من الموقع',false);
@@ -4657,8 +4719,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=20#join='+setup.code
-      : base+'?v=20#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=22#join='+setup.code
+      : base+'?v=22#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
