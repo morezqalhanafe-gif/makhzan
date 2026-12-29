@@ -365,6 +365,9 @@ td[data-label="إجراء"] button{min-height:30px;padding:4px 10px;font-size:12
 #dayTable th,#dayTable td{padding-top:var(--rowPad)!important;padding-bottom:var(--rowPad)!important}
 #dayTable td[data-label="إجراء"] .row{gap:calc(var(--rowPad)*.75)!important}
 #dayTable td[data-label="إجراء"] button{min-height:calc(24px + var(--rowPad));padding-top:calc(var(--rowPad)/2);padding-bottom:calc(var(--rowPad)/2)}
+#dayTable tr.prevbal td{background:#22a85c;color:#fff;font-weight:900}
+#dayTable tr.prevbal .in-t,#dayTable tr.prevbal .out-t{color:#fff}
+#dayTable tfoot td{background:var(--thead);font-weight:900;border-top:2px solid var(--line)}
 .rowpadbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:800;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rowpadbar>span{font-size:13px!important;white-space:nowrap}
 .rowpadbar input[type=range]{flex:1;min-width:60px;accent-color:#35c48d}
@@ -714,9 +717,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">7:11 مساءً</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">7:56 مساءً</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my90d2vhmslayv">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -754,7 +757,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <table id="dayTable" style="width: 883px;">
         <colgroup id="colGroup"><col style="width:105px"><col style="width:95px"><col style="width:85px"><col style="width:85px"><col style="width:95px"><col style="width:95px"><col style="width:85px"><col style="width:120px"><col style="width:118px"></colgroup>
         <thead><tr id="colHead"><th draggable="true" data-col="time">الوقت</th><th draggable="true" data-col="date">التاريخ</th><th draggable="true" data-col="in">وارد</th><th draggable="true" data-col="out">منصرف</th><th draggable="true" data-col="box">الخزنة</th><th draggable="true" data-col="acc">الحساب</th><th draggable="true" data-col="item">البند</th><th draggable="true" data-col="note">الملاحظة</th><th>إجراء</th></tr></thead>
-        <tbody id="dayRows"><tr><td data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr></tbody>
+        <tbody id="dayRows"><tr><td colspan="9" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr></tbody>
         <tfoot id="dayFoot"></tfoot>
       </table>
     </div>
@@ -802,9 +805,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -984,7 +987,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8yr0rdjxz40d&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8yr0rdjxz40d">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my90d2vhmslayv&quot;&gt;الخزينة&lt;/option&gt;"><option value="my90d2vhmslayv">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -1033,7 +1036,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my8yr0rdjxz40d" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my8yr0rdjxz40d" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my90d2vhmslayv" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my90d2vhmslayv" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1159,7 +1162,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 22)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 24)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
@@ -1919,11 +1922,19 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var list=S.moves.filter(function(m){return m.ts>=rs&&m.ts<re2;}).sort(function(a,b){return a.ts-b.ts||((b.settlement?1:0)-(a.settlement?1:0))||String(a.id).localeCompare(String(b.id));}).filter(function(m){ return canUseBox(m.boxId)&&(!fb||m.boxId===fb)&&(perm('viewSettlement')||!m.settlement); });
     var tin=0, tout=0;
     list.forEach(function(m){ if(m.settlement) return; if(m.type==='in') tin+=m.amount; else tout+=m.amount; });
+    var realList=list.filter(function(m){return !m.settlement;});
+    var scopeIds=fb?[fb]:visibleBoxes().map(function(b){return b.id;});
+    var prevBal=0;
+    scopeIds.forEach(function(id){ var v=0;
+      S.moves.filter(function(m){return m.boxId===id&&m.ts<rs;}).sort(function(a,b){return a.ts-b.ts;}).forEach(function(m){ if(m.settlement)v=0; v+=m.type==='in'?+m.amount:-m.amount; });
+      prevBal+=v; });
+    prevBal=Math.round(prevBal*100)/100;
+    var closeBal=Math.round((prevBal+tin-tout)*100)/100;
     $('dayIn').textContent=fmt(tin); $('dayOut').textContent=fmt(tout);
     var isReopened=key===keyTo&&!isToday&&key===reopenedDay;
     $('dayState').textContent=isToday?'مفتوحة · التسوية والترحيل 12 بالليل':(isReopened?'مستعاد · مفتوح للتعديل والإضافة':(key!==keyTo?'فترة من '+key+' إلى '+keyTo:'مقفولة'));
     $('dayState').className='pill '+((isToday||isReopened)?'open':'state');
-    $('dayInfo').textContent=(isToday?'يوم النهارده':(key===keyTo?'يوم '+key:'من '+key+' إلى '+keyTo))+' · '+(fb?boxName(fb):'كل الخزن')+' · '+list.length+' حركة';
+    $('dayInfo').textContent=(isToday?'يوم النهارده':(key===keyTo?'يوم '+key:'من '+key+' إلى '+keyTo))+' · '+(fb?boxName(fb):'كل الخزن')+' · '+realList.length+' حركة';
     var cols=colOrder.filter(function(k){ return k!=='bal'||perm('viewBalances'); });
     $('colGroup').innerHTML=cols.map(function(k){return '<col style="width:'+colWidths[k]+'px">';}).join('')+'<col style="width:118px">';
     $('dayTable').style.width=(cols.reduce(function(s,k){return s+colWidths[k];},0)+118)+'px';
@@ -1931,8 +1942,27 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       var ctl=(perm('editColumns')&&window.__selCol===k)?'<div class="colctl"><button type="button" data-colmove="'+k+'" data-dir="-1" title="نقل يمين">▶</button><button type="button" data-colw="'+k+'" data-dir="-1" title="تصغير الخانة">−</button><button type="button" data-colw="'+k+'" data-dir="1" title="تكبير الخانة">+</button><button type="button" data-colmove="'+k+'" data-dir="1" title="نقل شمال">◀</button></div>':'';
       return '<th draggable="true" data-col="'+k+'">'+COLS[k]+ctl+'</th>';
     }).join('')+'<th>إجراء</th>';
-    var q=norm(($('searchIn')||{}).value||''); var view=(perm('viewTransfers')?list:list.filter(function(m){return !m.transferId;})); view=q?view.filter(function(m){ return norm((m.account||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '+m.amount).indexOf(q)>=0; }):list;
-    $('dayRows').innerHTML=view.map(function(m){
+    var q=norm(($('searchIn')||{}).value||''); var view=(perm('viewTransfers')?list:list.filter(function(m){return !m.transferId;})).filter(function(m){return !m.settlement;}); view=q?view.filter(function(m){ return norm((m.account||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '+m.amount).indexOf(q)>=0; }):view;
+    var settleMoves=list.filter(function(m){return m.settlement;});
+    var prevRow='';
+    if(!q&&perm('viewSettlement')&&perm('viewBalances')&&(prevBal!==0||settleMoves.length)){
+      var pCells=cols.map(function(k){
+        if(k==='date') return '<td data-label="التاريخ" class="num">'+esc(dayKey(rs-1))+'</td>';
+        if(k==='in') return prevBal>0?'<td data-label="وارد"><span class="num">'+fmt(prevBal)+'</span></td>':'<td data-label="وارد" class="empty"></td>';
+        if(k==='out') return prevBal<0?'<td data-label="منصرف"><span class="num">'+fmt(-prevBal)+'</span></td>':'<td data-label="منصرف" class="empty"></td>';
+        if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num">'+fmt(prevBal)+'</td>';
+        if(k==='box') return '<td data-label="الخزنة">'+esc(fb?boxName(fb):'كل الخزن')+'</td>';
+        if(k==='acc') return '<td data-label="الحساب">رصيد سابق</td>';
+        if(k==='note') return '<td data-label="الملاحظة">'+(key===keyTo?'رصيد أول اليوم':'رصيد قبل الفترة')+'</td>';
+        return '<td class="empty"></td>';
+      }).join('');
+      var pAct='';
+      if(settleMoves.length===1){ var sm=settleMoves[0];
+        if(canEdit(sm)) pAct+='<button type="button" class="ghost small" data-act="edit" data-id="'+esc(sm.id)+'">تعديل</button> ';
+        if(canDelete(sm)) pAct+='<button type="button" class="small danger" data-act="del" data-id="'+esc(sm.id)+'">'+(pendingDel===sm.id?'تأكيد الحذف':'حذف')+'</button> '; }
+      prevRow='<tr class="prevbal">'+pCells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+pAct+'</span></td></tr>';
+    }
+    $('dayRows').innerHTML=prevRow+(view.map(function(m){
       var b=bal[m.id]||{after:0};
       var cells=cols.map(function(k){
         if(k==='time') return '<td data-label="الوقت" class="num"><span class="cell">'+esc(timeStr(m.ts))+'</span></td>';
@@ -1952,8 +1982,19 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       if(canDelete(m)) act+='<button type="button" class="small danger" data-act="del" data-id="'+esc(m.id)+'">'+(pendingDel===m.id?'تأكيد الحذف':'حذف')+'</button> ';
       if(!canEdit(m)&&!canDelete(m)) act+='<span class="muted">'+(m.transferId?'تحويل':'مقفولة')+'</span>';
       return '<tr>'+cells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+act+'</span></td></tr>';
-    }).join('')||'<tr><td data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr>';
-    $('dayFoot').innerHTML=list.length&&perm('viewBalances')?'<tr><td data-label="الإجمالي">وارد '+fmt(tin)+' · منصرف '+fmt(tout)+' · الصافي '+fmt(tin-tout)+'</td></tr>':'';
+    }).join('')||(prevRow?'':'<tr><td colspan="'+(cols.length+1)+'" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr>'));
+    var fIn=tin, fOut=tout;
+    if(q){ fIn=0; fOut=0; view.forEach(function(m){ if(m.type==='in')fIn+=+m.amount; else fOut+=+m.amount; }); }
+    $('dayFoot').innerHTML=(perm('viewTotals')&&(realList.length||prevBal!==0))?'<tr>'+cols.map(function(k){
+      if(k==='date') return '<td data-label="التاريخ" class="num">'+esc(keyTo)+'</td>';
+      if(k==='in') return '<td data-label="وارد"><span class="in-t num">'+fmt(fIn)+'</span></td>';
+      if(k==='out') return '<td data-label="منصرف"><span class="out-t num">'+fmt(fOut)+'</span></td>';
+      if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num">'+fmt(q?fIn-fOut:closeBal)+'</td>';
+      if(k==='box') return '<td data-label="الخزنة">'+esc(fb?boxName(fb):'كل الخزن')+'</td>';
+      if(k==='acc') return '<td data-label="الحساب">'+(q?'إجمالي البحث':'الإجمالي')+'</td>';
+      if(k==='note') return '<td data-label="الملاحظة">الصافي '+fmt(fIn-fOut)+'</td>';
+      return '<td class="empty"></td>';
+    }).join('')+'<td data-label="إجراء"></td></tr>':'';
   }
   function renderClock(){
     $('nowClock').textContent=timeStr(Date.now());
@@ -2423,7 +2464,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       norm(accOf(m))===norm(r.account||'')&&norm(m.item||'')===norm(r.item||''); });
   }
   function camNormalize(r){
-    var amt=parseFloat(normDigits(String(r.amount==null?'':r.amount)).replace(/,/g,''));
+    var amt=parseFloat(normDigits(String(r.amount==null?'':r.amount)).replace(/٬/g,'').replace(/٫/g,'.').replace(/,/g,''));
     if(!(amt>0)) return null;
     var date=/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:($('dayPick').value||todayKey());
     var out={type:r.type==='in'?'in':'out',amount:Math.round(amt*100)/100,
@@ -2477,6 +2518,13 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       'النوع: لو مكتوب منصرف أو مصروف في السطر يبقى type=out، ولو وارد يبقى in، ولو مش مكتوب خليه in. في الشاشة: المبلغ في عمود وارد يبقى in وفي عمود منصرف يبقى out. '+
       'لو نفس الاسم أو نفس المبلغ اتكرر في كذا سطر اكتب كل سطر لوحده زي ما هو، ما تجمعش وما تحذفش المكرر. السطر المشطوب عليه بخط اكتبه برضه بس confidence=low. '+
       'قارن الأسماء اللي تقراها بالأسماء المعروفة دي ولو الاسم المكتوب قريب من اسم معروف اكتبه بصيغة الاسم المعروف: الخزن: '+knownBoxes+'. الحسابات: '+knownAcc+'. البنود: '+knownItems+'. '+
+      'لو الصورة شاشة "حركة الخزينة" فالأعمدة من اليمين: الحركة (قبض أو صرف أو رصيد سابق)، التاريخ، الوقت، وارد، منصرف، الرصيد، الحساب، بند المصروف/الإيراد، ملاحظات. '+
+      'قبض يعني type=in والمبلغ من عمود وارد، وصرف يعني type=out والمبلغ من عمود منصرف. عمود الرصيد ده رصيد ماشي بعد كل حركة، تجاهله وما تاخدش منه مبالغ. '+
+      'عمود ملاحظات في الشاشة دي مكتوب فيه اسم الخزنة غالبًا (فودافون خالد، بنك، شاهين، علي) حطه في box. '+
+      'الصف الأخضر اللي فوق ده رصيد سابق تجاهله، وصف الإجمالي اللي تحت الجدول تجاهله كحركة بس خد منه totals: مجموع وارد ومجموع منصرف، والمربع الأصفر اللي فوق على الشمال مكتوب فيه صافي حركة الخزينة للفترة حطه totals.net. '+
+      'قبل ما ترجع، اجمع مبالغ الوارد اللي قريتها وقارنها بمجموع وارد اللي تحت الجدول، واعمل نفس الحاجة في المنصرف، ولو في فرق راجع قراءة الأرقام سطر سطر لحد ما يطابقوا. '+
+      'التاريخ في الشاشة شكله الثلاثاء ٢٩/١٢/٢٠٢٦ حوله YYYY-MM-DD، والوقت شكله ١٠:١١ ص أو م حوله HH:MM بنظام 24 ساعة. '+
+      'الأرقام في الشاشة عربية وبينها فاصلة آلاف (٩٬٤٨٠ يعني 9480) شيل الفاصلة. '+
       'لو كلمة مش واضحة اكتب أقرب قراءة وحط confidence=low، وما تخترعش مبلغ مش باين. '+
       'رجّع JSON بس: {"date":"YYYY-MM-DD","totals":{"in":0,"out":0,"net":0,"balance":0},'+
       '"rows":[{"type":"in","amount":0,"account":"","item":"","note":"","date":"YYYY-MM-DD","time":"","box":"","confidence":"high"}]}';
@@ -2498,7 +2546,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   var camLastRaw='';
   function camLog(m){ if(m&&camLastRaw.indexOf(m)<0) camLastRaw+=(camLastRaw?'\n':'')+m; }
   function camNum(s){
-    var v=parseFloat(normDigits(String(s||'')).replace(/[^\d.,]/g,'').replace(/,/g,''));
+    var v=parseFloat(normDigits(String(s||'')).replace(/٬/g,'').replace(/٫/g,'.').replace(/[^\d.,]/g,'').replace(/,/g,''));
     return isNaN(v)?null:v;
   }
   function camParseOverlay(ov,rawText){
@@ -4719,8 +4767,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=22#join='+setup.code
-      : base+'?v=22#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=24#join='+setup.code
+      : base+'?v=24#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
