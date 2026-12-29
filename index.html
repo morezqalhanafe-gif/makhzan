@@ -59,8 +59,8 @@
 </script>
 <meta name="description" content="برنامج خزينة بالعربي يعمل على الآيفون والأندرويد والكمبيوتر. وارد ومنصرف وتحويل، شاشة قفل، مستخدمين بصلاحيات، وتثبيت خزنة.">
 <style>
-:root{color-scheme:light;--in:#e07ea5;--out:#9a9cda;--in-tx:#c94f82;--out-tx:#5f63c8;--tr:#ffd21f;--bg:#f5f6fa;--ink:#111318;--card:#ffffff;--muted:#6b7080;--line:#e6e8ef;--field:#f3f4f8;--field-focus:#ffffff;--soft:#eef0f5;--soft2:#eceef4;--thead:#f7f8fb;--sheet:#ffffff;--row:#ffffff;--cell-line:#eef0f5;--btn-bg:#111318;--btn-ink:#ffffff;--r:18px}
-html[data-scheme="dark"]{color-scheme:dark;--in-tx:#e07ea5;--out-tx:#9a9cda;--bg:#0b1020;--ink:#f2f5ff;--card:#151c2e;--muted:#9aa7c2;--line:#27324d;--field:#1b2438;--field-focus:#202b44;--soft:#1e2942;--soft2:#232f4a;--thead:#182238;--sheet:#121a2c;--row:#151c2e;--cell-line:#27324d;--btn-bg:#f2f5ff;--btn-ink:#111318}
+:root{color-scheme:light;--in:#e07ea5;--out:#9a9cda;--in-tx:var(--in);--out-tx:var(--out);--tr:#ffd21f;--bg:#f5f6fa;--ink:#111318;--card:#ffffff;--muted:#6b7080;--line:#e6e8ef;--field:#f3f4f8;--field-focus:#ffffff;--soft:#eef0f5;--soft2:#eceef4;--thead:#f7f8fb;--sheet:#ffffff;--row:#ffffff;--cell-line:#eef0f5;--btn-bg:#111318;--btn-ink:#ffffff;--r:18px}
+html[data-scheme="dark"]{color-scheme:dark;--in-tx:var(--in);--out-tx:var(--out);--bg:#0b1020;--ink:#f2f5ff;--card:#151c2e;--muted:#9aa7c2;--line:#27324d;--field:#1b2438;--field-focus:#202b44;--soft:#1e2942;--soft2:#232f4a;--thead:#182238;--sheet:#121a2c;--row:#151c2e;--cell-line:#27324d;--btn-bg:#f2f5ff;--btn-ink:#111318}
 *{box-sizing:border-box;min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;width:100%}
 *{max-height:999999px}
@@ -692,27 +692,27 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 <body>
 
 <!-- شاشة القفل -->
-<div id="lock">
+<div id="lock" class="">
   <div class="lock-card" id="lockCard">
     <div class="lock-badge">🔒</div>
     <h1>الخزينة</h1>
     <div class="lock-sub">أدخل رمز الدخول السري للمتابعة</div>
 
     <div id="lockLogin">
-      <div class="lock-tabs" id="lockTabs" style="display: none;">
+      <div class="lock-tabs" id="lockTabs" style="">
         <button type="button" data-who="admin" class="active">🛡 المسؤول</button>
         <button type="button" data-who="user">👤 مستخدم</button>
       </div>
       <div id="lockUserWrap" style="display:none"><select id="lockUser" aria-label="الاسم"><option value="">ما فيش مستخدمين لسه</option></select></div>
       <div class="pin-box" id="pinDots"><span class="key-ico">🔑</span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-      <div class="pin-hint" id="pinHint">أول مرة: اختار رقم سري للمسؤول من 4 إلى 6 أرقام</div>
+      <div class="pin-hint" id="pinHint">اكتب الرقم السري</div>
       <div class="keypad" id="keypad">
         <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
         <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
         <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
         <button type="button" class="clear" data-key="clear">C</button><button type="button" data-key="0">0</button><button type="button" class="clear" data-key="back">⌫</button>
       </div>
-      <button type="button" class="lock-enter" id="btnEnter">🔓 حفظ الرقم السري</button>
+      <button type="button" class="lock-enter" id="btnEnter">🔓 فتح النظام وتسجيل الدخول</button>
       <div class="bio-row">
         <button type="button" class="bio-btn" id="btnFace">👤 بصمة الوجه</button>
         <button type="button" class="bio-btn" id="btnFinger">👆 بصمة الإصبع</button>
@@ -739,7 +739,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <div class="top">
     <h1>الخزينة</h1>
     <div class="row" style="align-items:center">
-      <div class="sub"><span id="today">2026-12-29</span> · <span id="sync" style="display: none;"></span></div>
+      <div class="sub"><span id="today">2026-12-30</span> · <span id="sync" style="display: none;"></span></div>
       <span class="userchip" id="userChip"></span>
       <button type="button" class="ghost" id="btnGlobalSearch" style="display: none;">🔎 بحث</button>
       <button type="button" class="ghost" id="btnCalc" style="display: none;">🧮 حاسبة</button>
@@ -752,9 +752,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">11:44 م</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">12:03 ص</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my98ga2vk1zv9g&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my98ga2vk1zv9g">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my996d0nn7k9kc&quot;&gt;الخزينة&lt;/option&gt;" disabled=""><option value="">كل الخزن</option><option value="my996d0nn7k9kc">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -804,13 +804,13 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <input id="wakeName" type="text" lang="ar" dir="rtl" value="مريم" placeholder="اسم المناداة: مريم" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اسم المناداة" disabled="" style="display: none;">
       <button type="button" id="wakeToggle" style="display: none;">👂 ناديني</button>
     </div>
-    <div class="msg" id="wakeMsg">اكتب اسم المناداة ودوس ناديني، وبعدين قول الاسم زي سيري</div>
+    <div class="msg" id="wakeMsg"></div>
     <div class="vrow" style="margin-top:8px">
       <button type="button" id="vMic" aria-label="قول الأمر">🎤</button>
       <input id="vText" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="أو اكتب الأمر: اصرف تلتمية باسم ياسر" autocomplete="off" autocapitalize="off" spellcheck="false" style="display: none;">
       <button type="button" id="vGo" style="display: none;">نفّذ</button>
     </div>
-    <div class="msg" id="vMsg"></div>
+    <div class="msg ok" id="vMsg">أهلاً المسؤول</div>
     <button type="button" id="vDictate" style="width: 100%; margin-top: 8px; display: none;">🎙 أو املِ الأمر بمايك الكيبورد (أثبت على الآيفون)</button>
   </section>
 
@@ -840,9 +840,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my98ga2vk1zv9g&quot;&gt;الخزينة&lt;/option&gt;"><option value="my98ga2vk1zv9g">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my98ga2vk1zv9g&quot;&gt;الخزينة&lt;/option&gt;"><option value="my98ga2vk1zv9g">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my98ga2vk1zv9g&quot;&gt;الخزينة&lt;/option&gt;"><option value="my98ga2vk1zv9g">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my996d0nn7k9kc&quot;&gt;الخزينة&lt;/option&gt;"><option value="my996d0nn7k9kc">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my996d0nn7k9kc&quot;&gt;الخزينة&lt;/option&gt;"><option value="my996d0nn7k9kc">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my996d0nn7k9kc&quot;&gt;الخزينة&lt;/option&gt;"><option value="my996d0nn7k9kc">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -1001,8 +1001,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <label>🌙 خلفية الليل<input type="color" id="thNightBg" disabled=""></label>
       <label>🌙 كتابة الليل<input type="color" id="thNightInk" disabled=""></label>
     </div>
-    <label class="checkline"><input type="checkbox" id="thTextFix" checked="" disabled=""> تفتيح لون الخط لو صعب في القراءة</label>
-    <div class="muted" style="margin-top:4px">ألوان كتابة الوارد والمنصرف ثابتة أساسية: وردي وموف فاتح. في النهاري بتغمق سنة عشان تبان على الأبيض، ولو قفلت ده هتفضل بنفس الدرجة الفاتحة نهار وليل.</div>
+    <div class="muted" style="margin-top:4px">لون كتابة أرقام الوارد والمنصرف هو نفسه لون الزرار بالظبط، لو غيرت لون الزرار الأرقام هتتغير معاه على طول.</div>
     <div class="bgimg-grid">
       <div class="bgimg-box">
         <div class="t">☀️ صورة خلفية النهار</div>
@@ -1032,7 +1031,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my98ga2vk1zv9g&quot;&gt;الخزينة&lt;/option&gt;"><option value="my98ga2vk1zv9g">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my996d0nn7k9kc&quot;&gt;الخزينة&lt;/option&gt;"><option value="my996d0nn7k9kc">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -1081,13 +1080,13 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my98ga2vk1zv9g" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my98ga2vk1zv9g" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my996d0nn7k9kc" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my996d0nn7k9kc" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
     </div>
     <div class="msg" id="userMsg"></div>
-    <div id="usersList"></div>
+    <div id="usersList"><div class="muted" style="margin-top:8px">ما فيش مستخدمين لسه</div></div>
   </div>
 
   <div id="secAdmin" style="display: none;">
@@ -1123,7 +1122,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       </div>
       <div class="muted" id="autoBkNetNow">الشبكة دلوقتي: المتصفح مش عارف يحددها · النسخة هتتعمل على الاتنين</div>
       <div class="muted">شغّل وقت واحد أو الاتنين براحتك. «كل يوم» يعني تتكرر كل يوم، ولو شلت العلامة هتتعمل مرة واحدة في الوقت ده وبعدها تقف لوحدها.</div>
-      <div class="muted" id="autoBkStatus">شغالة: 12:00 صباحاً كل يوم + 12:00 مساءً كل يوم. اللي جاية: ٣٠‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;ص · آخر نسخة أوتوماتيك: ٢٩‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;م</div>
+      <div class="muted" id="autoBkStatus">شغالة: 12:00 صباحاً كل يوم + 12:00 مساءً كل يوم. اللي جاية: ٣٠‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;م · آخر نسخة أوتوماتيك: ٣٠‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;ص</div>
       <div class="muted">النسخة بتتعمل لوحدها جوه البرنامج، وفي الفولدر المربوط على الكمبيوتر. عشان تطلع ملف على التليفون أو الإيميل أو جوجل، أمان التليفون بيطلب دوسة منك، فالبرنامج هيجهزها ويطلع لك زرار «حفظ / إرسال» تختار منه المكان.</div>
     </div>
     <div class="bk-grid bk-main">
@@ -1187,7 +1186,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" class="ghost" data-bk="snapNow" style="display: none;">نسخة دلوقتي</button>
     </div>
     <div class="muted" style="margin:8px 0 4px">النسخ التلقائية المتاحة</div>
-    <div id="bkSnaps"><div class="bk-snap"><span>2026-12-29</span><button type="button" data-snap="2026-12-29">استرجاع</button></div></div>
+    <div id="bkSnaps"><div class="bk-snap"><span>2026-12-30</span><button type="button" data-snap="2026-12-30">استرجاع</button></div></div>
     <div class="msg" id="bkMsg"></div>
   </div>
 
@@ -1214,7 +1213,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 35)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 36)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
@@ -1267,7 +1266,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
   </div>
 </div>
-<div id="closeBkModal" style="display:none">
+<div id="closeBkModal" style="display: none;">
   <div class="closebk-card">
     <div style="font-size:15px;font-weight:900;margin-bottom:6px">💾 حفظ نسخة احتياطية قبل القفل؟</div>
     <div class="muted" style="margin-bottom:12px">موافق: هيعمل نسخة كاملة ويقفل. رفض: هيقفل من غير نسخة.</div>
@@ -1580,8 +1579,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     document.documentElement.setAttribute('data-scheme',scheme);
     var r=document.documentElement.style;
     r.setProperty('--in',theme.in); r.setProperty('--out',theme.out); r.setProperty('--tr',theme.tr);
-    var txFix=!(theme.textFix===0||theme.textFix===false);
-    r.setProperty('--in-tx',(dark||!txFix)?'#e07ea5':'#c94f82'); r.setProperty('--out-tx',(dark||!txFix)?'#9a9cda':'#5f63c8');
+    r.setProperty('--in-tx',theme.in); r.setProperty('--out-tx',theme.out);
     r.setProperty('--bg',bg); r.setProperty('--ink',ink);
     var meta=document.getElementById('metaThemeColor');
     if(meta) meta.setAttribute('content',bg);
@@ -4133,7 +4131,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     try{ localStorage.removeItem(LSK+'bgImgNight'); }catch(e){}
     applyTheme(); setMsg('themeMsg','اتحذفت صورة خلفية الليل',true);
   });
-  $('thTextFix').addEventListener('change',function(){
+  if($('thTextFix')) $('thTextFix').addEventListener('change',function(){
     if(!perm('changeColors')){ applyTheme(); return setMsg('themeMsg','ما عندكش صلاحية تغيير الألوان',false); }
     var keep={}; ['thIn','thOut','thTr','thDayBg','thDayInk','thNightBg','thNightInk'].forEach(function(id){ if($(id)) keep[id]=$(id).value; });
     storeTheme({textFix:this.checked?1:0});
