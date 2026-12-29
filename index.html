@@ -585,12 +585,18 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 .camrow .grid2{gap:5px!important;margin-top:5px!important}
 .dupbadge{font-size:10px!important;padding:1px 7px!important}
 
-/* أرصدة الخزن: شريط مضغوط من غير مساحات فاضية */
-#boxesCard .boxes{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:5px!important}
-#boxesCard .box{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n pin" "b pin";align-items:center;column-gap:8px;row-gap:1px;min-height:0!important;padding:6px 10px!important}
-#boxesCard .box .n{grid-area:n;font-size:13px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#boxesCard .box .b{grid-area:b;font-size:15px!important;line-height:1.2;white-space:nowrap}
-#boxesCard .box .pinbtn{grid-area:pin}
+/* أرصدة الخزن: الاسم كامل في مربع صغير من غير فراغات */
+#boxesCard{padding:6px!important;margin-bottom:8px!important}
+#boxesCard .daybar{margin:0 0 4px!important}
+#boxesCard .boxes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+#boxesCard .box{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "b pin";align-items:center;column-gap:4px;row-gap:0;min-height:0!important;padding:5px 8px!important;border-radius:11px}
+#boxesCard .box:last-child:nth-child(odd){grid-column:1/-1}
+#boxesCard .box .n{grid-area:n;font-size:13px!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-width:0}
+#boxesCard .box .n.lg{font-size:11.5px!important}
+#boxesCard .box .n.xl{font-size:10.5px!important}
+#boxesCard .box .b{grid-area:b;font-size:clamp(12px,4vw,15px)!important;line-height:1.2;white-space:nowrap;letter-spacing:-.4px;min-width:0}
+#boxesCard .box .pinbtn{grid-area:pin;min-height:22px!important;min-width:30px;padding:1px 6px!important;font-size:11px!important;border-radius:999px}
+@media(min-width:700px){#boxesCard .boxes{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}#boxesCard .box:last-child:nth-child(odd){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -650,9 +656,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">5:44 مساءً</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">6:00 مساءً</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8vmcmpdjwl3n&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my8vmcmpdjwl3n">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my8w7qf1ts4cgk&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my8w7qf1ts4cgk">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -667,7 +673,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 
   <section class="card" id="boxesCard" style="display: none;">
     <div class="daybar"><h2>أرصدة الخزن</h2><div><span class="muted">الإجمالي </span><b class="num" id="grandTotal">—</b></div></div>
-    <div class="boxes" id="boxes"><div class="box"><div class="n">الخزينة</div><div class="b">0.00</div></div></div>
+    <div class="boxes" id="boxes"><div class="box"><div class="n" title="الخزينة">الخزينة</div><div class="b">0.00</div></div></div>
   </section>
 
   <div class="big">
@@ -738,9 +744,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8vmcmpdjwl3n&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8vmcmpdjwl3n">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8vmcmpdjwl3n&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8vmcmpdjwl3n">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8vmcmpdjwl3n&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8vmcmpdjwl3n">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my8w7qf1ts4cgk&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8w7qf1ts4cgk">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my8w7qf1ts4cgk&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8w7qf1ts4cgk">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my8w7qf1ts4cgk&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8w7qf1ts4cgk">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -920,7 +926,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8vmcmpdjwl3n&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8vmcmpdjwl3n">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my8w7qf1ts4cgk&quot;&gt;الخزينة&lt;/option&gt;"><option value="my8w7qf1ts4cgk">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -969,7 +975,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my8vmcmpdjwl3n"><label><input type="checkbox" data-userbox="my8vmcmpdjwl3n" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my8w7qf1ts4cgk"><label><input type="checkbox" data-userbox="my8w7qf1ts4cgk" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1095,7 +1101,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 16)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 17)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -1714,8 +1720,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     list.forEach(function(b){
       var v=0; S.moves.slice().sort(function(x,y){return x.ts-y.ts;}).forEach(function(m){ if(m.boxId===b.id){ if(m.settlement)v=0; v+=m.type==='in'?m.amount:-m.amount; } });
       total+=v;
-      html+='<div class="box'+(pin===b.id?' pinned':'')+'"><div class="n">'+esc(b.name)+(pin===b.id?' 📌':'')+'</div><div class="b">'+fmt(v)+'</div>'+
-        (perm('pinBox')?'<button type="button" class="pinbtn" data-pinbox="'+esc(b.id)+'">'+(pin===b.id?'📌 مثبتة، اضغط للإلغاء':'📌 تثبيت')+'</button>':'')+'</div>';
+      var nl=(b.name||'').length;
+      html+='<div class="box'+(pin===b.id?' pinned':'')+'"><div class="n'+(nl>18?' xl':nl>12?' lg':'')+'" title="'+esc(b.name)+'">'+esc(b.name)+(pin===b.id?' 📌':'')+'</div><div class="b">'+fmt(v)+'</div>'+
+        (perm('pinBox')?'<button type="button" class="pinbtn" data-pinbox="'+esc(b.id)+'" title="'+(pin===b.id?'مثبتة، اضغط للإلغاء':'تثبيت الخزنة دي')+'" aria-label="'+(pin===b.id?'مثبتة، اضغط للإلغاء':'تثبيت الخزنة دي')+'">📌</button>':'')+'</div>';
     });
     $('boxes').innerHTML=html||'<span class="muted">ما فيش خزنة مسموحة لك</span>';
     $('grandTotal').textContent=perm('viewGrandTotal')?fmt(total):'—';
@@ -4577,8 +4584,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=16#join='+setup.code
-      : base+'?v=16#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=17#join='+setup.code
+      : base+'?v=17#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
