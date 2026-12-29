@@ -1,4 +1,4 @@
-<html lang="ar" dir="rtl" data-scheme="dark" style="--bg: #0b1020; --ink: #f2f5ff; --rowPad: 4px; --in: #1d4fff; --out: #ff2d3d; --tr: #ffd21f;"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
+<html lang="ar" dir="rtl" data-scheme="dark" style="--bg: #0b1020; --ink: #f2f5ff; --rowPad: 4px; --in: #1d4fff; --out: #ff2d3d; --tr: #ffd21f; --in-tx: #7795ff; --out-tx: #ff707b;"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -36,8 +36,20 @@
     var bg=dark?(th.nightBg||'#0b1020'):(th.dayBg||th.bg||'#f5f6fa');
     var ink=dark?(th.nightInk||'#f2f5ff'):(th.dayInk||th.ink||'#111318');
     r.style.setProperty('--bg',bg); r.style.setProperty('--ink',ink);
-    if(th.in) r.style.setProperty('--in',th.in);
-    if(th.out) r.style.setProperty('--out',th.out);
+    var tx=function(hex){
+      if(th.textFix===0||th.textFix===false) return hex;
+      var m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex||'')); if(!m) return hex;
+      var h=m[1]; if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+      var c=[0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});
+      var lum=function(v){ var t=v.map(function(x){ x/=255; return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4); });
+        return 0.2126*t[0]+0.7152*t[1]+0.0722*t[2]; };
+      var guard=0;
+      if(dark){ while(lum(c)<0.32&&guard++<40) c=c.map(function(x){return Math.round(x+(255-x)*0.12);}); }
+      else{ while(lum(c)>0.20&&guard++<40) c=c.map(function(x){return Math.round(x*0.88);}); }
+      return '#'+c.map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    };
+    if(th.in){ r.style.setProperty('--in',th.in); r.style.setProperty('--in-tx',tx(th.in)); }
+    if(th.out){ r.style.setProperty('--out',th.out); r.style.setProperty('--out-tx',tx(th.out)); }
     if(th.tr) r.style.setProperty('--tr',th.tr);
     var m=document.getElementById('metaThemeColor'); if(m) m.setAttribute('content',bg);
     var img=localStorage.getItem(dark?'kz4_bgImgNight':'kz4_bgImgDay');
@@ -47,8 +59,8 @@
 </script>
 <meta name="description" content="برنامج خزينة بالعربي يعمل على الآيفون والأندرويد والكمبيوتر. وارد ومنصرف وتحويل، شاشة قفل، مستخدمين بصلاحيات، وتثبيت خزنة.">
 <style>
-:root{color-scheme:light;--in:#1d4fff;--out:#ff2d3d;--tr:#ffd21f;--bg:#f5f6fa;--ink:#111318;--card:#ffffff;--muted:#6b7080;--line:#e6e8ef;--field:#f3f4f8;--field-focus:#ffffff;--soft:#eef0f5;--soft2:#eceef4;--thead:#f7f8fb;--sheet:#ffffff;--row:#ffffff;--cell-line:#eef0f5;--btn-bg:#111318;--btn-ink:#ffffff;--r:18px}
-html[data-scheme="dark"]{color-scheme:dark;--bg:#0b1020;--ink:#f2f5ff;--card:#151c2e;--muted:#9aa7c2;--line:#27324d;--field:#1b2438;--field-focus:#202b44;--soft:#1e2942;--soft2:#232f4a;--thead:#182238;--sheet:#121a2c;--row:#151c2e;--cell-line:#27324d;--btn-bg:#f2f5ff;--btn-ink:#111318}
+:root{color-scheme:light;--in:#1d4fff;--out:#ff2d3d;--in-tx:#1d4fff;--out-tx:#d61f2e;--tr:#ffd21f;--bg:#f5f6fa;--ink:#111318;--card:#ffffff;--muted:#6b7080;--line:#e6e8ef;--field:#f3f4f8;--field-focus:#ffffff;--soft:#eef0f5;--soft2:#eceef4;--thead:#f7f8fb;--sheet:#ffffff;--row:#ffffff;--cell-line:#eef0f5;--btn-bg:#111318;--btn-ink:#ffffff;--r:18px}
+html[data-scheme="dark"]{color-scheme:dark;--in-tx:#8ca8ff;--out-tx:#ff8a94;--bg:#0b1020;--ink:#f2f5ff;--card:#151c2e;--muted:#9aa7c2;--line:#27324d;--field:#1b2438;--field-focus:#202b44;--soft:#1e2942;--soft2:#232f4a;--thead:#182238;--sheet:#121a2c;--row:#151c2e;--cell-line:#27324d;--btn-bg:#f2f5ff;--btn-ink:#111318}
 *{box-sizing:border-box;min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;width:100%}
 *{max-height:999999px}
@@ -72,12 +84,14 @@ button.small{min-height:32px;padding:5px 10px;font-size:13px;border-radius:9px}
 button.danger{background:var(--out);color:#fff}
 button:disabled{opacity:.5;cursor:default}
 .msg{min-height:20px;font-size:14px;margin-top:8px;font-weight:700;overflow-wrap:break-word}
-.msg.err{color:var(--out)} .msg.ok{color:#14813b}
+.msg.err{color:var(--out-tx,var(--out))} .msg.ok{color:#14813b}
 .muted{color:var(--muted);font-size:13px}
 .sub-h{font-weight:800;font-size:15px;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
 .sub-h:first-child{margin-top:0;padding-top:0;border-top:0}
 .colors{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
 .colors label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
+.checkline{display:flex;align-items:center;gap:8px;font-weight:800;margin-top:14px;cursor:pointer}
+.checkline input[type=checkbox]{width:21px;height:21px;flex:0 0 auto;accent-color:#22a85c;margin:0}
 #grandTotal{font-size:15px;font-weight:900}
 .userchip{flex:0 0 auto;background:var(--soft);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:800;overflow-wrap:break-word}
 
@@ -124,7 +138,7 @@ tfoot td{background:var(--thead);font-weight:800}
 .pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;color:#fff}
 .pill.in{background:var(--in)} .pill.out{background:var(--out)} .pill.tr{background:var(--tr);color:#2a2200}
 .pill.state{background:var(--soft2);color:var(--ink)} .pill.open{background:#14813b}
-.in-t{color:var(--in);font-weight:800} .out-t{color:var(--out);font-weight:800}
+.in-t{color:var(--in-tx,var(--in));font-weight:800} .out-t{color:var(--out-tx,var(--out));font-weight:800}
 .iconbtn{background:var(--soft);color:var(--ink);padding:2px 8px;min-height:26px;border-radius:8px;font-size:12px}
 th[draggable="true"]{cursor:grab}
 
@@ -169,7 +183,7 @@ th[draggable="true"]{cursor:grab}
 .prev-itemrow{display:block;width:100%;text-align:right;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;padding:11px 12px;margin:0 0 8px;cursor:pointer}
 .prev-itemrow .nm{font-weight:900;font-size:16px}
 .prev-itemrow .nums{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.8}
-button.prev-btn{border:1.5px solid var(--in);color:var(--in);background:transparent;font-weight:900}
+button.prev-btn{border:1.5px solid var(--in-tx,var(--in));color:var(--in-tx,var(--in));background:transparent;font-weight:900}
 @media (max-width:520px){.prev-totals{grid-template-columns:repeat(2,1fr)}}
 .prev-tools{margin:8px 0 4px}
 .prev-tools input{width:100%;min-height:38px;font-size:14px;padding:6px 10px;border-radius:10px;margin-bottom:8px}
@@ -487,7 +501,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 .ac-row .ac-nm{font-weight:900;flex:1}
 .ac-row .ac-meta{font-size:11.5px;color:var(--muted);text-align:left;line-height:1.5}
 .ac-row .ac-badge{font-size:11px;font-weight:900;color:#fff;background:#16a34a;border-radius:99px;padding:2px 8px;white-space:nowrap}
-.ac-new{color:var(--in);font-weight:900;background:var(--soft)}
+.ac-new{color:var(--in-tx,var(--in));font-weight:900;background:var(--soft)}
 .ac-none{padding:10px 12px;color:var(--muted);font-size:13px}
 .amtrow{display:flex;gap:8px;align-items:stretch}
 .amtrow input{flex:1;min-width:0}
@@ -730,9 +744,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">8:43 م</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">9:44 م</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my921c9z97w67s&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my921c9z97w67s">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my947paakahvqt">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -818,9 +832,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my921c9z97w67s&quot;&gt;الخزينة&lt;/option&gt;"><option value="my921c9z97w67s">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my921c9z97w67s&quot;&gt;الخزينة&lt;/option&gt;"><option value="my921c9z97w67s">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my921c9z97w67s&quot;&gt;الخزينة&lt;/option&gt;"><option value="my921c9z97w67s">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -979,6 +993,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <label>🌙 خلفية الليل<input type="color" id="thNightBg" disabled=""></label>
       <label>🌙 كتابة الليل<input type="color" id="thNightInk" disabled=""></label>
     </div>
+    <label class="checkline"><input type="checkbox" id="thTextFix" checked="" disabled=""> تفتيح لون الخط لو صعب في القراءة</label>
+    <div class="muted" style="margin-top:4px">شغال: في الليلي الخط الغامق بيفتح، وفي النهاري الخط الفاتح بيغمق. مقفول: الخط بنفس لون الزرار بالظبط.</div>
     <div class="bgimg-grid">
       <div class="bgimg-box">
         <div class="t">☀️ صورة خلفية النهار</div>
@@ -1008,7 +1024,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my921c9z97w67s&quot;&gt;الخزينة&lt;/option&gt;"><option value="my921c9z97w67s">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -1057,7 +1073,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my921c9z97w67s" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my921c9z97w67s" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my947paakahvqt" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my947paakahvqt" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1183,7 +1199,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 27)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 29)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
@@ -1270,7 +1286,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 </div>
 <script>
 (function(){
-  var DEFAULT_THEME={in:'#1d4fff',out:'#ff2d3d',tr:'#ffd21f',bg:'#f5f6fa',ink:'#111318',dayBg:'#f5f6fa',dayInk:'#111318',nightBg:'#0b1020',nightInk:'#f2f5ff'};
+  var DEFAULT_THEME={in:'#1d4fff',out:'#ff2d3d',tr:'#ffd21f',bg:'#f5f6fa',ink:'#111318',dayBg:'#f5f6fa',dayInk:'#111318',nightBg:'#0b1020',nightInk:'#f2f5ff',textFix:1};
   var LSK='kz4_', DAY=864e5, SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
   var EMERGENCY_HASH='9bf1a630';
   var PERMS=[
@@ -1515,6 +1531,18 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if(themeMode==='day') return 'light';
     return (systemDarkMQ&&systemDarkMQ.matches)?'dark':'light';
   }
+  function readableTx(hex,dark){
+    if(theme.textFix===0||theme.textFix===false) return hex;
+    var m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex||'')); if(!m) return hex;
+    var h=m[1]; if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var c=[0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});
+    function lum(v){ var t=v.map(function(x){ x/=255; return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4); });
+      return 0.2126*t[0]+0.7152*t[1]+0.0722*t[2]; }
+    var guard=0;
+    if(dark){ while(lum(c)<0.32&&guard++<40) c=c.map(function(x){return Math.round(x+(255-x)*0.12);}); }
+    else{ while(lum(c)>0.20&&guard++<40) c=c.map(function(x){return Math.round(x*0.88);}); }
+    return '#'+c.map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+  }
   function applyTheme(){
     var scheme=effectiveScheme(), dark=scheme==='dark';
     var dayBg=theme.dayBg||theme.bg||DEFAULT_THEME.dayBg;
@@ -1525,12 +1553,14 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     document.documentElement.setAttribute('data-scheme',scheme);
     var r=document.documentElement.style;
     r.setProperty('--in',theme.in); r.setProperty('--out',theme.out); r.setProperty('--tr',theme.tr);
+    r.setProperty('--in-tx',readableTx(theme.in,dark)); r.setProperty('--out-tx',readableTx(theme.out,dark));
     r.setProperty('--bg',bg); r.setProperty('--ink',ink);
     var meta=document.getElementById('metaThemeColor');
     if(meta) meta.setAttribute('content',bg);
     if($('thIn')){ $('thIn').value=theme.in; $('thOut').value=theme.out; $('thTr').value=theme.tr; }
     if($('thDayBg')){ $('thDayBg').value=dayBg; $('thDayInk').value=dayInk; $('thNightBg').value=nightBg; $('thNightInk').value=nightInk; }
     if($('themeMode')) $('themeMode').value=themeMode;
+    if($('thTextFix')) $('thTextFix').checked=!(theme.textFix===0||theme.textFix===false);
     var bgImg='';
     try{ bgImg=localStorage.getItem(LSK+(dark?'bgImgNight':'bgImgDay'))||''; }catch(e){}
     if(bgImg){ r.setProperty('--bg-img','url("'+bgImg+'")'); document.documentElement.setAttribute('data-has-bgimg','1'); }
@@ -1717,7 +1747,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     $('secColors').style.display=(perm('changeColors')||perm('appearanceMode')||perm('bgImage'))?'':'none';
     if($('themeMode')) $('themeMode').disabled=!perm('appearanceMode');
     ['thDayImg','thDayImgDel','thNightImg','thNightImgDel'].forEach(function(id){ if($(id)) $(id).disabled=!perm('bgImage'); });
-    ['thIn','thOut','thTr','thDayBg','thDayInk','thNightBg','thNightInk','btnTheme','btnThemeReset'].forEach(function(id){ if($(id)) $(id).disabled=!perm('changeColors'); });
+    ['thIn','thOut','thTr','thDayBg','thDayInk','thNightBg','thNightInk','thTextFix','btnTheme','btnThemeReset'].forEach(function(id){ if($(id)) $(id).disabled=!perm('changeColors'); });
     if($('dayTo')) $('dayTo').disabled=!perm('viewOldDays')||!perm('viewDateRange');
     if($('boxFilter')) $('boxFilter').disabled=!perm('switchBox');
     if($('btnPrint')) $('btnPrint').style.display=perm('printReport')?'':'none';
@@ -4032,9 +4062,17 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     try{ localStorage.removeItem(LSK+'bgImgNight'); }catch(e){}
     applyTheme(); setMsg('themeMsg','اتحذفت صورة خلفية الليل',true);
   });
+  $('thTextFix').addEventListener('change',function(){
+    if(!perm('changeColors')){ applyTheme(); return setMsg('themeMsg','ما عندكش صلاحية تغيير الألوان',false); }
+    var keep={}; ['thIn','thOut','thTr','thDayBg','thDayInk','thNightBg','thNightInk'].forEach(function(id){ if($(id)) keep[id]=$(id).value; });
+    storeTheme({textFix:this.checked?1:0});
+    Object.keys(keep).forEach(function(id){ $(id).value=keep[id]; });
+    setMsg('themeMsg',this.checked?'تفتيح لون الخط اشتغل':'تفتيح لون الخط اتقفل، الخط بلون الزرار',true);
+  });
   $('btnTheme').addEventListener('click',function(){
     if(!perm('changeColors')) return setMsg('themeMsg','ما عندكش صلاحية تغيير الألوان',false);
     storeTheme({in:$('thIn').value,out:$('thOut').value,tr:$('thTr').value,
+      textFix:$('thTextFix')&&$('thTextFix').checked?1:0,
       dayBg:$('thDayBg').value,dayInk:$('thDayInk').value,
       nightBg:$('thNightBg').value,nightInk:$('thNightInk').value,
       bg:$('thDayBg').value,ink:$('thDayInk').value});
@@ -5052,8 +5090,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=27#join='+setup.code
-      : base+'?v=27#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=29#join='+setup.code
+      : base+'?v=29#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
