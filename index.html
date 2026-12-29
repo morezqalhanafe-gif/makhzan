@@ -1,4 +1,4 @@
-<html lang="ar" dir="rtl" data-scheme="dark" style="--bg: #0b1020; --ink: #f2f5ff; --rowPad: 4px; --in: #1d4fff; --out: #ff2d3d; --tr: #ffd21f; --in-tx: #7795ff; --out-tx: #ff707b;"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
+<html lang="ar" dir="rtl" data-scheme="dark" style="--bg: #0b1020; --ink: #f2f5ff; --rowPad: 4px; --in: #e07ea5; --out: #9a9cda; --tr: #ffd21f; --in-tx: #e07ea5; --out-tx: #9a9cda;"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -59,8 +59,8 @@
 </script>
 <meta name="description" content="برنامج خزينة بالعربي يعمل على الآيفون والأندرويد والكمبيوتر. وارد ومنصرف وتحويل، شاشة قفل، مستخدمين بصلاحيات، وتثبيت خزنة.">
 <style>
-:root{color-scheme:light;--in:#1d4fff;--out:#ff2d3d;--in-tx:#1d4fff;--out-tx:#d61f2e;--tr:#ffd21f;--bg:#f5f6fa;--ink:#111318;--card:#ffffff;--muted:#6b7080;--line:#e6e8ef;--field:#f3f4f8;--field-focus:#ffffff;--soft:#eef0f5;--soft2:#eceef4;--thead:#f7f8fb;--sheet:#ffffff;--row:#ffffff;--cell-line:#eef0f5;--btn-bg:#111318;--btn-ink:#ffffff;--r:18px}
-html[data-scheme="dark"]{color-scheme:dark;--in-tx:#8ca8ff;--out-tx:#ff8a94;--bg:#0b1020;--ink:#f2f5ff;--card:#151c2e;--muted:#9aa7c2;--line:#27324d;--field:#1b2438;--field-focus:#202b44;--soft:#1e2942;--soft2:#232f4a;--thead:#182238;--sheet:#121a2c;--row:#151c2e;--cell-line:#27324d;--btn-bg:#f2f5ff;--btn-ink:#111318}
+:root{color-scheme:light;--in:#e07ea5;--out:#9a9cda;--in-tx:#c94f82;--out-tx:#5f63c8;--tr:#ffd21f;--bg:#f5f6fa;--ink:#111318;--card:#ffffff;--muted:#6b7080;--line:#e6e8ef;--field:#f3f4f8;--field-focus:#ffffff;--soft:#eef0f5;--soft2:#eceef4;--thead:#f7f8fb;--sheet:#ffffff;--row:#ffffff;--cell-line:#eef0f5;--btn-bg:#111318;--btn-ink:#ffffff;--r:18px}
+html[data-scheme="dark"]{color-scheme:dark;--in-tx:#e07ea5;--out-tx:#9a9cda;--bg:#0b1020;--ink:#f2f5ff;--card:#151c2e;--muted:#9aa7c2;--line:#27324d;--field:#1b2438;--field-focus:#202b44;--soft:#1e2942;--soft2:#232f4a;--thead:#182238;--sheet:#121a2c;--row:#151c2e;--cell-line:#27324d;--btn-bg:#f2f5ff;--btn-ink:#111318}
 *{box-sizing:border-box;min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;width:100%}
 *{max-height:999999px}
@@ -409,6 +409,9 @@ tr.gs-flash td{background:#fff3c4!important;color:#111!important}
 .emg-btn:active{transform:scale(.98)}
 
 .bk-grid{display:flex;flex-wrap:wrap;gap:6px}
+.bk-main button{flex:1 1 46%;padding:14px 8px;font-size:15px;font-weight:900;background:#14813b;color:#fff;border:0}
+.bk-main button:last-child{background:var(--in)}
+.bk-ready{border:2px dashed #14813b;border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;font-weight:800}
 .bk-grid button{flex:1 1 46%;min-height:38px;font-size:12px;padding:6px 4px;border-radius:10px}
 .bk-restore{border:2px dashed #9aa3b2;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .bk-snap{display:flex;justify-content:space-between;align-items:center;padding:4px 2px;font-size:12px;border-bottom:1px solid #e3e6ee}
@@ -424,7 +427,7 @@ tr.gs-flash td{background:#fff3c4!important;color:#111!important}
 .bk-time-row label{display:flex;gap:4px;align-items:center;white-space:nowrap}
 .bk-time-row input[type=time]{width:108px;height:32px;font-size:13px;padding:2px 6px;border:1px solid #b9c6de;border-radius:8px;background:#fff;color:#12233f}
 #autoBkBanner{position:fixed;left:10px;right:10px;bottom:14px;z-index:999;background:#12233f;color:#fff;border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:700}
-#closeBkModal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:18px}
+#closeBkModal,#pinConfirmModal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:18px}
 .closebk-card{background:var(--sheet);color:var(--ink);border-radius:16px;padding:16px;width:100%;max-width:380px}
 #btnAI{position:fixed;left:12px;bottom:12px;z-index:1100;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:24px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer}
 #aiPanel{position:fixed;left:10px;right:10px;bottom:74px;z-index:1100;max-width:430px;margin:auto;background:#0f1e38;color:#fff;border-radius:16px;padding:12px;display:none;flex-direction:column;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:13px}
@@ -744,9 +747,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   <section class="card">
     <div class="daybar">
       <div class="field" style="flex:1 1 140px"><label for="dayPick">من يوم</label><input type="date" id="dayPick" disabled=""></div><div class="field" style="flex:1 1 140px"><label for="dayTo">إلى يوم</label><input type="date" id="dayTo" disabled=""></div>
-      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">9:44 م</div></div>
+      <div><div class="muted">الوقت الآن</div><div class="clock" id="nowClock">10:41 م</div></div>
       <button type="button" class="ghost" id="btnToday" style="display: none;">اليوم</button>
-      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my947paakahvqt">الخزينة</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="boxFilter">الخزنة الشغالة</label><select id="boxFilter" disabled="" data-html="&lt;option value=&quot;&quot;&gt;كل الخزن&lt;/option&gt;&lt;option value=&quot;my968uaz2cz9gs&quot;&gt;الخزينة&lt;/option&gt;"><option value="">كل الخزن</option><option value="my968uaz2cz9gs">الخزينة</option></select></div>
       <button type="button" class="ghost" id="btnPin" style="display: none;">📌 تثبيت</button>
       <button type="button" class="ghost" id="btnPrint" style="display: none;">🖨 طباعة</button>
     </div>
@@ -832,9 +835,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="grid">
       <div class="field full"><label for="mAmt">المبلغ</label><div class="amtrow"><input id="mAmt" inputmode="decimal" placeholder="0.00"><button type="button" class="ghost" id="mCalcBtn" title="آلة حاسبة" style="display: none;">🧮</button></div></div>
-      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
-      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
-      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
+      <div class="field" id="mBoxW"><label for="mBox">الخزنة</label><select id="mBox" data-html="&lt;option value=&quot;my968uaz2cz9gs&quot;&gt;الخزينة&lt;/option&gt;"><option value="my968uaz2cz9gs">الخزينة</option></select></div>
+      <div class="field" id="mFromW" style="display:none"><label for="mFrom">من خزنة</label><select id="mFrom" data-html="&lt;option value=&quot;my968uaz2cz9gs&quot;&gt;الخزينة&lt;/option&gt;"><option value="my968uaz2cz9gs">الخزينة</option></select></div>
+      <div class="field" id="mToW" style="display:none"><label for="mTo">إلى خزنة</label><select id="mTo" data-html="&lt;option value=&quot;my968uaz2cz9gs&quot;&gt;الخزينة&lt;/option&gt;"><option value="my968uaz2cz9gs">الخزينة</option></select></div>
       <div class="field"><label for="mAcc">الحساب</label><div class="ac-wrap"><input id="mAcc" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acAcc" style="display:none"></div></div></div>
       <div class="field"><label for="mItem">البند</label><div class="ac-wrap"><input id="mItem" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب أول حرف"><div class="ac-list" id="acItem" style="display:none"></div></div></div>
       <div class="field full"><label for="mNote">الملاحظة</label><input id="mNote" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -994,7 +997,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <label>🌙 كتابة الليل<input type="color" id="thNightInk" disabled=""></label>
     </div>
     <label class="checkline"><input type="checkbox" id="thTextFix" checked="" disabled=""> تفتيح لون الخط لو صعب في القراءة</label>
-    <div class="muted" style="margin-top:4px">شغال: في الليلي الخط الغامق بيفتح، وفي النهاري الخط الفاتح بيغمق. مقفول: الخط بنفس لون الزرار بالظبط.</div>
+    <div class="muted" style="margin-top:4px">ألوان كتابة الوارد والمنصرف ثابتة أساسية: وردي وموف فاتح. في النهاري بتغمق سنة عشان تبان على الأبيض، ولو قفلت ده هتفضل بنفس الدرجة الفاتحة نهار وليل.</div>
     <div class="bgimg-grid">
       <div class="bgimg-box">
         <div class="t">☀️ صورة خلفية النهار</div>
@@ -1024,7 +1027,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="muted" style="margin-bottom:8px">الخزنة الأساسية اسمها «الخزينة»، وضيف أي خزنة زيادة من هنا.</div>
     <div class="row" id="addBoxRow" style="display: none;"><div class="field"><label for="boxIn">اسم خزنة جديدة</label><input id="boxIn" type="text" lang="ar" dir="rtl" inputmode="text" placeholder="مثال: كاش" autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="button" id="btnBox">إضافة</button></div>
     <div class="msg" id="boxMsg"></div>
-    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my947paakahvqt&quot;&gt;الخزينة&lt;/option&gt;"><option value="my947paakahvqt">الخزينة</option></select></div>
+    <div class="field"><label for="setBoxPick">الخزن المحفوظة</label><select id="setBoxPick" data-html="&lt;option value=&quot;my968uaz2cz9gs&quot;&gt;الخزينة&lt;/option&gt;"><option value="my968uaz2cz9gs">الخزينة</option></select></div>
     <div class="row" style="margin-top:10px"><div class="field"><label for="boxRenameIn">الاسم الجديد للخزنة المختارة</label><input id="boxRenameIn" type="text" lang="ar" dir="rtl" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الاسم الجديد بالعربي"></div><button type="button" id="btnRenameBox">تعديل الاسم</button></div>
     <div class="row" style="margin-top:10px">
       <button type="button" class="ghost" id="btnSetBoxPin" style="display: none;">📌 تثبيت الخزنة دي</button>
@@ -1073,7 +1076,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     </div>
     <div class="sub-h" style="border-top:0;padding-top:6px;margin-top:10px">الخزن المسموحة له</div>
     <div class="muted">لو علمت على الكل يبقى يقدر يشتغل على كل الخزن، حتى اللي هتتضاف بعد كده.</div>
-    <div class="permgrid" id="userBoxes" data-sig="my947paakahvqt" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my947paakahvqt" checked="">الخزينة</label></div>
+    <div class="permgrid" id="userBoxes" data-sig="my968uaz2cz9gs" style="pointer-events: none;"><label><input type="checkbox" data-userbox="my968uaz2cz9gs" checked="">الخزينة</label></div>
     <div class="row" style="margin-top:12px">
       <button type="button" id="btnSaveUser">إضافة مستخدم</button>
       <button type="button" class="ghost" id="btnCancelUser" style="display:none">إلغاء التعديل</button>
@@ -1116,9 +1119,15 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <div class="muted" id="autoBkNetNow">الشبكة دلوقتي: المتصفح مش عارف يحددها · النسخة هتتعمل على الاتنين</div>
       <div class="muted">شغّل وقت واحد أو الاتنين براحتك. «كل يوم» يعني تتكرر كل يوم، ولو شلت العلامة هتتعمل مرة واحدة في الوقت ده وبعدها تقف لوحدها.</div>
       <div class="muted" id="autoBkStatus">شغالة: 12:00 صباحاً كل يوم + 12:00 مساءً كل يوم. اللي جاية: ٣٠‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;ص · آخر نسخة أوتوماتيك: ٢٩‏/١٢‏/٢٠٢٦، ١٢:٠٠:٠٠&nbsp;م</div>
-      <div class="muted">النسخة بتتعمل لوحدها على الجهاز والمجلد المربوط. جوجل والمواقع التانية أمان التليفون بيطلب دوسة منك، فالبرنامج هيجهز النسخة ويطلع لك زرار إرسال تختار منه كل المواقع.</div>
+      <div class="muted">النسخة بتتعمل لوحدها جوه البرنامج، وفي الفولدر المربوط على الكمبيوتر. عشان تطلع ملف على التليفون أو الإيميل أو جوجل، أمان التليفون بيطلب دوسة منك، فالبرنامج هيجهزها ويطلع لك زرار «حفظ / إرسال» تختار منه المكان.</div>
     </div>
-    <div class="muted" style="margin-bottom:6px">تصدير نسخة كاملة بكل الصيغ، واستعادتها من نفس الملف. الاستعادة بتعرض ملخص وبتطلب تأكيد قبل ما تتطبق.</div>
+    <div class="bk-grid bk-main">
+      <button type="button" data-bk="phone" style="display: none;">📱 نسخة كاملة على التليفون / فولدر أختاره</button>
+      <button type="button" data-bk="emailFull" style="display: none;">📧 نسخة كاملة على الإيميل</button>
+    </div>
+    <div class="muted" style="margin:6px 0">دول أهم اتنين. على الآيفون هيفتح قائمة الحفظ: للتليفون اختار «حفظ في الملفات» وبعدين الفولدر اللي يعجبك (على الآيفون أو iCloud أو Dropbox)، وللإيميل اختار Mail أو Gmail وهتلاقي النسخة مرفقة جاهزة، اكتب إيميلك وابعت.</div>
+    <div class="bk-ready" id="bkReady" style="display:none"><span id="bkReadyTxt"></span><button type="button" id="btnBkReady">💾 حفظ / إرسال</button></div>
+    <div class="muted" style="margin-bottom:6px">وكل الصيغ دي موجودة برضه، وكل واحدة نسخة كاملة تقدر تستعيد منها. الاستعادة بتعرض ملخص وبتطلب تأكيد قبل ما تتطبق.</div>
     <div class="bk-grid">
       <button type="button" data-bk="sahl" style="display: none;">📦 نسخة خزينة (.khazinaBackup3)</button>
       <button type="button" data-bk="xlsxAll" style="display: none;">📊 نسخة Excel أصلية (.xlsx)</button>
@@ -1126,13 +1135,14 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" data-bk="json" style="display: none;">📄 نسخة كاملة (.json)</button>
       <button type="button" data-bk="enc" style="display: none;">🔐 نسخة مشفرة بكلمة سر</button>
       <button type="button" data-bk="restoreEnc" style="display: none;">🔓 استعادة نسخة مشفرة</button>
-      <button type="button" data-bk="linkFolder" style="display: none;">📁 ربط مجلد حفظ (Dropbox / فلاشة)</button>
-      <button type="button" data-bk="saveFolder" style="display: none;">💾 حفظ للمجلد المربوط</button>
+      <button type="button" data-bk="linkFolder" style="display: none;">📁 ربط مجلد حفظ (كمبيوتر / فلاشة)</button>
+      <button type="button" data-bk="saveFolder" style="display: none;">💾 حفظ في فولدر أختاره</button>
       <button type="button" data-bk="zip" style="display: none;">📦 كل الملفات (.zip)</button>
       <button type="button" data-bk="docx" style="display: none;">📝 نسخة Word (.docx)</button>
       <button type="button" data-bk="compare" style="display: none;">🔍 مقارنة بنسخة</button>
       <button type="button" data-bk="html" style="display: none;">⬇️ تحميل إندكس (.html)</button>
     </div>
+    <div class="muted" id="bkFolderStatus" style="margin-top:6px">على الآيفون مفيش ربط فولدر ثابت، «حفظ في فولدر أختاره» هيفتح الملفات وتختار الفولدر كل مرة، والآيفون بيفتكر آخر فولدر</div>
     <div class="sub-h" style="margin-top:10px">تصدير الجداول التفصيلية (Excel / CSV / SQL)</div>
     <div class="bk-grid">
       <button type="button" data-bk="xlsxItem" style="display: none;">البنود (.xlsx)</button>
@@ -1144,7 +1154,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" data-bk="sql" style="display: none;">نسخة (.sql)</button>
     </div>
     <div class="sub-h" style="margin-top:10px">☁️ جوجل والإيميل والكلاود وكل برامج النت</div>
-    <div class="muted" style="margin-bottom:6px">هيفتح قائمة المشاركة بتاعة الجهاز، اختار منها البرنامج. لو المشاركة مش متاحة النسخة هتتحمل ويفتح موقع الخدمة عشان ترفعها.</div>
+    <div class="muted" style="margin-bottom:6px">كل زرار بيجهز نسخة كاملة وبيفتح قائمة المشاركة، اختار منها البرنامج. لو البرنامج مش ظاهر في القائمة اختار «حفظ في الملفات» واحفظها في فولدره. على الكمبيوتر النسخة هتنزل ويفتح موقع الخدمة عشان ترفعها.</div>
     <div class="bk-grid">
       <button type="button" data-bk="cloud:drive" style="display: none;">🟢 Google Drive</button>
       <button type="button" data-bk="cloud:gmail" style="display: none;">✉️ Gmail</button>
@@ -1161,11 +1171,11 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     <div class="bk-restore">
       <div><b>استعادة نسخة احتياطية</b> (.json / .xlsx / .docx / .csv / .bak / .khazinaBackup3 / .zip / .sql / مشفرة)</div>
       <button type="button" data-bk="restore" style="display: none;">اختيار ملف</button>
-      <input type="file" id="bkFile" accept=".json,.xlsx,.docx,.csv,.bak,.khazinaBackup3,.sahlBackup3,.zip,.sql,.khazinaEnc" style="display:none">
-      <input type="file" id="bkCompareFile" accept=".json,.xlsx,.docx,.csv,.bak,.khazinaBackup3,.sahlBackup3,.zip,.sql,.khazinaEnc" style="display:none">
+      <input type="file" id="bkFile" style="display:none">
+      <input type="file" id="bkCompareFile" style="display:none">
     </div>
     <div class="sub-h" style="margin-top:10px">⏪ استرجاع البيانات لتاريخ محدد</div>
-    <div class="muted" style="margin-bottom:6px">البرنامج بيحفظ نسخة تلقائية كل يوم. اختار اليوم ويرجع البيانات زي ما كانت فيه.</div>
+    <div class="muted" style="margin-bottom:6px">البرنامج بيحفظ نسخة تلقائية كل يوم. اختار اليوم ويرجع البيانات زي ما كانت فيه. الاسترجاع والحذف بيطلبوا الرقم السري للتأكيد.</div>
     <div class="row">
       <div class="field"><label for="bkDate">التاريخ</label><input type="date" id="bkDate" disabled=""></div>
       <button type="button" id="btnBkDate" style="display: none;">⏪ استرجاع لهذا التاريخ</button>
@@ -1199,7 +1209,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync" style="display: none;">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 29)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 32)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off" disabled=""></div>
@@ -1236,9 +1246,21 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 </div></div>
 
 <div id="autoBkBanner" style="display:none">
-  <span>⏰ اتعملت النسخة الأوتوماتيك، ابعتها لجوجل وكل المواقع</span>
-  <button type="button" id="btnAutoCloud" style="display: none;">☁️ إرسال لكل المواقع</button>
+  <span id="autoBkTxt">⏰ اتعملت النسخة الأوتوماتيك</span>
+  <button type="button" id="btnAutoCloud" style="display: none;">💾 حفظ / إرسال النسخة</button>
   <button type="button" class="ghost" id="btnAutoHide">إخفاء</button>
+</div>
+<div id="pinConfirmModal" style="display:none">
+  <div class="closebk-card">
+    <div style="font-size:15px;font-weight:900;margin-bottom:6px">🔐 تأكيد بالرقم السري</div>
+    <div class="muted" id="pinConfirmTxt" style="margin-bottom:12px"></div>
+    <div class="field"><label for="pinConfirmIn">الرقم السري</label><input id="pinConfirmIn" type="password" inputmode="numeric" autocomplete="off" placeholder="اكتب الرقم السري"></div>
+    <div class="msg" id="pinConfirmMsg"></div>
+    <div class="row" style="gap:8px;margin-top:10px">
+      <button type="button" id="btnPinConfirmYes" style="flex:1">✅ تأكيد</button>
+      <button type="button" class="ghost" id="btnPinConfirmNo" style="flex:1">إلغاء</button>
+    </div>
+  </div>
 </div>
 <div id="closeBkModal" style="display:none">
   <div class="closebk-card">
@@ -1286,7 +1308,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 </div>
 <script>
 (function(){
-  var DEFAULT_THEME={in:'#1d4fff',out:'#ff2d3d',tr:'#ffd21f',bg:'#f5f6fa',ink:'#111318',dayBg:'#f5f6fa',dayInk:'#111318',nightBg:'#0b1020',nightInk:'#f2f5ff',textFix:1};
+  var DEFAULT_THEME={in:'#e07ea5',out:'#9a9cda',tr:'#ffd21f',bg:'#f5f6fa',ink:'#111318',dayBg:'#f5f6fa',dayInk:'#111318',nightBg:'#0b1020',nightInk:'#f2f5ff',textFix:1};
   var LSK='kz4_', DAY=864e5, SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
   var EMERGENCY_HASH='9bf1a630';
   var PERMS=[
@@ -1553,7 +1575,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     document.documentElement.setAttribute('data-scheme',scheme);
     var r=document.documentElement.style;
     r.setProperty('--in',theme.in); r.setProperty('--out',theme.out); r.setProperty('--tr',theme.tr);
-    r.setProperty('--in-tx',readableTx(theme.in,dark)); r.setProperty('--out-tx',readableTx(theme.out,dark));
+    var txFix=!(theme.textFix===0||theme.textFix===false);
+    r.setProperty('--in-tx',(dark||!txFix)?'#e07ea5':'#c94f82'); r.setProperty('--out-tx',(dark||!txFix)?'#9a9cda':'#5f63c8');
     r.setProperty('--bg',bg); r.setProperty('--ink',ink);
     var meta=document.getElementById('metaThemeColor');
     if(meta) meta.setAttribute('content',bg);
@@ -1766,7 +1789,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if($('aiSpeakBtn')) $('aiSpeakBtn').style.display=perm('aiSpeak')?'':'none';
     document.querySelectorAll('[data-bk]').forEach(function(b){
       var k=b.getAttribute('data-bk'), ok=true;
-      if(k==='restore'||k==='restoreEnc') ok=perm('restoreBackup');
+      if(k==='phone') ok=perm('makeBackup');
+      else if(k==='emailFull') ok=perm('cloudBackup')||perm('makeBackup');
+      else if(k==='restore'||k==='restoreEnc') ok=perm('restoreBackup');
       else if(k.indexOf('cloud:')===0) ok=perm('cloudBackup');
       else if(k==='enc') ok=perm('encryptedBackup');
       else if(k==='html') ok=perm('downloadIndex');
@@ -4341,25 +4366,61 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   /* ---------- backup / restore / cloud ---------- */
   var linkedDir=null;
   function bkMsg(t,ok){ setMsg('bkMsg',t,ok); }
-  function bkName(ext){ var d=new Date(); return 'khazina-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.'+ext; }
+  function bkName(ext){ var d=new Date(); return 'khazina-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.'+ext; }
   function bkPayload(){ return {app:'khazina',kind:'full-backup',version:3,ts:Date.now(),S:JSON.parse(JSON.stringify(S)),theme:theme,adminHash:adminHash,factoryHash:factoryHash,pinnedBoxId:pinnedBoxId,colOrder:colOrder,colWidths:colWidths}; }
   function bkJson(){ return JSON.stringify(bkPayload(),null,1); }
   function b64e(s){ return btoa(unescape(encodeURIComponent(s))); }
   function b64d(s){ return decodeURIComponent(escape(atob(s.replace(/\s/g,'')))); }
-  function dl(blob,name){
+  function isIOS(){ return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+  function fmtSize(n){ return n<1024?n+' بايت':n<1048576?Math.round(n/102.4)/10+' كيلو':Math.round(n/104857.6)/10+' ميجا'; }
+  var pendingBk=null;
+  function setPending(blob,name,hint,banner){
+    pendingBk={blob:blob,name:name,hint:hint||''};
+    if($('bkReady')){ $('bkReady').style.display='flex';
+      $('bkReadyTxt').textContent='النسخة جاهزة: '+name+' ('+fmtSize(blob.size)+')'; }
+    if(banner){ $('autoBkTxt').textContent='⏰ النسخة جاهزة: '+name+' ('+fmtSize(blob.size)+')';
+      $('autoBkBanner').style.display='flex'; }
+  }
+  function clearPending(){
+    pendingBk=null;
+    if($('bkReady')) $('bkReady').style.display='none';
+    $('autoBkBanner').style.display='none';
+  }
+  function canShareFile(blob,name){
+    try{ return !!(navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:blob.type||'application/octet-stream'})]})); }
+    catch(e){ return false; }
+  }
+  function downloadBlob(blob,name){
     var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },4000);
-    bkMsg('اتعملت النسخة: '+name,true);
   }
-  function dlText(text,name,type){ dl(new Blob(['\ufeff'+text],{type:type||'text/plain;charset=utf-8'}),name); }
-  async function shareFile(blob,name,title){
-    try{
-      var f=new File([blob],name,{type:blob.type||'application/octet-stream'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:title||'نسخة الخزينة الاحتياطية',text:'نسخة احتياطية من برنامج الخزينة'}); bkMsg('اختار البرنامج اللي هتحفظ فيه النسخة',true); return true; }
-    }catch(e){ if(e&&e.name==='AbortError') return true; }
-    dl(blob,name); return false;
+  async function saveBlob(blob,name,opts){
+    opts=opts||{};
+    if(canShareFile(blob,name)&&(isIOS()||opts.forceShare)){
+      try{
+        if(opts.hint) bkMsg(opts.hint,true);
+        await navigator.share({files:[new File([blob],name,{type:blob.type||'application/octet-stream'})],
+          title:opts.title||'نسخة الخزينة الاحتياطية',text:'نسخة احتياطية كاملة من برنامج الخزينة: '+name});
+        clearPending();
+        bkMsg('تمام ✅ النسخة خرجت: '+name,true);
+        return 'shared';
+      }catch(e){
+        if(e&&e.name==='AbortError'){ bkMsg('اتلغى الحفظ، النسخة ما اتحفظتش',false); return 'cancelled'; }
+        setPending(blob,name,opts.hint,opts.banner);
+        bkMsg('النسخة جاهزة، دوس «حفظ / إرسال» اللي ظهرت',true);
+        return 'pending';
+      }
+    }
+    downloadBlob(blob,name);
+    clearPending();
+    bkMsg('نزلت على الجهاز: '+name+'، هتلاقيها في التنزيلات',true);
+    return 'downloaded';
   }
+  function dl(blob,name,opts){ return saveBlob(blob,name,opts); }
+  function dlText(text,name,type,opts){ return saveBlob(new Blob(['\ufeff'+text],{type:type||'text/plain;charset=utf-8'}),name,opts); }
+  function shareFile(blob,name,title,hint){ return saveBlob(blob,name,{forceShare:true,title:title,hint:hint}); }
+  function fullJsonBlob(){ return new Blob([bkJson()],{type:'application/json'}); }
   function csvEsc(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
   function movesRows(){
     var bal=balances();
@@ -4390,7 +4451,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var crc=0xFFFFFFFF; for(var i=0;i<bytes.length;i++) crc=CRC_T[(crc^bytes[i])&255]^(crc>>>8);
     return (crc^0xFFFFFFFF)>>>0;
   }
-  function zipBlob(files){
+  function zipBlob(files,type){
     var enc=new TextEncoder(), parts=[], central=[], offset=0;
     files.forEach(function(f){
       var name=enc.encode(f.name), data=typeof f.data==='string'?enc.encode(f.data):f.data, crc=crc32(data);
@@ -4409,7 +4470,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var end=new DataView(new ArrayBuffer(22));
     end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
     end.setUint32(12,cdSize,true); end.setUint32(16,offset,true);
-    return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
+    return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:type||'application/zip'});
   }
   async function unzip(buf){
     var v=new DataView(buf), u=new Uint8Array(buf), out={}, dec=new TextDecoder();
@@ -4428,7 +4489,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   function xmlEsc(s){ return esc(s); }
   function sheetXml(rows){
     var body=rows.map(function(r,ri){ return '<row r="'+(ri+1)+'">'+r.map(function(c,ci){
-      var ref=String.fromCharCode(65+ci)+(ri+1);
+      var col='',n=ci+1; while(n>0){ var r=(n-1)%26; col=String.fromCharCode(65+r)+col; n=Math.floor((n-1)/26); } var ref=col+(ri+1);
       return typeof c==='number'?'<c r="'+ref+'"><v>'+c+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(c)+'</t></is></c>';
     }).join('')+'</row>'; }).join('');
     return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+body+'</sheetData></worksheet>';
@@ -4442,7 +4503,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>'},
       {name:'xl/worksheets/sheet1.xml',data:sheetXml(rows)},
       {name:'xl/worksheets/sheet2.xml',data:sheetXml(chunks)}
-    ]);
+    ],'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   }
   function docxBlob(){
     var rows=movesRows();
@@ -4456,7 +4517,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       {name:'[Content_Types].xml',data:'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
       {name:'_rels/.rels',data:'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
       {name:'word/document.xml',data:doc}
-    ]);
+    ],'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   }
   function allZipBlob(){
     return zipBlob([
@@ -4515,7 +4576,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   }
   async function payloadFromFile(file){
     var name=file.name.toLowerCase(), buf=await file.arrayBuffer(), text=new TextDecoder().decode(buf);
-    if(/\.(zip|xlsx|docx)$/.test(name)){
+    var magic=new Uint8Array(buf.slice(0,2));
+    if(/\.(zip|xlsx|docx)$/.test(name)||(magic[0]===0x50&&magic[1]===0x4B)){
       var files=await unzip(buf), dec=new TextDecoder();
       for(var k in files){
         var tx=dec.decode(files[k]);
@@ -4540,10 +4602,35 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if(obj&&obj.moves) return {app:'khazina',S:obj};
     throw new Error('unknown');
   }
+  var pinConfirmResolve=null;
+  function confirmSecret(txt){
+    return new Promise(function(res){
+      if(!adminHash&&!(currentUser&&currentUser.pinHash)) return res(true);
+      pinConfirmResolve=res;
+      $('pinConfirmTxt').textContent=txt;
+      $('pinConfirmIn').value='';
+      setMsg('pinConfirmMsg','',true);
+      $('pinConfirmModal').style.display='flex';
+      setTimeout(function(){ $('pinConfirmIn').focus(); },60);
+    });
+  }
+  function closePinConfirm(ok){
+    $('pinConfirmModal').style.display='none';
+    var r=pinConfirmResolve; pinConfirmResolve=null;
+    if(r) r(ok);
+  }
+  $('btnPinConfirmYes').addEventListener('click',function(){
+    var pin=$('pinConfirmIn').value.trim();
+    if((adminHash&&hashPin(pin)===adminHash)||(currentUser&&currentUser.pinHash&&hashPin(pin)===currentUser.pinHash)) closePinConfirm(true);
+    else{ setMsg('pinConfirmMsg','الرقم السري غلط، ما اتنفذش حاجة',false); $('pinConfirmIn').select(); }
+  });
+  $('btnPinConfirmNo').addEventListener('click',function(){ closePinConfirm(false); });
+  $('pinConfirmIn').addEventListener('keydown',function(e){ if(e.key==='Enter') $('btnPinConfirmYes').click(); });
   async function applyPayload(p,label){
     if(!p||!p.S||!Array.isArray(p.S.moves)) throw new Error('bad');
     var sum='النسخة فيها: '+(p.S.moves||[]).length+' حركة، '+(p.S.boxes||[]).length+' خزنة، '+(p.S.accounts||[]).length+' حساب، '+(p.S.items||[]).length+' بند.';
     if(!confirm(sum+'\nهيتم استبدال بيانات البرنامج الحالية بالنسخة دي. موافق؟')){ bkMsg('اتلغت الاستعادة',false); return; }
+    if(!await confirmSecret('استرجاع '+(label||'النسخة')+' هيستبدل البيانات الحالية كلها. اكتب الرقم السري للتأكيد.')){ bkMsg('اتلغت الاستعادة، الرقم السري ما اتأكدش',false); return; }
     saveSnapshot(true);
     var cols=['boxes','accounts','items','moves','users'];
     for(var ci=0;ci<cols.length;ci++){
@@ -4578,21 +4665,69 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return '<div class="bk-snap"><span>'+esc(d)+'</span><button type="button" data-snap="'+esc(d)+'">استرجاع</button>'+(perm('deleteSnapshot')?'<button type="button" data-snapdel="'+esc(d)+'">حذف</button>':'')+'</div>';
     }).join(''):'<div class="muted">لا توجد نسخ تلقائية بعد</div>';
   }
+  function renderFolderStatus(){
+    var el=$('bkFolderStatus'); if(!el) return;
+    el.textContent=linkedDir?('📁 الفولدر المربوط: '+linkedDir.name+'، زرار «حفظ في فولدر أختاره» هيحفظ فيه على طول')
+      :((window.showDirectoryPicker&&!isIOS())?'لسه ما ربطتش فولدر على الجهاز ده'
+        :'على الآيفون مفيش ربط فولدر ثابت، «حفظ في فولدر أختاره» هيفتح الملفات وتختار الفولدر كل مرة، والآيفون بيفتكر آخر فولدر');
+  }
+  function idbDir(save,handle){
+    return new Promise(function(res){
+      try{
+        var rq=indexedDB.open('khazina-dir',1);
+        rq.onupgradeneeded=function(){ rq.result.createObjectStore('handles'); };
+        rq.onerror=function(){ res(null); };
+        rq.onsuccess=function(){
+          var db=rq.result, tx=db.transaction('handles',save?'readwrite':'readonly'), st=tx.objectStore('handles');
+          var op=save?st.put(handle,'linkedDir'):st.get('linkedDir');
+          op.onsuccess=function(){ res(op.result||null); };
+          op.onerror=function(){ res(null); };
+        };
+      }catch(e){ res(null); }
+    });
+  }
+  async function writeLinkedFolder(){
+    if(!linkedDir) return false;
+    try{
+      if(linkedDir.queryPermission&&await linkedDir.queryPermission({mode:'readwrite'})!=='granted'){
+        if(!linkedDir.requestPermission||await linkedDir.requestPermission({mode:'readwrite'})!=='granted') return false;
+      }
+      var name=bkName('json');
+      var fh=await linkedDir.getFileHandle(name,{create:true});
+      var w=await fh.createWritable(); await w.write(bkJson()); await w.close();
+      bkMsg('اتحفظت في فولدر «'+linkedDir.name+'»: '+name+' ✅',true);
+      return true;
+    }catch(e){ return false; }
+  }
+  if(window.showDirectoryPicker&&!isIOS()) idbDir(false).then(function(h){ if(h){ linkedDir=h; renderFolderStatus(); } });
+  renderFolderStatus();
   function cloudGo(kind){
-    var blob=new Blob([bkJson()],{type:'application/json'}), name=bkName('json');
-    var urls={drive:'https://drive.google.com/drive/my-drive',gmail:'https://mail.google.com/mail/u/0/#inbox',
+    var blob=fullJsonBlob(), name=bkName('json');
+    var hints={
+      drive:'اختار Google Drive من القائمة، أو «حفظ في الملفات» واحفظها في فولدر Drive',
+      gmail:'اختار Gmail من القائمة، هتلاقي النسخة مرفقة، اكتب إيميلك وابعت',
+      email:'اختار Mail أو Gmail من القائمة، هتلاقي النسخة مرفقة، اكتب إيميلك وابعت',
+      icloud:'اختار «حفظ في الملفات» وبعدين iCloud Drive والفولدر اللي يعجبك',
+      dropbox:'اختار Dropbox من القائمة، لو مش ظاهر اختار «حفظ في الملفات» واحفظها في فولدر Dropbox',
+      onedrive:'اختار OneDrive من القائمة، لو مش ظاهر اختار «حفظ في الملفات» واحفظها في فولدر OneDrive',
+      mega:'اختار MEGA من القائمة، لو مش ظاهر احفظها في الملفات وارفعها من تطبيق MEGA',
+      box:'اختار Box من القائمة، لو مش ظاهر احفظها في الملفات وارفعها من تطبيق Box',
+      whatsapp:'اختار واتساب وبعدين الشات اللي هتبعت له النسخة',
+      telegram:'اختار تليجرام وبعدين الشات اللي هتبعت له النسخة',
+      share:'اختار البرنامج أو «حفظ في الملفات» والفولدر اللي يعجبك'
+    };
+    var urls={drive:'https://drive.google.com/drive/my-drive',
+      gmail:'https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('نسخة الخزينة الاحتياطية')+'&body='+encodeURIComponent('ارفِق ملف النسخة اللي نزل على الجهاز: '+name),
       icloud:'https://www.icloud.com/iclouddrive',dropbox:'https://www.dropbox.com/home',
       onedrive:'https://onedrive.live.com/',mega:'https://mega.nz/',box:'https://www.box.com/'};
-    if(kind==='email'){
-      shareFile(blob,name,'نسخة الخزينة').then(function(shared){
-        if(!shared) location.href='mailto:?subject='+encodeURIComponent('نسخة الخزينة الاحتياطية')+'&body='+encodeURIComponent('النسخة اتحملت على الجهاز، ارفقها في الإيميل ده: '+name);
-      });
-      return;
+    if(canShareFile(blob,name)&&(isIOS()||kind==='whatsapp'||kind==='telegram'||kind==='share'||kind==='email'||kind==='gmail')){
+      return saveBlob(blob,name,{forceShare:true,hint:hints[kind]||hints.share});
     }
-    if(kind==='whatsapp'||kind==='telegram'||kind==='share'){ shareFile(blob,name); return; }
-    shareFile(blob,name).then(function(shared){
-      bkMsg(shared?'اختار '+kind+' من قائمة المشاركة':'النسخة اتحملت، ارفعها على '+kind+' من الملفات',true);
-      if(!shared&&urls[kind]) window.open(urls[kind],'_blank');
+    if(urls[kind]) window.open(urls[kind],'_blank');
+    return saveBlob(blob,name).then(function(){
+      if(kind==='email') setTimeout(function(){ location.href='mailto:?subject='+encodeURIComponent('نسخة الخزينة الاحتياطية')+'&body='+encodeURIComponent('ارفِق ملف النسخة اللي نزل على الجهاز: '+name); },900);
+      else if(urls[kind]) bkMsg('النسخة نزلت وفتحنا موقع الخدمة، ارفعها من التنزيلات: '+name,true);
+      return 'downloaded';
     });
   }
   $('secBackup').addEventListener('click',async function(e){
@@ -4606,43 +4741,58 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if(k==='compare'&&!perm('compareBackup')) return bkMsg('ما عندكش صلاحية مقارنة النسخ',false);
     if((k==='zip'||k==='docx')&&!perm('exportZipWord')&&!perm('makeBackup')) return bkMsg('ما عندكش صلاحية تصدير ZIP وWord',false);
     if(/^(xlsx|csv|sql)/.test(k)&&!perm('exportTables')&&!perm('makeBackup')) return bkMsg('ما عندكش صلاحية تصدير Excel وCSV وSQL',false);
-    if(['json','bak','sahl'].indexOf(k)>=0&&!perm('makeBackup')) return bkMsg('ما عندكش صلاحية عمل نسخة احتياطية',false);
+    if(['json','bak','sahl','phone'].indexOf(k)>=0&&!perm('makeBackup')) return bkMsg('ما عندكش صلاحية عمل نسخة احتياطية',false);
+    if(k==='emailFull'&&!perm('cloudBackup')&&!perm('makeBackup')) return bkMsg('ما عندكش صلاحية النسخ على الإيميل',false);
     try{
-      if(k==='json'||k==='bak'||k==='sahl') dlText(bkJson(),bkName(k==='sahl'?'khazinaBackup3':k),'application/json');
-      else if(k==='zip') dl(allZipBlob(),bkName('zip'));
-      else if(k==='xlsxAll') dl(xlsxBlob(movesRows(),'الحركات'),bkName('xlsx'));
-      else if(k==='xlsxAcc') dl(xlsxBlob(accRows(),'الحسابات'),bkName('xlsx'));
-      else if(k==='xlsxItem') dl(xlsxBlob(itemRows(),'البنود'),bkName('xlsx'));
-      else if(k==='csv') dlText(toCsv(movesRows()),bkName('csv'),'text/csv;charset=utf-8');
-      else if(k==='csvAcc') dlText(toCsv(accRows()),bkName('csv'),'text/csv;charset=utf-8');
-      else if(k==='csvItem') dlText(toCsv(itemRows()),bkName('csv'),'text/csv;charset=utf-8');
-      else if(k==='sql') dlText(sqlText(),bkName('sql'));
-      else if(k==='docx') dl(docxBlob(),bkName('docx'));
+      if(k==='phone') await saveBlob(fullJsonBlob(),bkName('json'),{hint:'اختار «حفظ في الملفات» وبعدين الفولدر اللي يعجبك'});
+      else if(k==='emailFull') await cloudGo('email');
+      else if(k==='json'||k==='bak'||k==='sahl') await dlText(bkJson(),bkName(k==='sahl'?'khazinaBackup3':k),'application/json',{hint:'اختار «حفظ في الملفات» والفولدر اللي يعجبك'});
+      else if(k==='zip') await dl(allZipBlob(),bkName('zip'));
+      else if(k==='xlsxAll') await dl(xlsxBlob(movesRows(),'الحركات'),bkName('xlsx'));
+      else if(k==='xlsxAcc') await dl(xlsxBlob(accRows(),'الحسابات'),bkName('xlsx'));
+      else if(k==='xlsxItem') await dl(xlsxBlob(itemRows(),'البنود'),bkName('xlsx'));
+      else if(k==='csv') await dlText(toCsv(movesRows()),bkName('csv'),'text/csv;charset=utf-8');
+      else if(k==='csvAcc') await dlText(toCsv(accRows()),bkName('csv'),'text/csv;charset=utf-8');
+      else if(k==='csvItem') await dlText(toCsv(itemRows()),bkName('csv'),'text/csv;charset=utf-8');
+      else if(k==='sql') await dlText(sqlText(),bkName('sql'),'text/plain;charset=utf-8');
+      else if(k==='docx') await dl(docxBlob(),bkName('docx'));
       else if(k==='html'){
         var src='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-        dl(new Blob([src],{type:'text/html;charset=utf-8'}),'index.html');
+        await dl(new Blob([src],{type:'text/html;charset=utf-8'}),'index.html',{hint:'اختار «حفظ في الملفات» والفولدر اللي يعجبك'});
       }
       else if(k==='enc'){
         var pass=prompt('اعمل كلمة سر للنسخة المشفرة'); if(!pass) return;
         var pass2=prompt('اكتب كلمة السر تاني للتأكيد');
         if(pass!==pass2) return bkMsg('كلمتين السر مش زي بعض',false);
-        dl(await encBlob(pass),bkName('khazinaEnc'));
+        await dl(await encBlob(pass),bkName('khazinaEnc'),{hint:'اختار «حفظ في الملفات» والفولدر اللي يعجبك'});
       }
       else if(k==='restoreEnc'||k==='restore') $('bkFile').click();
       else if(k==='compare') $('bkCompareFile').click();
       else if(k==='linkFolder'){
-        if(window.showDirectoryPicker){ linkedDir=await showDirectoryPicker(); bkMsg('اتربط المجلد: '+linkedDir.name,true); }
-        else bkMsg('ربط المجلد مش متاح على الجهاز ده، استخدم «كل برامج النت» واحفظ في الملفات أو Drive أو Dropbox',false);
+        if(window.showDirectoryPicker&&!isIOS()){
+          try{ linkedDir=await showDirectoryPicker({mode:'readwrite'}); }
+          catch(e){ if(e&&e.name==='AbortError') return bkMsg('اتلغى ربط الفولدر',false); throw e; }
+          await idbDir(true,linkedDir); renderFolderStatus();
+          bkMsg('اتربط الفولدر: '+linkedDir.name+'، وهيفضل مربوط حتى لو قفلت وفتحت',true);
+        }
+        else await saveBlob(fullJsonBlob(),bkName('json'),{hint:'الآيفون ما بيربطش فولدر ثابت، اختار «حفظ في الملفات» والفولدر اللي يعجبك'});
       }
       else if(k==='saveFolder'){
-        if(!linkedDir) return bkMsg('اربط مجلد الأول',false);
-        var fh=await linkedDir.getFileHandle(bkName('json'),{create:true});
-        var w=await fh.createWritable(); await w.write(bkJson()); await w.close();
-        bkMsg('اتحفظت النسخة في المجلد المربوط ✅',true);
+        if(linkedDir&&await writeLinkedFolder()){ /* اتحفظت */ }
+        else if(window.showDirectoryPicker&&!isIOS()){
+          try{ linkedDir=await showDirectoryPicker({mode:'readwrite'}); }
+          catch(e){ if(e&&e.name==='AbortError') return bkMsg('اتلغى الحفظ',false); throw e; }
+          await idbDir(true,linkedDir); renderFolderStatus();
+          if(!await writeLinkedFolder()) bkMsg('مش قادر أكتب في الفولدر ده، جرّب فولدر تاني',false);
+        }
+        else await saveBlob(fullJsonBlob(),bkName('json'),{hint:'اختار «حفظ في الملفات» وبعدين الفولدر اللي يعجبك'});
       }
       else if(k==='snapNow'){ saveSnapshot(true); renderSnapshots(); bkMsg('اتعملت نسخة تلقائية لليوم ✅',true); }
-      else if(k.indexOf('cloud:')===0) cloudGo(k.slice(6));
+      else if(k.indexOf('cloud:')===0) await cloudGo(k.slice(6));
     }catch(err){ bkMsg('حصلت مشكلة: '+(err&&err.message||err),false); }
+  });
+  $('btnBkReady').addEventListener('click',function(){
+    if(pendingBk) saveBlob(pendingBk.blob,pendingBk.name,{forceShare:true,hint:pendingBk.hint});
   });
   $('bkFile').addEventListener('change',async function(){
     var f=this.files[0]; this.value=''; if(!f) return;
@@ -4660,10 +4810,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var bd=e.target.closest('[data-snapdel]');
     if(bd){
       if(!perm('deleteSnapshot')) return bkMsg('ما عندكش صلاحية حذف نسخة تلقائية',false);
-      if(confirm('تحذف نسخة يوم '+bd.getAttribute('data-snapdel')+'؟')){
+      if(await confirmSecret('تحذف نسخة يوم '+bd.getAttribute('data-snapdel')+' نهائياً؟ مش هتقدر تسترجعها بعد كده. اكتب الرقم السري للتأكيد.')){
         try{ localStorage.removeItem(LSK+'snap_'+bd.getAttribute('data-snapdel')); }catch(err){}
         renderSnapshots(); bkMsg('اتحذفت النسخة',true);
-      }
+      }else bkMsg('اتلغى الحذف',false);
       return;
     }
     var b=e.target.closest('[data-snap]'); if(!b) return;
@@ -4735,13 +4885,12 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     autoBk.lastAuto=slot;
     bkSlots().forEach(function(s){ if(!s.daily&&(slotTime(0,s.t)===slot||slotTime(-1,s.t)===slot)) autoBk[s.k+'on']=false; });
     saveAutoBk(); saveSnapshot(true); renderSnapshots();
-    var blob=new Blob([bkJson()],{type:'application/json'}), name=bkName('json');
-    if(autoBk.folder&&linkedDir){
-      try{ var fh=await linkedDir.getFileHandle(name,{create:true}); var w=await fh.createWritable(); await w.write(bkJson()); await w.close(); }catch(e){}
-    }
-    if(autoBk.device) dl(blob,name);
-    if(autoBk.cloud) $('autoBkBanner').style.display='';
-    bkMsg('اتعملت النسخة الأوتوماتيك ✅',true);
+    var savedFolder=false;
+    if(autoBk.folder&&linkedDir) savedFolder=await writeLinkedFolder();
+    if(autoBk.device||autoBk.cloud||(autoBk.folder&&!savedFolder)){
+      setPending(fullJsonBlob(),bkName('json'),'اختار «حفظ في الملفات» والفولدر، أو Mail وGmail للإيميل',true);
+      bkMsg('اتعملت النسخة الأوتوماتيك جوه البرنامج، دوس «حفظ / إرسال» عشان تطلع بره',true);
+    }else bkMsg('اتعملت النسخة الأوتوماتيك ✅',true);
   }
   function checkAutoBk(){
     if(!bkSlots().length) return;
@@ -4764,8 +4913,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     });
   });
   $('btnAutoCloud').addEventListener('click',function(){
-    $('autoBkBanner').style.display='none';
-    shareFile(new Blob([bkJson()],{type:'application/json'}),bkName('json'),'نسخة الخزينة الأوتوماتيك');
+    if(pendingBk) saveBlob(pendingBk.blob,pendingBk.name,{forceShare:true,hint:pendingBk.hint,banner:true});
+    else saveBlob(fullJsonBlob(),bkName('json'),{forceShare:true,hint:'اختار «حفظ في الملفات» والفولدر، أو Mail وGmail للإيميل'});
   });
   $('btnAutoHide').addEventListener('click',function(){ $('autoBkBanner').style.display='none'; });
   renderAutoBk(); checkAutoBk(); setInterval(checkAutoBk,20000);
@@ -4781,9 +4930,9 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   });
   $('btnCloseBkYes').addEventListener('click',async function(){
     $('closeBkModal').style.display='none'; saveSnapshot(true);
-    if(linkedDir){ try{ var fh=await linkedDir.getFileHandle(bkName('json'),{create:true}); var w=await fh.createWritable(); await w.write(bkJson()); await w.close(); }catch(e){} }
-    dl(new Blob([bkJson()],{type:'application/json'}),bkName('json'));
-    setTimeout(lockProgram,600);
+    if(linkedDir&&await writeLinkedFolder()) return lockProgram();
+    var r=await saveBlob(fullJsonBlob(),bkName('json'),{hint:'اختار «حفظ في الملفات» والفولدر، أو Mail وGmail للإيميل',banner:true});
+    if(r!=='pending') lockProgram();
   });
   $('btnCloseBkNo').addEventListener('click',function(){ $('closeBkModal').style.display='none'; lockProgram(); });
   $('btnCloseBkCancel').addEventListener('click',function(){ $('closeBkModal').style.display='none'; });
@@ -5090,8 +5239,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return syncStatus('البرنامج مفتوح من ملف. افتحه من رابط https زي GitHub Pages وبعدين اعرض QR من هناك',false);
     var base=location.href.split('#')[0].split('?')[0];
     var link=(setup.cfg.projectId===DEFAULT_FB_CFG.projectId)
-      ? base+'?v=29#join='+setup.code
-      : base+'?v=29#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
+      ? base+'?v=32#join='+setup.code
+      : base+'?v=32#sync='+b64uEncode({cfg:setup.cfg,code:setup.code});
     syncStatus('بيرسم QR…');
     var draw=function(){
       try{
