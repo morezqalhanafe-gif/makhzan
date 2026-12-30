@@ -609,7 +609,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
 .chat-msg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @keyframes topJiggle{0%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}100%{transform:rotate(-1.6deg)}}
 #topRow.top-editing .ghost{animation:topJiggle .28s infinite;outline:2px dashed rgba(255,255,255,.65);outline-offset:2px;touch-action:none}
-#topRow .ghost.top-drag{opacity:.55;animation:none}
+#topRow .ghost.top-sel{animation:none;outline:3px solid #ffd60a;transform:scale(1.06)}
 .rc-card{background:var(--sheet);color:var(--ink);border-radius:16px;padding:14px;width:100%;max-width:430px;max-height:88vh;display:flex;flex-direction:column;gap:8px}
 .ring-user{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer}
 .ring-user input{width:20px;height:20px;flex:0 0 auto}
@@ -763,6 +763,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       <button type="button" class="ghost" id="btnLock">🔒 قفل</button>
       <button type="button" class="ghost" id="btnChat" title="دردشة مع المستخدمين">💬 دردشة <span class="chat-badge" id="chatBadge" style="display:none"></span></button>
       <button type="button" id="btnTopDone" style="display:none">✅ تم</button>
+      <span id="topHint" style="display:none;font-size:13px;font-weight:800">دوس أيقونة وبعدين دوس اللي عايز تبدل معاها</span>
     </div>
   </div>
   <div id="notice"></div>
@@ -1233,7 +1234,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 48)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 50)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -2744,36 +2745,43 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   });
   $('btnRingSend').addEventListener('click',sendRing);
 
-  /* تحرير ترتيب أيقونات فوق بالسحب، ما عدا داخل باسم */
+  /* تحرير ترتيب أيقونات فوق: دوسة ودوسة للتبديل، ما عدا داخل باسم */
   (function(){
     var IDS=['btnGlobalSearch','btnCalc','btnSettings','btnLock','btnChat'];
     var row=$('topRow'); if(!row) return;
     function btns(){ return IDS.map(function(id){return $(id);}).filter(Boolean); }
     try{
-      var saved=JSON.parse(localStorage.getItem(LSK+'topOrder')||'[]');
-      saved.concat(IDS).forEach(function(id){
+      var saved=JSON.parse(localStorage.getItem(LSK+'topOrder')||'[]')
+        .filter(function(id){return IDS.indexOf(id)>=0;});
+      saved.concat(IDS.filter(function(id){return saved.indexOf(id)<0;})).forEach(function(id){
         var b=$(id); if(b) row.insertBefore(b,$('btnTopDone'));
       });
     }catch(e){}
-    var editing=false, pressTimer=null, pressBtn=null, sx=0, sy=0, dragBtn=null, justEdited=false;
+    var editing=false, selected=null, pressTimer=null, sx=0, sy=0, justEdited=false;
     function saveOrder(){
       try{ localStorage.setItem(LSK+'topOrder',JSON.stringify(
-        btns().sort(function(a,b){
-          return Array.prototype.indexOf.call(row.children,a)-Array.prototype.indexOf.call(row.children,b);
-        }).map(function(b){return b.id;}))); }catch(e){}
+        Array.prototype.slice.call(row.children)
+          .filter(function(el){return IDS.indexOf(el.id)>=0;})
+          .map(function(el){return el.id;}))); }catch(e){}
+    }
+    function select(b){
+      btns().forEach(function(x){ x.classList.remove('top-sel'); });
+      selected=b;
+      if(b) b.classList.add('top-sel');
     }
     function setEditing(on){
-      editing=on;
+      editing=on; select(null);
       row.classList.toggle('top-editing',on);
       $('btnTopDone').style.display=on?'':'none';
+      $('topHint').style.display=on?'':'none';
       if(on){ try{ if(navigator.vibrate) navigator.vibrate(50); }catch(e){} }
       else saveOrder();
     }
     row.addEventListener('pointerdown',function(e){
+      if(editing) return;
       var b=e.target.closest?e.target.closest('button.ghost'):null;
       if(!b||IDS.indexOf(b.id)<0) return;
-      if(editing){ dragBtn=b; b.classList.add('top-drag'); return; }
-      pressBtn=b; sx=e.clientX; sy=e.clientY;
+      sx=e.clientX; sy=e.clientY;
       clearTimeout(pressTimer);
       pressTimer=setTimeout(function(){ justEdited=true; setEditing(true); },550);
     });
@@ -2781,20 +2789,22 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       if(pressTimer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){
         clearTimeout(pressTimer); pressTimer=null;
       }
-      if(!editing||!dragBtn) return;
-      var el=document.elementFromPoint(e.clientX,e.clientY);
-      var t=el&&el.closest?el.closest('button.ghost'):null;
-      if(!t||t===dragBtn||IDS.indexOf(t.id)<0) return;
-      var kids=Array.prototype.slice.call(row.children);
-      if(kids.indexOf(dragBtn)<kids.indexOf(t)) row.insertBefore(dragBtn,t.nextSibling);
-      else row.insertBefore(dragBtn,t);
     });
-    document.addEventListener('pointerup',function(){
-      clearTimeout(pressTimer); pressTimer=null;
-      if(dragBtn){ dragBtn.classList.remove('top-drag'); dragBtn=null; saveOrder(); }
-    });
+    document.addEventListener('pointerup',function(){ clearTimeout(pressTimer); pressTimer=null; });
     row.addEventListener('click',function(e){
-      if(editing||justEdited){ e.preventDefault(); e.stopPropagation(); justEdited=false; }
+      var b=e.target.closest?e.target.closest('button.ghost'):null;
+      if(justEdited){ e.preventDefault(); e.stopPropagation(); justEdited=false; return; }
+      if(!editing||!b||IDS.indexOf(b.id)<0) return;
+      e.preventDefault(); e.stopPropagation();
+      if(!selected){ select(b); return; }
+      if(selected===b){ select(null); return; }
+      var a=selected, ph=document.createComment('swap');
+      row.insertBefore(ph,a);
+      row.insertBefore(a,b);
+      row.insertBefore(b,ph);
+      ph.remove();
+      select(null); saveOrder();
+      try{ if(navigator.vibrate) navigator.vibrate(40); }catch(err){}
     },true);
     $('btnTopDone').addEventListener('click',function(){ setEditing(false); });
   })();
