@@ -1234,7 +1234,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 55)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 56)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -2284,21 +2284,28 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     seenAlerts=a.slice(-200);
     try{ localStorage.setItem(LSK+'seenAlerts',JSON.stringify(seenAlerts)); }catch(e){}
   }
-  function beepRing(){
+  function playTones(notes){
     try{
       var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
       if(!ringAudio) ringAudio=new AC();
-      if(ringAudio.state==='suspended') ringAudio.resume();
-      [0,350].forEach(function(off){
-        var o=ringAudio.createOscillator(), g=ringAudio.createGain();
-        o.type='sine'; o.frequency.value=off?880:1175;
-        g.gain.setValueAtTime(.25,ringAudio.currentTime+off/1000);
-        g.gain.exponentialRampToValueAtTime(.001,ringAudio.currentTime+off/1000+.3);
-        o.connect(g); g.connect(ringAudio.destination);
-        o.start(ringAudio.currentTime+off/1000); o.stop(ringAudio.currentTime+off/1000+.32);
-      });
+      var go=function(){
+        notes.forEach(function(n){
+          var o=ringAudio.createOscillator(), g=ringAudio.createGain();
+          o.type='sine'; o.frequency.value=n[0];
+          var t=ringAudio.currentTime+n[1]/1000;
+          g.gain.setValueAtTime(n[3]||.25,t);
+          g.gain.exponentialRampToValueAtTime(.001,t+n[2]/1000);
+          o.connect(g); g.connect(ringAudio.destination);
+          o.start(t); o.stop(t+n[2]/1000+.03);
+        });
+      };
+      if(ringAudio.state==='suspended'){ var p=ringAudio.resume(); if(p&&p.then) p.then(go).catch(go); else go(); }
+      else go();
     }catch(e){}
-    try{ if(navigator.vibrate) navigator.vibrate([300,150,300]); }catch(e){}
+  }
+  function beepRing(){
+    playTones([[1175,0,300],[880,350,300],[1175,700,300]]);
+    try{ if(navigator.vibrate) navigator.vibrate([350,150,350,150,350]); }catch(e){}
   }
   function stopRingSound(){
     if(ringTimer){ clearInterval(ringTimer); ringTimer=null; }
@@ -2306,8 +2313,8 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   }
   function showRingIn(a){
     ringFromId=a.from;
-    $('ringInTitle').textContent=(a.fromName||'حد')+' بيرن عليك 🔔';
-    $('ringInTxt').textContent=(a.kind==='reply'?'عايزك ترد عليه ↩️':a.kind==='focus'?'عايزك تركز 👀':'بيرن عليك، افتح الدردشة')+' · '+timeStr(a.ts);
+    $('ringInTitle').textContent=(a.fromName||'حد')+(a.kind==='call'?' بيتصل بيك 📞':' بيرن عليك 🔔');
+    $('ringInTxt').textContent=(a.kind==='reply'?'عايزك ترد عليه ↩️':a.kind==='focus'?'عايزك تركز 👀':a.kind==='call'?'مكالمة جاية، استنى شاشة الرد':'بيرن عليك، افتح الدردشة')+' · '+timeStr(a.ts);
     $('ringInModal').style.display='flex';
     stopRingSound(); beepRing();
     var n=0;
@@ -2317,11 +2324,13 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if(!loggedIn()) return;
     var seen=loadSeenAlerts(), me=myId(), now=Date.now();
     var fresh=S.alerts.filter(function(a){
-      return a&&a.from!==me&&Array.isArray(a.to)&&a.to.indexOf(me)>=0&&seen.indexOf(a.id)<0&&a.ts>now-12e4;
+      return a&&a.from!==me&&Array.isArray(a.to)&&a.to.indexOf(me)>=0&&seen.indexOf(a.id)<0&&a.ts>now-18e4;
     }).sort(function(x,y){return x.ts-y.ts;});
     if(!fresh.length) return;
     fresh.forEach(function(a){ markAlertSeen(a.id); });
-    showRingIn(fresh[fresh.length-1]);
+    var last=fresh[fresh.length-1];
+    if(last.kind==='msg') dingMsg();
+    else showRingIn(last);
   }
   function chatReadKey(){ return LSK+'chatRead_'+myId(); }
   function markChatRead(){ try{ localStorage.setItem(chatReadKey(),String(Date.now())); }catch(e){} renderChatBadge(); }
@@ -2397,6 +2406,10 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     $('btnChatAttach').textContent=id?'✖':'📎';
     if(id){ setMsg('chatMsg','بتعدل رسالة، دوس حفظ التعديل أو ✖ للإلغاء',true); $('chatIn').focus(); }
   }
+  function notifyMsgAlert(){
+    var ids=chatTo==='all'?peopleList().map(function(x){return x.id;}):[chatTo];
+    if(ids.length) put('alerts',{id:genId(),from:myId(),fromName:myName(),to:ids,kind:'msg',ts:Date.now()}).catch(function(){});
+  }
   function sendChat(){
     var t=$('chatIn').value.trim(); if(!t) return;
     if(editingId){
@@ -2410,42 +2423,39 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       return;
     }
     $('chatIn').value='';
-    put('chats',{id:genId(),from:myId(),fromName:myName(),to:chatTo,text:t,ts:Date.now()}).then(function(){
+    put('chats',{id:genId(),from:myId(),fromName:myName(),to:chatTo,text:t,ts:Date.now()}).then(function(){ notifyMsgAlert();
       renderChatList(true); markChatRead();
       if(!useDb) setMsg('chatMsg','المزامنة مش شغالة، الرسالة على الجهاز ده بس',false);
     }).catch(function(){ setMsg('chatMsg','الرسالة ما اتبعتتش، اتأكد من النت والمزامنة',false); });
   }
 
   /* تنبيه صوت وهز للرسايل الجديدة */
-  var chatNotifyInit=false, lastNotifyTs=0;
+  var chatNotifyInit='', lastNotifyTs=0;
+  var lastDingAt=0;
   function dingMsg(){
-    try{
-      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-      if(!ringAudio) ringAudio=new AC();
-      if(ringAudio.state==='suspended') ringAudio.resume();
-      [880,1320].forEach(function(f,i){
-        var o=ringAudio.createOscillator(), g=ringAudio.createGain();
-        o.type='sine'; o.frequency.value=f;
-        var t=ringAudio.currentTime+i*.16;
-        g.gain.setValueAtTime(.22,t); g.gain.exponentialRampToValueAtTime(.001,t+.22);
-        o.connect(g); g.connect(ringAudio.destination); o.start(t); o.stop(t+.24);
-      });
-    }catch(e){}
-    try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){}
+    var now=Date.now(); if(now-lastDingAt<1500) return; lastDingAt=now;
+    playTones([[880,0,220,.24],[1320,170,240,.24],[1760,360,260,.2]]);
+    try{ if(navigator.vibrate) navigator.vibrate([250,120,250]); }catch(e){}
   }
   function checkChatNotify(){
     if(!loggedIn()) return;
-    var me=myId();
+    var me=myId(), key=LSK+'notifyTs_'+me;
+    if(!chatNotifyInit||chatNotifyInit!==me){
+      chatNotifyInit=me;
+      try{ lastNotifyTs=+localStorage.getItem(key)||0; }catch(e){ lastNotifyTs=0; }
+      if(!lastNotifyTs){
+        lastNotifyTs=S.chats.reduce(function(a,m){return Math.max(a,m.ts||0);},0);
+        try{ localStorage.setItem(key,String(lastNotifyTs)); }catch(e){}
+        return;
+      }
+    }
     var incoming=S.chats.filter(function(m){return m.from!==me&&(m.to==='all'||m.to===me);});
     var maxTs=incoming.reduce(function(a,m){return Math.max(a,m.ts||0);},0);
-    if(!chatNotifyInit){ chatNotifyInit=true; lastNotifyTs=maxTs; return; }
     if(maxTs<=lastNotifyTs) return;
     var fresh=incoming.filter(function(m){return m.ts>lastNotifyTs;});
     lastNotifyTs=maxTs;
-    var viewing=$('chatModal').style.display==='flex'&&fresh.every(function(m){
-      return chatTo===m.from||(m.to==='all'&&chatTo==='all');
-    });
-    if(!viewing) dingMsg();
+    try{ localStorage.setItem(key,String(lastNotifyTs)); }catch(e){}
+    if(fresh.some(function(m){return m.ts>Date.now()-6e5;})) dingMsg();
   }
   /* تركيز ورن من جوه الدردشة */
   function sendAlertKind(kind){
@@ -2489,7 +2499,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
         setMsg('chatMsg','جاري إرسال '+file.name+'…',true);
         Promise.all(jobs).then(function(){
           return put('chats',{id:id,from:myId(),fromName:myName(),to:chatTo,kind:kind,
-            name:file.name,mime:file.type,chunks:parts.length,ts:Date.now()});
+            name:file.name,mime:file.type,chunks:parts.length,ts:Date.now()}).then(function(){ notifyMsgAlert(); });
         }).then(function(){
           chatSig=''; renderChatList(true); markChatRead();
           setMsg('chatMsg',useDb?'اترسل ✅':'المزامنة مش شغالة، على الجهاز ده بس',useDb);
@@ -2585,6 +2595,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     targets.forEach(function(x){ partNames[x.id]=x.name; });
     var title=targets.length===1?targets[0].name:'مكالمة جماعية 👥 '+targets.length;
     callUI(title,'بيتصل…',kind==='video'?'🎥':'📞','out');
+    put('alerts',{id:genId(),from:myId(),fromName:myName(),to:targets.map(function(x){return x.id;}),kind:'call',ts:Date.now()}).catch(function(){});
     setupLocal(kind)
       .then(function(){
         return Promise.all(targets.map(function(x){ return initiateTo(x.id,'ringing'); }));
@@ -2681,12 +2692,12 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
       if(!inc||inc.status!=='ringing'){ cleanupCall(); return; }
       return;
     }
-    if(!perm('callUsers')) return;
     var fresh=S.calls.filter(function(c){
-      return c.to===me&&c.from!==me&&c.status==='ringing'&&c.ts>now-60000;
+      return c.to===me&&c.from!==me&&c.status==='ringing'&&c.ts>now-180000;
     }).sort(function(a,b){return b.ts-a.ts;})[0];
     if(fresh){
       incomingCall=fresh;
+      $('ringInModal').style.display='none';
       var group=(fresh.participants||[]).length>2;
       callUI(fresh.fromName,(fresh.kind==='video'?'مكالمة فيديو':'مكالمة صوت')+(group?' جماعية':'')+' جاية…',
         fresh.kind==='video'?'🎥':'📞','in');
@@ -2735,13 +2746,21 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     if($('btnCallVideo')) $('btnCallVideo').style.display=perm('callUsers')?'':'none';
     if($('chatModal')&&$('chatModal').style.display==='flex'){ renderChat(); markChatRead(); }
   }
-  document.addEventListener('pointerdown',function(){
+  function unlockAudio(){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC&&!ringAudio) ringAudio=new AC();
       if(ringAudio&&ringAudio.state==='suspended') ringAudio.resume();
+      if(ringAudio){
+        var b=ringAudio.createBuffer(1,1,22050), src=ringAudio.createBufferSource();
+        src.buffer=b; src.connect(ringAudio.destination); src.start(0);
+      }
     }catch(e){}
-  });
+  }
+  document.addEventListener('pointerdown',unlockAudio);
+  document.addEventListener('touchend',unlockAudio);
+  document.addEventListener('keydown',unlockAudio);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) unlockAudio(); });
   /* زرار الرن اتنقل جوه صفحة الدردشة */
   $('btnRingClose').addEventListener('click',function(){ $('ringModal').style.display='none'; });
   $('btnRingFocus').addEventListener('click',function(){ ringKind='focus'; renderRingKind(); });
