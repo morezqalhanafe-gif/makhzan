@@ -1234,7 +1234,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 54)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 55)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -2217,6 +2217,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var fIn=tin, fOut=tout;
     if(q){ fIn=0; fOut=0; view.forEach(function(m){ if(m.type==='in')fIn+=+m.amount; else fOut+=+m.amount; }); }
     else if(prevRow){ if(prevBal>0) fIn+=prevBal; else if(prevBal<0) fOut+=-prevBal; }
+    $('dayIn').textContent=fmt(fIn); $('dayOut').textContent=fmt(fOut);
     $('dayFoot').innerHTML=(perm('viewTotals')&&(realList.length||prevBal!==0))?'<tr>'+cols.map(function(k){
       if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(view.length+prevCount)+'</span></td>';
       if(k==='kind') return '<td data-label="الحركة">'+(q?'إجمالي البحث':'الإجمالي')+'</td>';
