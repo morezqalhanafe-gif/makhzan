@@ -1234,7 +1234,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   </div>
 
   <div id="secSync">
-    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 52)</span></div>
+    <div class="sub-h">المزامنة اللحظية بين كل الأجهزة <span style="font-size:11px;opacity:.75">(نسخة مزامنة 54)</span></div>
     <div class="muted" style="margin-bottom:6px">افتح نفس رابط البرنامج على كل الأجهزة. فعّل المزامنة أول مرة من الجهاز اللي عليه البيانات الصح، وبعدين اعرض QR وصوّره بكاميرا باقي الأجهزة، أو انسخ رابط الربط وافتحه عليها، هتنضم لوحدها من غير ما تمس البيانات. أي وارد أو منصرف أو تعديل أو حذف هيظهر عند الكل في نفس اللحظة، ولو النت قطع على جهاز بيكمل شغل وبيتزامن لما يرجع.</div>
     <div class="row">
       <div class="field"><label for="syncDeviceName">اسم الجهاز ده</label><input id="syncDeviceName" placeholder="مثال: تليفون المحل" autocomplete="off"></div>
@@ -2116,23 +2116,26 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
   var settling=false;
   function doSettlement(){
     if(settling||!currentUser||!S.boxes.length) return;
-    var today=todayKey(), start=dayStart(today), jobs=[];
+    var today=todayKey(), start=dayStart(today), jobs=[], created=false;
     S.boxes.forEach(function(b){
-      if(S.moves.some(function(m){ return m.settlement&&m.boxId===b.id&&dayKey(m.ts)===today; })) return;
+      var sm=S.moves.filter(function(m){ return m.settlement&&m.boxId===b.id&&dayKey(m.ts)===today; })[0];
       var prev=S.moves.filter(function(m){ return m.boxId===b.id&&m.ts<start; }).sort(function(x,y){return x.ts-y.ts;});
-      if(!prev.length) return;
+      if(!prev.length&&!sm) return;
       var bal=0;
       prev.forEach(function(m){ if(m.settlement)bal=0; bal+=m.type==='in'?m.amount:-m.amount; });
       bal=Math.round(bal*100)/100;
-      if(!bal) return;
-      jobs.push(put('moves',{id:'settle_'+b.id+'_'+today,boxId:b.id,type:bal>0?'in':'out',amount:Math.abs(bal),
+      if(!bal){ if(sm) jobs.push(removeDocs('moves',[sm.id])); return; }
+      var want={type:bal>0?'in':'out',amount:Math.abs(bal)};
+      if(sm&&sm.type===want.type&&Math.round((+sm.amount)*100)===Math.round(want.amount*100)) return;
+      if(!sm) created=true;
+      jobs.push(put('moves',Object.assign({},sm||{},{id:sm?sm.id:'settle_'+b.id+'_'+today,boxId:b.id,type:want.type,amount:want.amount,
         account:'',item:'الرصيد السابق',note:'تسوية حساب اليوم السابق',ts:start,date:today,time:timeStr(start),
-        settlement:true,createdById:'system',createdByName:'النظام'}));
+        settlement:true,createdById:'system',createdByName:'النظام'})));
     });
     if(!jobs.length) return;
     settling=true;
     Promise.all(jobs).then(function(){ settling=false; render();
-      say('اتعملت تسوية الحساب واترحّل الرصيد السابق أول بند في الخزينة ✅',true);
+      if(created) say('اتعملت تسوية الحساب واترحّل الرصيد السابق أول بند في الخزينة ✅',true);
     }).catch(function(){ settling=false; });
   }
   function renderDay(){
@@ -2168,30 +2171,25 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     var q=norm(($('searchIn')||{}).value||''); var view=(perm('viewTransfers')?list:list.filter(function(m){return !m.transferId;})).filter(function(m){return !m.settlement;}); view=q?view.filter(function(m){ return norm((m.account||'')+' '+(m.item||'')+' '+(m.note||'')+' '+boxName(m.boxId)+' '+m.amount).indexOf(q)>=0; }):view;
     var settleMoves=list.filter(function(m){return m.settlement;});
     var prevRow='', prevCount=0;
-    if(!q&&perm('viewSettlement')&&perm('viewBalances')){
-      scopeIds.forEach(function(bid){
-        var pv=prevByBox[bid]||0;
-        var sm=settleMoves.filter(function(m){return m.boxId===bid;})[0];
-        if(pv===0&&!sm) return;
-        prevCount++;
-        var pCells=cols.map(function(k){
-          if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(perm('selectMoves')?'<input type="checkbox" disabled>':'')+prevCount+'</span></td>';
-          if(k==='kind') return '<td data-label="الحركة">رصيد سابق</td>';
-          if(k==='date') return '<td data-label="التاريخ">'+esc(fmtDateAr(rs-1))+'</td>';
-          if(k==='in') return pv>0?'<td data-label="وارد"><span class="num">'+fmt(pv)+'</span></td>':'<td data-label="وارد" class="empty"></td>';
-          if(k==='out') return pv<0?'<td data-label="منصرف"><span class="num">'+fmt(-pv)+'</span></td>':'<td data-label="منصرف" class="empty"></td>';
-          if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num">'+fmt(pv)+'</td>';
-          if(k==='box') return '<td data-label="الخزنة">'+esc(boxName(bid))+'</td>';
-          if(k==='acc') return '<td data-label="الحساب" class="empty"></td>';
-          if(k==='note') return '<td data-label="الملاحظة">'+(key===keyTo?'رصيد أول اليوم':'رصيد قبل الفترة')+'</td>';
-          return '<td class="empty"></td>';
-        }).join('');
-        var pAct='';
-        if(sm){
-          if(canEdit(sm)) pAct+='<button type="button" class="ghost small" data-act="edit" data-id="'+esc(sm.id)+'">تعديل</button> ';
-          if(canDelete(sm)) pAct+='<button type="button" class="small danger" data-act="del" data-id="'+esc(sm.id)+'">'+(pendingDel===sm.id?'تأكيد الحذف':'حذف')+'</button> '; }
-        prevRow+='<tr class="prevbal">'+pCells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+pAct+'</span></td></tr>';
-      });
+    if(!q&&perm('viewSettlement')&&perm('viewBalances')&&(prevBal!==0||settleMoves.length)){
+      prevCount=1;
+      var pCells=cols.map(function(k){
+        if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(perm('selectMoves')?'<input type="checkbox" disabled>':'')+'1</span></td>';
+        if(k==='kind') return '<td data-label="الحركة">رصيد سابق</td>';
+        if(k==='date') return '<td data-label="التاريخ">'+esc(fmtDateAr(rs-1))+'</td>';
+        if(k==='in') return prevBal>0?'<td data-label="وارد"><span class="num">'+fmt(prevBal)+'</span></td>':'<td data-label="وارد" class="empty"></td>';
+        if(k==='out') return prevBal<0?'<td data-label="منصرف"><span class="num">'+fmt(-prevBal)+'</span></td>':'<td data-label="منصرف" class="empty"></td>';
+        if(k==='bal') return '<td data-label="الرصيد المتبقي" class="num">'+fmt(prevBal)+'</td>';
+        if(k==='box') return '<td data-label="الخزنة">'+esc(fb?boxName(fb):'كل الخزن')+'</td>';
+        if(k==='acc') return '<td data-label="الحساب" class="empty"></td>';
+        if(k==='note') return '<td data-label="الملاحظة">'+(key===keyTo?'رصيد أول اليوم':'رصيد قبل الفترة')+'</td>';
+        return '<td class="empty"></td>';
+      }).join('');
+      var pAct='';
+      if(settleMoves.length===1){ var sm=settleMoves[0];
+        if(canEdit(sm)) pAct+='<button type="button" class="ghost small" data-act="edit" data-id="'+esc(sm.id)+'">تعديل</button> ';
+        if(canDelete(sm)) pAct+='<button type="button" class="small danger" data-act="del" data-id="'+esc(sm.id)+'">'+(pendingDel===sm.id?'تأكيد الحذف':'حذف')+'</button> '; }
+      prevRow='<tr class="prevbal">'+pCells+'<td data-label="إجراء"><span class="row" style="gap:6px">'+pAct+'</span></td></tr>';
     }
     $('dayRows').innerHTML=prevRow+(view.map(function(m,idx){
       var b=bal[m.id]||{after:0};
@@ -2218,7 +2216,7 @@ html[data-has-bgimg="1"][data-scheme="light"] #lock::after{background:#ffffff;op
     }).join('')||(prevRow?'':'<tr><td colspan="'+(cols.length+1)+'" data-label="الحركات" class="muted">ما فيش حركات في اليوم ده</td></tr>'));
     var fIn=tin, fOut=tout;
     if(q){ fIn=0; fOut=0; view.forEach(function(m){ if(m.type==='in')fIn+=+m.amount; else fOut+=+m.amount; }); }
-    else if(prevRow){ scopeIds.forEach(function(id){ var pv=prevByBox[id]||0; if(pv>0) fIn+=pv; else if(pv<0) fOut+=-pv; }); }
+    else if(prevRow){ if(prevBal>0) fIn+=prevBal; else if(prevBal<0) fOut+=-prevBal; }
     $('dayFoot').innerHTML=(perm('viewTotals')&&(realList.length||prevBal!==0))?'<tr>'+cols.map(function(k){
       if(k==='seq') return '<td data-label="م"><span class="seqcell">'+(view.length+prevCount)+'</span></td>';
       if(k==='kind') return '<td data-label="الحركة">'+(q?'إجمالي البحث':'الإجمالي')+'</td>';
